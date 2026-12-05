@@ -1,5 +1,5 @@
-# Robots.txt for Akshar Yoga Teacher Training Course
-# https://aksharyoga.com/basic-residential-ttc
+# Robots.txt for Akshar Yoga Kendraa Free 45-Day Online 200h TTC Scholarship
+# https://aksharyoga.com/online-ttc-scholarship
 
 User-agent: *
 Allow: /

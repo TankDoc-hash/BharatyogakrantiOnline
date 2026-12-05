@@ -1,17 +1,19 @@
 {
-  "name": "akshar-yoga-40-day-residential-ttc",
+  "name": "akshar-yoga-45-day-online-200h-ttc-scholarship",
   "version": "1.0.0",
-  "description": "Akshar Yoga 40-Day Basic Level Residential Teacher Training Course Landing Page",
+  "description": "Akshar Yoga Kendraa 100% Free 45-Day Online 200-Hour Yoga Teacher Training Scholarship Program Landing Page",
   "main": "scripts/local-server.js",
   "scripts": {
-    "start": "node scripts/local-server.js"
+    "start": "node scripts/local-server.js",
+    "test": "node scripts/test-forms.js"
   },
   "keywords": [
     "akshar-yoga",
-    "yoga-ttc",
-    "teacher-training",
-    "residential-yoga",
-    "200-hour-yoga"
+    "online-yoga-ttc",
+    "yoga-scholarship",
+    "free-yoga-teacher-training",
+    "200-hour-yoga-ttc",
+    "yoga-certification"
   ],
   "author": "Akshar Yoga Kendraa",
   "license": "UNLICENSED"

@@ -1,8 +1,6 @@
 /* ==========================================================================
-   AKSHAR YOGA — 40-DAY BASIC RESIDENTIAL TTC (200 HOURS)
+   AKSHAR YOGA — 45-DAY FREE ONLINE 200-HOUR TTC SCHOLARSHIP PROGRAM
    Theme: Hygge / Japandi Earth Wellness & Organic Sanctuary
-   Inspired by: Warm Oatmeal Canvas, Sage Olive Blocks, Chocolate Pill Buttons,
-   Delicate Sacred Geometry, Arched Faculty Cards, and Soft Rounded Containers
    ========================================================================== */
 
 :root {
@@ -2122,3 +2120,565 @@ button {
 .stagger-3 { transition-delay: 0.18s; }
 .stagger-4 { transition-delay: 0.24s; }
 .stagger-5 { transition-delay: 0.30s; }
+
+/* ==========================================================================
+   ONLINE 200H TTC SCHOLARSHIP COMPONENTS (Hygge Earth System)
+   ========================================================================== */
+
+/* Hero Scholarship Quick-Facts Strip (matches Oatmeal/Hygge white hero card) */
+.hero-scholarship-strip {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+  width: 100%;
+  margin-top: 18px;
+  padding-top: 18px;
+  border-top: 1px solid var(--hygge-border-light);
+}
+
+.hero-fact-pill {
+  background-color: var(--hygge-card-soft);
+  border: 1px solid var(--hygge-border);
+  border-radius: 14px;
+  padding: 10px 14px;
+  color: var(--hygge-espresso);
+}
+
+.hero-fact-value {
+  display: block;
+  font-family: var(--font-serif);
+  font-size: 1.32rem;
+  font-weight: 600;
+  line-height: 1.15;
+  color: var(--hygge-chocolate);
+}
+
+.hero-fact-label {
+  display: block;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--hygge-muted);
+  margin-top: 2px;
+}
+
+/* Institutional Stats Bar */
+.stats-hygge-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+  margin-bottom: 32px;
+}
+
+@media (min-width: 768px) {
+  .stats-hygge-grid {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+  }
+}
+
+.stat-hygge-card {
+  background-color: var(--hygge-card);
+  border: 1px solid var(--hygge-border);
+  border-radius: var(--radius-card-sm);
+  padding: 20px 16px;
+  text-align: center;
+  box-shadow: var(--shadow-subtle);
+}
+
+.stat-hygge-value {
+  display: block;
+  font-family: var(--font-serif);
+  font-size: 2rem;
+  font-weight: 600;
+  color: var(--hygge-chocolate);
+  line-height: 1.05;
+}
+
+.stat-hygge-label {
+  display: block;
+  font-size: 0.76rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--hygge-muted);
+  margin-top: 6px;
+}
+
+/* 200-Hour Online Format Split */
+.delivery-split-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+  margin-top: 24px;
+  margin-bottom: 36px;
+}
+
+@media (min-width: 768px) {
+  .delivery-split-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+.delivery-split-card {
+  background-color: var(--hygge-card-soft);
+  border: 1px solid var(--hygge-border);
+  border-radius: var(--radius-card-sm);
+  padding: 20px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.delivery-split-card.accent {
+  background-color: var(--hygge-sage-light);
+  border-color: var(--hygge-sage);
+}
+
+.delivery-hours-tag {
+  font-family: var(--font-serif);
+  font-size: 1.65rem;
+  font-weight: 600;
+  color: var(--hygge-espresso);
+  line-height: 1.1;
+}
+
+.delivery-split-title {
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: var(--hygge-chocolate);
+}
+
+.delivery-split-desc {
+  font-size: 0.82rem;
+  color: var(--hygge-muted);
+  line-height: 1.5;
+}
+
+/* 10-Module Syllabus Compact Hygge Grid */
+.syllabus-modules-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+  margin-top: 28px;
+}
+
+@media (min-width: 768px) {
+  .syllabus-modules-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.syllabus-module-card {
+  background-color: var(--hygge-card);
+  border: 1px solid var(--hygge-border);
+  border-radius: var(--radius-card-sm);
+  padding: 20px 22px;
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+  box-shadow: var(--shadow-subtle);
+  transition: var(--transition);
+}
+
+.syllabus-module-card:hover {
+  border-color: var(--hygge-sage);
+  transform: translateY(-2px);
+}
+
+.syllabus-module-num {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background-color: var(--hygge-sage-light);
+  color: var(--hygge-sage-dark);
+  font-size: 0.82rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.syllabus-module-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 4px;
+}
+
+.syllabus-module-title {
+  font-size: 0.98rem;
+  font-weight: 700;
+  color: var(--hygge-espresso);
+}
+
+.syllabus-module-hrs {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--hygge-chocolate);
+  background: var(--hygge-card-sand);
+  padding: 3px 10px;
+  border-radius: var(--radius-pill);
+  white-space: nowrap;
+}
+
+.syllabus-module-desc {
+  font-size: 0.84rem;
+  color: var(--hygge-muted);
+  line-height: 1.55;
+}
+
+/* Assessment & Certification Panel */
+.assessment-hygge-box {
+  margin-top: 32px;
+  background-color: var(--hygge-card-soft);
+  border: 1px solid var(--hygge-border);
+  border-radius: var(--radius-card-md);
+  padding: 28px;
+}
+
+.assessment-hygge-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
+  align-items: center;
+}
+
+@media (min-width: 992px) {
+  .assessment-hygge-grid {
+    grid-template-columns: 1.15fr 0.85fr;
+  }
+}
+
+.assessment-pills-list {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+}
+
+@media (min-width: 640px) {
+  .assessment-pills-list {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.assessment-pill-item {
+  background-color: var(--hygge-card);
+  border: 1px solid var(--hygge-border);
+  border-radius: 12px;
+  padding: 12px 14px;
+}
+
+.assessment-pill-pct {
+  display: block;
+  font-family: var(--font-serif);
+  font-size: 1.55rem;
+  font-weight: 600;
+  color: var(--hygge-sage-dark);
+  line-height: 1.1;
+}
+
+.assessment-pill-name {
+  display: block;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--hygge-body);
+  margin-top: 2px;
+}
+
+/* 6 Daily Live IST Batches Grid */
+.batches-hygge-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+  margin-top: 28px;
+}
+
+@media (min-width: 640px) {
+  .batches-hygge-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 992px) {
+  .batches-hygge-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.batch-hygge-card {
+  background-color: var(--hygge-card);
+  border: 1px solid var(--hygge-border);
+  border-radius: var(--radius-card-sm);
+  padding: 22px 20px;
+  box-shadow: var(--shadow-subtle);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  transition: var(--transition);
+}
+
+.batch-hygge-card:hover {
+  border-color: var(--hygge-sage);
+  transform: translateY(-3px);
+}
+
+.batch-ist-time {
+  font-family: var(--font-serif);
+  font-size: 1.6rem;
+  font-weight: 600;
+  color: var(--hygge-espresso);
+}
+
+.batch-local-chip {
+  display: inline-block;
+  align-self: flex-start;
+  background-color: var(--hygge-sage-light);
+  color: var(--hygge-sage-dark);
+  font-size: 0.74rem;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+}
+
+.batch-meta-note {
+  font-size: 0.82rem;
+  color: var(--hygge-muted);
+  line-height: 1.45;
+}
+
+/* Scholarship Grant + Eligibility Two-Column Layout */
+.scholarship-grant-banner {
+  background: linear-gradient(135deg, #FCFAF7 0%, #EFF3EB 100%);
+  border: 2px solid var(--hygge-sage);
+  border-radius: var(--radius-card-lg);
+  padding: 36px 32px;
+  margin-bottom: 28px;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 28px;
+  align-items: center;
+  box-shadow: var(--shadow-card);
+}
+
+@media (min-width: 992px) {
+  .scholarship-grant-banner {
+    grid-template-columns: 1.25fr 0.75fr;
+    padding: 42px 44px;
+  }
+}
+
+.scholarship-zero-fee {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin: 12px 0;
+}
+
+.scholarship-zero-amount {
+  font-family: var(--font-serif);
+  font-size: clamp(2.4rem, 4vw, 3.35rem);
+  font-weight: 600;
+  color: var(--hygge-sage-dark);
+  line-height: 1;
+}
+
+.scholarship-zero-badge {
+  background-color: var(--hygge-chocolate);
+  color: #FFFFFF;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 6px 14px;
+  border-radius: var(--radius-pill);
+}
+
+.scholarship-split-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
+}
+
+@media (min-width: 992px) {
+  .scholarship-split-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.eligibility-hygge-card {
+  background-color: var(--hygge-card);
+  border: 1px solid var(--hygge-border);
+  border-radius: var(--radius-card-md);
+  padding: 30px 28px;
+  box-shadow: var(--shadow-subtle);
+}
+
+.eligibility-hygge-card h3 {
+  font-family: var(--font-serif);
+  font-size: 1.5rem;
+  color: var(--hygge-espresso);
+  margin-bottom: 14px;
+}
+
+.hygge-check-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.hygge-check-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 0.9rem;
+  color: var(--hygge-body);
+  line-height: 1.55;
+}
+
+.hygge-check-icon {
+  color: var(--hygge-sage-dark);
+  font-weight: 700;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+/* 12-Step Online Scholar Journey Grid */
+.journey-hygge-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+  margin-top: 28px;
+}
+
+@media (min-width: 640px) {
+  .journey-hygge-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 992px) {
+  .journey-hygge-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+.journey-hygge-step {
+  background-color: var(--hygge-card);
+  border: 1px solid var(--hygge-border);
+  border-radius: var(--radius-card-sm);
+  padding: 18px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.journey-step-num {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--hygge-chocolate);
+}
+
+.journey-step-title {
+  font-size: 0.94rem;
+  font-weight: 700;
+  color: var(--hygge-espresso);
+  line-height: 1.3;
+}
+
+.journey-step-desc {
+  font-size: 0.8rem;
+  color: var(--hygge-muted);
+  line-height: 1.5;
+}
+
+/* Modal Two-Column & Phone Input Helpers for Scholarship Form */
+.form-grid-two {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+}
+
+@media (min-width: 560px) {
+  .form-grid-two {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.phone-input-group {
+  display: grid;
+  grid-template-columns: 112px 1fr;
+  gap: 8px;
+  align-items: stretch;
+}
+
+.phone-input-group .form-select,
+.phone-input-group .form-input {
+  min-width: 0;
+}
+
+.wizard-btn-row {
+  display: flex;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+/* Grid/Flex child overflow safety & mobile viewport polish */
+.philosophy-card > div,
+.syllabus-module-card > div,
+.eligibility-hygge-card,
+.scholarship-grant-banner > div,
+.mid-cta-text {
+  min-width: 0;
+}
+
+@media (max-width: 480px) {
+  .scholarship-grant-banner,
+  .eligibility-hygge-card,
+  .assessment-hygge-box {
+    padding: 22px 18px;
+    border-radius: var(--radius-card-sm);
+  }
+
+  .syllabus-module-card {
+    padding: 16px 14px;
+    gap: 12px;
+  }
+
+  .batch-hygge-card {
+    padding: 18px 16px;
+  }
+
+  .modal-window {
+    padding-bottom: 28px;
+    max-height: 92dvh;
+  }
+
+  .phone-input-group {
+    grid-template-columns: 98px 1fr;
+  }
+
+  .option-radio-card {
+    padding: 12px 14px;
+    gap: 10px;
+  }
+
+  .wizard-btn-row {
+    flex-direction: column-reverse;
+  }
+}
+
+@media (max-width: 768px) {
+  .site-footer {
+    padding-bottom: 92px;
+  }
+}
+
+

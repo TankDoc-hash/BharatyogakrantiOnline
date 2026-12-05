@@ -1,151 +1,155 @@
 /**
- * AKSHAR YOGA — 40-DAY BASIC LEVEL RESIDENTIAL TTC
- * Core Interactive Controller & Ad Conversion Engine
+ * Akshar Yoga Kendraa Free 45-Day Online 200-Hour TTC Scholarship Program (India)
+ * Interactive Mechanics, Form Validation & Admissions Routing
  */
 
 (function () {
   'use strict';
 
-  // --- Configuration ---
   const CONFIG = {
-    admissionsPhone: '+918971700394',
-    admissionsPhoneAlt: '+919742220607',
     whatsappNumber: '918971700394',
-    currency: 'INR',
-    defaultTier: 'immersive',
-    tiers: {
-      'seeker': {
-        name: 'Seeker',
-        price: '₹1.75 Lakh INR',
-        tagline: '40 Days Foundational Training'
-      },
-      'immersive': {
-        name: 'Immersive',
-        price: '₹3.5 Lakh INR',
-        tagline: 'CSE Residential Experience'
-      },
-      'ultimate': {
-        name: 'Ultimate',
-        price: '₹5 Lakh INR',
-        tagline: 'Purantha Sanctuary Immersion'
-      },
-      'basic-ttc': {
-        name: 'Seeker',
-        price: '₹1.75 Lakh INR',
-        tagline: '40 Days Foundational Training'
-      },
-      'cse-residential': {
-        name: 'Immersive',
-        price: '₹3.5 Lakh INR',
-        tagline: 'CSE Residential Experience'
-      },
-      'purantha-immersion': {
-        name: 'Ultimate',
-        price: '₹5 Lakh INR',
-        tagline: 'Purantha Sanctuary Immersion'
-      },
-      'help-choose': {
-        name: 'Admissions Guidance',
-        price: 'Flexible',
-        tagline: 'Help Me Choose'
-      }
+    programName: 'Free 45-Day Online 200-Hour Yoga TTC Scholarship',
+    tracks: {
+      'need-based': 'Need-Based Free Tuition Waiver (Income <= ₹3,00,000 / Verified Need)',
+      'merit-service': 'Community & Service Merit Track',
+      'full-time-educator': 'Aspiring Full-Time Yoga Educator Track',
+      'help-choose': 'Assess Best Track With Scholarship Committee'
     }
   };
 
-  // --- Analytics & GTM Layer ---
-  window.dataLayer = window.dataLayer || [];
+  /* ========================================================================
+     1. UTM & ATTRIBUTION TRACKING
+     ======================================================================== */
+  function captureAttribution() {
+    const params = new URLSearchParams(window.location.search);
+    const trackingKeys = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'gclid', 'fbclid'];
+    const utmData = {};
 
-  function trackEvent(eventName, eventParams = {}) {
-    const payload = {
-      event: eventName,
-      timestamp: new Date().toISOString(),
-      ...getPersistedUTMs(),
-      ...eventParams
-    };
-    window.dataLayer.push(payload);
-    // Development console log for inspection
-    console.log(`[Analytics Event: ${eventName}]`, payload);
-  }
-
-  // --- UTM & Ad Tracking Persistence ---
-  const UTM_KEYS = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'gclid', 'fbclid'];
-
-  function captureAndPersistUTMs() {
-    const urlParams = new URLSearchParams(window.location.search);
-    const captured = {};
-
-    UTM_KEYS.forEach(key => {
-      if (urlParams.has(key)) {
-        captured[key] = urlParams.get(key);
+    trackingKeys.forEach(key => {
+      const val = params.get(key);
+      if (val) {
+        utmData[key] = val;
+        sessionStorage.setItem('ay_' + key, val);
       }
     });
 
-    if (Object.keys(captured).length > 0) {
-      try {
-        sessionStorage.setItem('ay_utm_params', JSON.stringify(captured));
-        localStorage.setItem('ay_utm_params', JSON.stringify(captured));
-      } catch (e) {
-        console.warn('Storage unavailable for UTM tracking', e);
-      }
+    if (Object.keys(utmData).length > 0) {
+      sessionStorage.setItem('ay_attribution_captured', JSON.stringify(utmData));
     }
   }
 
-  function getPersistedUTMs() {
+  function getAttributionData() {
     try {
-      const stored = sessionStorage.getItem('ay_utm_params') || localStorage.getItem('ay_utm_params');
+      const stored = sessionStorage.getItem('ay_attribution_captured');
       return stored ? JSON.parse(stored) : {};
-    } catch (e) {
+    } catch {
       return {};
     }
   }
 
-  // --- Scroll Tracking (50% and 90%) ---
-  let trackedScroll50 = false;
-  let trackedScroll90 = false;
+  function trackEvent(eventName, metadata = {}) {
+    window.dataLayer = window.dataLayer || [];
+    window.dataLayer.push({
+      event: eventName,
+      program: CONFIG.programName,
+      ...metadata,
+      ...getAttributionData()
+    });
+  }
 
-  function initScrollTracking() {
+  /* ========================================================================
+     2. HEADER, MOBILE DRAWER, SMOOTH SCROLL & STICKY BAR
+     ======================================================================== */
+  function initNavigationAndScroll() {
+    const header = document.getElementById('site-header');
+    const mobileToggle = document.getElementById('btn-mobile-nav-toggle');
+    const mobileClose = document.getElementById('btn-mobile-nav-close');
+    const mobileBackdrop = document.getElementById('mobile-nav-backdrop');
+    const mobileLinks = document.querySelectorAll('.mobile-nav-item');
+    const stickyBar = document.getElementById('sticky-mobile-bar');
+
+    function closeMobileNav() {
+      if (!mobileBackdrop) return;
+      mobileBackdrop.classList.remove('open');
+      mobileBackdrop.setAttribute('aria-hidden', 'true');
+      mobileToggle?.setAttribute('aria-expanded', 'false');
+      document.body.style.overflow = '';
+    }
+
+    function openMobileNav() {
+      if (!mobileBackdrop) return;
+      mobileBackdrop.classList.add('open');
+      mobileBackdrop.setAttribute('aria-hidden', 'false');
+      mobileToggle?.setAttribute('aria-expanded', 'true');
+      document.body.style.overflow = 'hidden';
+    }
+
+    mobileToggle?.addEventListener('click', openMobileNav);
+    mobileClose?.addEventListener('click', closeMobileNav);
+    mobileBackdrop?.addEventListener('click', e => {
+      if (e.target === mobileBackdrop) closeMobileNav();
+    });
+    mobileLinks.forEach(link => link.addEventListener('click', closeMobileNav));
+
     window.addEventListener('scroll', () => {
-      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
-      if (docHeight <= 0) return;
-      const scrollPercent = (window.scrollY / docHeight) * 100;
+      const scrollY = window.scrollY;
 
-      if (!trackedScroll50 && scrollPercent >= 50) {
-        trackedScroll50 = true;
-        trackEvent('scroll_50', { depth: 50 });
+      if (header) {
+        header.classList.toggle('scrolled', scrollY > 40);
       }
 
-      if (!trackedScroll90 && scrollPercent >= 90) {
-        trackedScroll90 = true;
-        trackEvent('scroll_90', { depth: 90 });
-      }
-
-      // Mobile sticky CTA visibility
-      const stickyBar = document.getElementById('sticky-mobile-bar');
       if (stickyBar) {
-        if (window.scrollY > 380) {
-          stickyBar.classList.add('visible');
-        } else {
-          stickyBar.classList.remove('visible');
+        stickyBar.classList.toggle('visible', scrollY > 450);
+      }
+
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      if (docHeight > 0) {
+        const pct = (scrollY / docHeight) * 100;
+        if (pct >= 50 && !window.__scrolled50) {
+          window.__scrolled50 = true;
+          trackEvent('scroll_50');
+        }
+        if (pct >= 90 && !window.__scrolled90) {
+          window.__scrolled90 = true;
+          trackEvent('scroll_90');
         }
       }
     }, { passive: true });
+
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function (e) {
+        const targetId = this.getAttribute('href');
+        if (targetId && targetId.length > 1) {
+          const targetEl = document.querySelector(targetId);
+          if (targetEl) {
+            e.preventDefault();
+            const headerOffset = 82;
+            const elementPosition = targetEl.getBoundingClientRect().top;
+            const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
+
+            window.scrollTo({
+              top: offsetPosition,
+              behavior: 'smooth'
+            });
+          }
+        }
+      });
+    });
   }
 
-  // --- Modal Management ---
-  // --- Modal Management ---
+  /* ========================================================================
+     4. MODALS & SCHOLARSHIP APPLICATION WIZARD
+     ======================================================================== */
   function openModal(modalId) {
-    // 1. Close any currently open modals first so modals never overlap or obscure each other
-    document.querySelectorAll('.modal-backdrop.open').forEach(m => {
-      if (m.id !== modalId) {
-        closeModal(m.id);
-      }
+    document.querySelectorAll('.modal-backdrop.open').forEach(existingModal => {
+      existingModal.classList.remove('open');
+      existingModal.setAttribute('aria-hidden', 'true');
     });
 
-    // 2. Also close mobile nav drawer if open
-    const mobileNav = document.getElementById('mobile-nav-backdrop');
-    if (mobileNav && mobileNav.classList.contains('open')) {
-      mobileNav.classList.remove('open');
-      mobileNav.setAttribute('aria-hidden', 'true');
+    const mobileBackdrop = document.getElementById('mobile-nav-backdrop');
+    if (mobileBackdrop?.classList.contains('open')) {
+      mobileBackdrop.classList.remove('open');
+      mobileBackdrop.setAttribute('aria-hidden', 'true');
     }
 
     const modal = document.getElementById(modalId);
@@ -154,32 +158,10 @@
     modal.setAttribute('aria-hidden', 'false');
     document.body.style.overflow = 'hidden';
 
-    // 3. Reset application wizard form if opening application modal
-    if (modalId === 'modal-application') {
-      const step1El = document.getElementById('form-step-1');
-      const step2El = document.getElementById('form-step-2');
-      const formEl = document.getElementById('application-wizard-form');
-      const successEl = document.getElementById('application-success-view');
-      const submitBtn = formEl ? formEl.querySelector('button[type="submit"]') : null;
-      if (submitBtn) {
-        submitBtn.disabled = false;
-        submitBtn.innerHTML = '<span>Send Application</span><svg class="btn-arrow" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>';
-      }
-      if (step1El) step1El.style.display = 'block';
-      if (step2El) step2El.style.display = 'none';
-      if (formEl) formEl.style.display = 'block';
-      if (successEl) successEl.style.display = 'none';
-      const ind1 = document.getElementById('indicator-step-1');
-      const ind2 = document.getElementById('indicator-step-2');
-      if (ind1) { ind1.classList.add('active'); ind1.classList.remove('completed'); }
-      if (ind2) { ind2.classList.remove('active'); ind2.classList.remove('completed'); }
+    const firstInput = modal.querySelector('input:not([type="hidden"]), select, button:not(.modal-close-btn)');
+    if (firstInput) {
+      setTimeout(() => firstInput.focus(), 100);
     }
-
-    // Focus first input or close button
-    setTimeout(() => {
-      const focusable = modal.querySelector('input:not([type="hidden"]), select, textarea, button');
-      if (focusable) focusable.focus();
-    }, 120);
   }
 
   function closeModal(modalId) {
@@ -187,391 +169,390 @@
     if (!modal) return;
     modal.classList.remove('open');
     modal.setAttribute('aria-hidden', 'true');
-    
-    // Check if any other modal is still open before restoring body scroll
-    const remainingOpen = document.querySelectorAll('.modal-backdrop.open');
-    if (remainingOpen.length === 0) {
-      document.body.style.overflow = '';
-    }
+    document.body.style.overflow = '';
+  }
+
+  function syncTrackCardSelection() {
+    document.querySelectorAll('input[name="scholarship-track"]').forEach(radio => {
+      const card = radio.closest('.option-radio-card');
+      if (card) {
+        card.classList.toggle('selected', radio.checked);
+      }
+    });
   }
 
   function initModals() {
-    // Backdrop and close buttons
-    document.querySelectorAll('.modal-backdrop').forEach(modal => {
-      modal.addEventListener('click', (e) => {
-        if (e.target === modal || e.target.closest('.modal-close-btn')) {
-          closeModal(modal.id);
-        }
-      });
-    });
-
-    // Keyboard Escape to close
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape') {
-        document.querySelectorAll('.modal-backdrop.open').forEach(modal => {
-          closeModal(modal.id);
-        });
-      }
-    });
-
-    // Triggers for Application Modal
     document.querySelectorAll('.trigger-apply-modal').forEach(btn => {
-      btn.addEventListener('click', (e) => {
-        e.preventDefault();
-        const tier = btn.getAttribute('data-tier') || CONFIG.defaultTier;
-        selectPricingTierInForm(tier);
+      btn.addEventListener('click', () => {
+        const trackKey = btn.getAttribute('data-track') || 'need-based';
+        const radioInput = document.querySelector(`input[name="scholarship-track"][value="${trackKey}"]`);
+        if (radioInput) {
+          radioInput.checked = true;
+          syncTrackCardSelection();
+        }
+
+        resetWizard();
         openModal('modal-application');
-        trackEvent('apply_click', { selected_tier: tier, trigger_element: btn.innerText.trim() });
+        trackEvent('scholarship_modal_opened', { track: trackKey });
       });
     });
 
-    // Triggers for Talk to Admissions Modal
     document.querySelectorAll('.trigger-admissions-modal').forEach(btn => {
-      btn.addEventListener('click', (e) => {
-        e.preventDefault();
+      btn.addEventListener('click', () => {
         openModal('modal-admissions');
-        trackEvent('cta_click', { cta_name: 'talk_to_admissions', trigger_element: btn.innerText.trim() });
+        trackEvent('admissions_modal_opened');
       });
     });
 
-    // Triggers for Curriculum Modal
     document.querySelectorAll('.trigger-curriculum-modal').forEach(btn => {
-      btn.addEventListener('click', (e) => {
-        e.preventDefault();
+      btn.addEventListener('click', () => {
         openModal('modal-curriculum');
-        trackEvent('curriculum_open');
+        trackEvent('curriculum_modal_opened');
       });
+    });
+
+    document.querySelectorAll('.modal-backdrop .modal-close-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const backdrop = btn.closest('.modal-backdrop');
+        if (backdrop) closeModal(backdrop.id);
+      });
+    });
+
+    document.querySelectorAll('.modal-backdrop').forEach(backdrop => {
+      backdrop.addEventListener('click', e => {
+        if (e.target === backdrop) {
+          closeModal(backdrop.id);
+        }
+      });
+    });
+
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') {
+        document.querySelectorAll('.modal-backdrop.open').forEach(m => closeModal(m.id));
+      }
+    });
+
+    document.querySelectorAll('input[name="scholarship-track"]').forEach(radio => {
+      radio.addEventListener('change', syncTrackCardSelection);
     });
   }
 
-  // --- Two-Step Application Form Controller ---
-  function selectPricingTierInForm(tierKey) {
-    const radios = document.querySelectorAll('input[name="preferred_option"]');
-    radios.forEach(radio => {
-      const card = radio.closest('.option-radio-card');
-      if (radio.value === tierKey) {
-        radio.checked = true;
-        if (card) card.classList.add('selected');
-      } else {
-        if (card) card.classList.remove('selected');
-      }
-    });
+  const step1Panel = document.getElementById('form-step-1');
+  const step2Panel = document.getElementById('form-step-2');
+  const successPanel = document.getElementById('application-success-view');
+  const ind1 = document.getElementById('indicator-step-1');
+  const ind2 = document.getElementById('indicator-step-2');
+
+  function clearValidationErrors(container) {
+    if (!container) return;
+    container.querySelectorAll('.inline-error-msg').forEach(el => el.remove());
+    container.querySelectorAll('.input-error').forEach(el => el.classList.remove('input-error'));
   }
 
-  function initApplicationForm() {
-    const form = document.getElementById('application-wizard-form');
-    if (!form) return;
+  function showInlineError(inputEl, message) {
+    if (!inputEl) return;
+    inputEl.classList.add('input-error');
+    const errorMsg = document.createElement('div');
+    errorMsg.className = 'inline-error-msg';
+    errorMsg.style.cssText = 'color: #C0392B; font-size: 0.78rem; margin-top: 4px; font-weight: 500;';
+    errorMsg.textContent = message;
 
-    let hasStarted = false;
-    form.addEventListener('focusin', () => {
-      if (!hasStarted) {
-        hasStarted = true;
-        trackEvent('form_start', { form_name: 'ttc_application' });
-      }
-    });
-
-    // Handle Option Card selection visual feedback
-    const optionCards = form.querySelectorAll('.option-radio-card');
-    optionCards.forEach(card => {
-      card.addEventListener('click', () => {
-        optionCards.forEach(c => c.classList.remove('selected'));
-        card.classList.add('selected');
-        const radio = card.querySelector('input[type="radio"]');
-        if (radio) {
-          radio.checked = true;
-          trackEvent('pricing_option_selected', { tier: radio.value });
-        }
-      });
-    });
-
-    // Step 1 to Step 2 Transition
-    const nextBtn = document.getElementById('btn-step-1-next');
-    const backBtn = document.getElementById('btn-step-2-back');
-    const step1El = document.getElementById('form-step-1');
-    const step2El = document.getElementById('form-step-2');
-    const indicator1 = document.getElementById('indicator-step-1');
-    const indicator2 = document.getElementById('indicator-step-2');
-
-    function showStepError(msg, targetInput) {
-      let notice = document.getElementById('step-1-error-notice');
-      if (!notice && step1El) {
-        notice = document.createElement('div');
-        notice.id = 'step-1-error-notice';
-        notice.style.cssText = 'padding: 10px 14px; margin-bottom: 16px; border-radius: 4px; font-size: 0.84rem; background-color: #FFF5F5; color: #C53030; border: 1px solid #FEB2B2; text-align: center; font-weight: 500;';
-        step1El.insertBefore(notice, step1El.firstChild);
-      }
-      if (notice) {
-        notice.innerText = msg;
-        notice.style.display = 'block';
-      }
-      if (targetInput) {
-        targetInput.style.borderColor = '#C53030';
-        targetInput.focus();
-      }
+    const parent = inputEl.closest('.form-group') || inputEl.parentElement;
+    if (parent) {
+      parent.appendChild(errorMsg);
+    } else {
+      inputEl.insertAdjacentElement('afterend', errorMsg);
     }
-
-    function clearStepErrors() {
-      const notice = document.getElementById('step-1-error-notice');
-      if (notice) notice.style.display = 'none';
-      const inputs = step1El ? step1El.querySelectorAll('.form-input, .form-select') : [];
-      inputs.forEach(inp => inp.style.borderColor = '');
-    }
-
-    if (nextBtn) {
-      nextBtn.addEventListener('click', () => {
-        clearStepErrors();
-
-        // Validate Step 1
-        const nameInput = document.getElementById('app-name');
-        const emailInput = document.getElementById('app-email');
-        const phoneInput = document.getElementById('app-phone');
-        const countryInput = document.getElementById('app-country');
-
-        if (!nameInput || !nameInput.value.trim()) {
-          showStepError('Please enter your full name to proceed.', nameInput);
-          return;
-        }
-
-        if (!emailInput || !emailInput.value.trim() || !validateEmail(emailInput.value)) {
-          showStepError('Please enter a valid email address.', emailInput);
-          return;
-        }
-
-        if (!phoneInput || !phoneInput.value.trim() || phoneInput.value.trim().length < 6) {
-          showStepError('Please enter a valid phone or WhatsApp number.', phoneInput);
-          return;
-        }
-
-        if (!countryInput || !countryInput.value) {
-          showStepError('Please select your country of residence.', countryInput);
-          return;
-        }
-
-        // Proceed to Step 2
-        step1El.style.display = 'none';
-        step2El.style.display = 'block';
-        indicator1.classList.add('completed');
-        indicator2.classList.add('active');
-        trackEvent('cta_click', { cta_name: 'application_step_1_complete' });
-
-        // Focus first control in Step 2
-        const firstStep2 = step2El.querySelector('select, input, button');
-        if (firstStep2) firstStep2.focus();
-      });
-    }
-
-    if (backBtn) {
-      backBtn.addEventListener('click', () => {
-        step2El.style.display = 'none';
-        step1El.style.display = 'block';
-        indicator1.classList.remove('completed');
-        indicator2.classList.remove('active');
-      });
-    }
-
-    // Form Submission
-    form.addEventListener('submit', (e) => {
-      e.preventDefault();
-
-      const submitBtn = form.querySelector('button[type="submit"]');
-      if (submitBtn) {
-        submitBtn.disabled = true;
-        submitBtn.innerText = 'Submitting Application...';
-      }
-
-      const formData = new FormData(form);
-      const data = Object.fromEntries(formData.entries());
-      const utms = getPersistedUTMs();
-
-      const finalPayload = {
-        ...data,
-        ...utms,
-        submittedAt: new Date().toISOString(),
-        pageUrl: window.location.href
-      };
-
-      // Save submission locally for reliability
-      try {
-        const pastSubmissions = JSON.parse(localStorage.getItem('ay_applications') || '[]');
-        pastSubmissions.push(finalPayload);
-        localStorage.setItem('ay_applications', JSON.stringify(pastSubmissions));
-      } catch (err) {
-        console.warn('Could not save application to localStorage', err);
-      }
-
-      // Track primary conversion
-      trackEvent('form_submit', {
-        form_name: 'ttc_application',
-        applicant_name: data.fullName,
-        tier: data.preferred_option,
-        country: data.country
-      });
-
-      // Show Success View & Auto-Redirect to WhatsApp
-      showFormSuccess(data.fullName, data.preferred_option);
-    });
-  }
-
-  function showFormSuccess(applicantName, selectedTier) {
-    const formWizard = document.getElementById('application-wizard-form');
-    const successBox = document.getElementById('application-success-view');
-    const successNameEl = document.getElementById('success-applicant-name');
-    const whatsappBtn = document.getElementById('success-whatsapp-link');
-
-    if (formWizard) formWizard.style.display = 'none';
-    if (successBox) successBox.style.display = 'block';
-    if (successNameEl) successNameEl.innerText = applicantName || 'Namaste';
-
-    // Build personalized WhatsApp link
-    const tierInfo = CONFIG.tiers[selectedTier] || CONFIG.tiers['immersive'];
-    const message = encodeURIComponent(
-      `Namaste Akshar Yoga Admissions, I have just submitted my application for the 40-Day Basic Residential TTC (${tierInfo.name} Tier - ${tierInfo.price}). My name is ${applicantName}. Could you please guide me on the next steps?`
-    );
-    const waUrl = `https://wa.me/${CONFIG.whatsappNumber}?text=${message}`;
-    if (whatsappBtn) {
-      whatsappBtn.href = waUrl;
-    }
-
-    // Auto-redirect notice & countdown
-    let redirectNotice = document.getElementById('redirect-countdown-notice');
-    if (!redirectNotice && successBox) {
-      redirectNotice = document.createElement('p');
-      redirectNotice.id = 'redirect-countdown-notice';
-      redirectNotice.style.cssText = 'font-size: 0.86rem; color: var(--color-taupe); margin-top: 14px; font-weight: 600; text-align: center;';
-      successBox.appendChild(redirectNotice);
-    }
-
-    let countdown = 3;
-    if (redirectNotice) redirectNotice.innerText = `Redirecting you to WhatsApp in ${countdown}s...`;
-    const timer = setInterval(() => {
-      countdown--;
-      if (redirectNotice && countdown > 0) {
-        redirectNotice.innerText = `Redirecting you to WhatsApp in ${countdown}s...`;
-      } else if (countdown <= 0) {
-        clearInterval(timer);
-        if (redirectNotice) redirectNotice.innerText = 'Connecting to WhatsApp...';
-        window.location.href = waUrl;
-      }
-    }, 1000);
+    inputEl.focus();
   }
 
   function validateEmail(email) {
-    return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+    return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email);
   }
 
-  // --- Admissions Callback Form ---
-  function initAdmissionsForm() {
-    const callbackForm = document.getElementById('admissions-callback-form');
-    if (!callbackForm) return;
+  function resetWizard() {
+    clearValidationErrors(document.getElementById('application-wizard-form'));
+    if (step1Panel) step1Panel.style.display = 'block';
+    if (step2Panel) step2Panel.style.display = 'none';
+    if (successPanel) successPanel.style.display = 'none';
+    ind1?.classList.add('active');
+    ind1?.classList.remove('completed');
+    ind2?.classList.remove('active');
+    ind2?.classList.remove('completed');
+  }
 
-    callbackForm.addEventListener('submit', (e) => {
-      e.preventDefault();
-      const submitBtn = callbackForm.querySelector('button[type="submit"]');
-      if (submitBtn) {
-        submitBtn.disabled = true;
-        submitBtn.innerText = 'Requesting...';
+  function initWizard() {
+    const wizardForm = document.getElementById('application-wizard-form');
+    const nextBtn = document.getElementById('btn-step-1-next');
+    const backBtn = document.getElementById('btn-step-2-back');
+
+    nextBtn?.addEventListener('click', () => {
+      clearValidationErrors(step1Panel);
+
+      const nameEl = document.getElementById('app-name');
+      const emailEl = document.getElementById('app-email');
+      const phoneEl = document.getElementById('app-phone');
+      const ageEl = document.getElementById('app-age');
+      const eduEl = document.getElementById('app-education');
+      const countryEl = document.getElementById('app-country');
+
+      const name = nameEl.value.trim();
+      const email = emailEl.value.trim();
+      const phone = phoneEl.value.trim();
+      const ageNum = parseInt(ageEl.value, 10);
+      const education = eduEl.value.trim();
+      const country = countryEl.value.trim();
+
+      if (!name || name.length < 2) {
+        showInlineError(nameEl, 'Please enter your full legal name.');
+        return;
+      }
+      if (!email || !validateEmail(email)) {
+        showInlineError(emailEl, 'Please enter a valid email address.');
+        return;
+      }
+      if (!phone || phone.replace(/\D/g, '').length < 10) {
+        showInlineError(phoneEl, 'Please enter a valid 10-digit Indian WhatsApp / mobile number.');
+        return;
+      }
+      if (Number.isNaN(ageNum) || ageNum < 18 || ageNum > 90) {
+        showInlineError(ageEl, 'Applicants must be at least 18 years old.');
+        return;
+      }
+      if (!education) {
+        showInlineError(eduEl, 'Please select your highest education qualification.');
+        return;
+      }
+      if (!country || country.length < 2) {
+        showInlineError(countryEl, 'Please enter your City & State in India.');
+        return;
       }
 
-      const formData = new FormData(callbackForm);
-      const data = Object.fromEntries(formData.entries());
+      step1Panel.style.display = 'none';
+      step2Panel.style.display = 'block';
+      ind1?.classList.remove('active');
+      ind1?.classList.add('completed');
+      ind2?.classList.add('active');
+      trackEvent('scholarship_step_1_completed', { education });
+    });
 
-      trackEvent('form_submit', {
-        form_name: 'admissions_callback',
-        name: data.callbackName,
-        phone: data.callbackPhone
-      });
+    backBtn?.addEventListener('click', () => {
+      clearValidationErrors(step2Panel);
+      step2Panel.style.display = 'none';
+      step1Panel.style.display = 'block';
+      ind2?.classList.remove('active');
+      ind1?.classList.remove('completed');
+      ind1?.classList.add('active');
+    });
 
-      const message = encodeURIComponent(
-        `Namaste Akshar Yoga Admissions, I requested a callback regarding the 40-Day Basic Residential TTC. My name is ${data.callbackName || ''}, and my preferred time is ${data.callbackTime || 'Afternoon'}.`
-      );
-      const waUrl = `https://wa.me/${CONFIG.whatsappNumber}?text=${message}`;
+    wizardForm?.addEventListener('submit', e => {
+      e.preventDefault();
+      clearValidationErrors(step2Panel);
 
-      callbackForm.innerHTML = `
-        <div class="modal-success-state">
-          <div class="success-icon-wrap">
-            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-              <polyline points="20 6 9 17 4 12"></polyline>
-            </svg>
-          </div>
-          <h3 class="serif">Request Received</h3>
-          <p>Thank you, <strong>${data.callbackName || ''}</strong>. Our admissions counselor will call you within your requested window.</p>
-          <a href="${waUrl}" class="btn btn-whatsapp" style="width: 100%; justify-content: center; margin-top: 14px;">
-            Chat on WhatsApp Immediately →
-          </a>
-          <p id="callback-redirect-timer" style="font-size: 0.82rem; color: var(--color-taupe); margin-top: 12px; font-weight: 600; text-align: center;">
-            Redirecting to WhatsApp in 3s...
-          </p>
-        </div>
-      `;
+      const motivationEl = document.getElementById('app-motivation');
+      const commitmentEl = document.getElementById('app-commitment');
+      const motivation = motivationEl.value.trim();
 
-      let sec = 3;
-      const cbTimer = setInterval(() => {
-        sec--;
-        const timerEl = document.getElementById('callback-redirect-timer');
-        if (timerEl && sec > 0) {
-          timerEl.innerText = `Redirecting to WhatsApp in ${sec}s...`;
-        } else if (sec <= 0) {
-          clearInterval(cbTimer);
+      if (!motivation || motivation.length < 8) {
+        showInlineError(motivationEl, 'Please share a brief note on why you are applying for this scholarship.');
+        return;
+      }
+      if (!commitmentEl.checked) {
+        showInlineError(commitmentEl, 'Please confirm the eligibility and 85% live attendance commitment.');
+        return;
+      }
+
+      const name = document.getElementById('app-name').value.trim();
+      const email = document.getElementById('app-email').value.trim();
+      const phoneCode = document.getElementById('app-phone-code')?.value || '';
+      const phone = phoneCode + ' ' + document.getElementById('app-phone').value.trim();
+      const age = document.getElementById('app-age').value.trim();
+      const education = document.getElementById('app-education').value.trim();
+      const country = document.getElementById('app-country').value.trim();
+      const selectedTrackEl = document.querySelector('input[name="scholarship-track"]:checked');
+      const trackVal = selectedTrackEl ? selectedTrackEl.value : 'need-based';
+      const batch = document.getElementById('app-batch').value;
+      const income = document.getElementById('app-income').value;
+      const experience = document.getElementById('app-experience').value;
+
+      const leadData = {
+        id: 'SCH-' + Date.now().toString(36).toUpperCase(),
+        program: CONFIG.programName,
+        name,
+        email,
+        phone,
+        age,
+        education,
+        country,
+        track: trackVal,
+        batch,
+        income,
+        experience,
+        motivation,
+        utm: getAttributionData(),
+        submittedAt: new Date().toISOString()
+      };
+
+      const savedApps = JSON.parse(localStorage.getItem('ay_applications') || '[]');
+      savedApps.push(leadData);
+      localStorage.setItem('ay_applications', JSON.stringify(savedApps));
+
+      const trackLabel = CONFIG.tracks[trackVal] || trackVal;
+      const waMessage =
+        `Namaste Akshar Yoga Kendraa Scholarship Desk!%0A%0A` +
+        `I have submitted my Free 45-Day Online 200-Hour TTC Scholarship Application:%0A` +
+        `• Reference: ${encodeURIComponent(leadData.id)}%0A` +
+        `• Name: ${encodeURIComponent(name)}%0A` +
+        `• Age / Education: ${encodeURIComponent(age)} yrs | ${encodeURIComponent(education)}%0A` +
+        `• Email: ${encodeURIComponent(email)}%0A` +
+        `• Location: ${encodeURIComponent(country)}%0A` +
+        `• Track: ${encodeURIComponent(trackLabel)}%0A` +
+        `• Income Bracket: ${encodeURIComponent(income)}%0A` +
+        `• Preferred Daily Batch: ${encodeURIComponent(batch)}%0A` +
+        `• Yoga Background: ${encodeURIComponent(experience)}%0A` +
+        `• Purpose: ${encodeURIComponent(motivation)}%0A%0A` +
+        `Please share next steps for screening & document verification.`;
+
+      const waUrl = `https://wa.me/${CONFIG.whatsappNumber}?text=${waMessage}`;
+      const waBtn = document.getElementById('whatsapp-confirm-link');
+      if (waBtn) {
+        waBtn.href = waUrl;
+      }
+
+      const applicantSpan = document.getElementById('success-applicant-name');
+      if (applicantSpan) {
+        applicantSpan.textContent = name;
+      }
+
+      step2Panel.style.display = 'none';
+      successPanel.style.display = 'block';
+      ind2?.classList.remove('active');
+      ind2?.classList.add('completed');
+      trackEvent('scholarship_application_submitted', { track: trackVal, batch, income });
+
+      let redirectNotice = successPanel.querySelector('.redirect-countdown-notice');
+      if (!redirectNotice) {
+        redirectNotice = document.createElement('p');
+        redirectNotice.className = 'redirect-countdown-notice';
+        redirectNotice.style.cssText = 'font-size: 0.85rem; color: var(--hygge-sage-dark); margin-top: 12px; font-weight: 600;';
+        successPanel.appendChild(redirectNotice);
+      }
+
+      let countdown = 3;
+      redirectNotice.textContent = `Redirecting you to WhatsApp in ${countdown}s...`;
+      const timer = setInterval(() => {
+        countdown -= 1;
+        if (countdown > 0) {
+          redirectNotice.textContent = `Redirecting you to WhatsApp in ${countdown}s...`;
+        } else {
+          clearInterval(timer);
+          redirectNotice.textContent = 'Opening WhatsApp Admissions Desk...';
           window.location.href = waUrl;
         }
       }, 1000);
     });
   }
 
-  // --- Accessible FAQ Accordion ---
-  function initFAQ() {
+  /* ========================================================================
+     5. SCHOLARSHIP ELIGIBILITY CALLBACK FORM
+     ======================================================================== */
+  function initCallbackForm() {
+    const callbackForm = document.getElementById('admissions-callback-form');
+    if (!callbackForm) return;
+
+    callbackForm.addEventListener('submit', e => {
+      e.preventDefault();
+      clearValidationErrors(callbackForm);
+
+      const nameEl = document.getElementById('cb-name');
+      const phoneEl = document.getElementById('cb-phone');
+      const name = nameEl.value.trim();
+      const phone = phoneEl.value.trim();
+      const interest = document.getElementById('cb-interest').value;
+
+      if (!name || name.length < 2) {
+        showInlineError(nameEl, 'Please enter your full name.');
+        return;
+      }
+      if (!phone || phone.replace(/\D/g, '').length < 7) {
+        showInlineError(phoneEl, 'Please enter a valid contact number.');
+        return;
+      }
+
+      const savedCallbacks = JSON.parse(localStorage.getItem('ay_callbacks') || '[]');
+      savedCallbacks.push({
+        program: CONFIG.programName,
+        name,
+        phone,
+        interest,
+        submittedAt: new Date().toISOString()
+      });
+      localStorage.setItem('ay_callbacks', JSON.stringify(savedCallbacks));
+
+      trackEvent('scholarship_callback_requested', { interest });
+
+      const waText = encodeURIComponent(
+        `Namaste Akshar Yoga Kendraa! I am ${name} (${phone}). I have a scholarship eligibility question regarding: ${interest} (45-Day Online 200h TTC).`
+      );
+      const waUrl = `https://wa.me/${CONFIG.whatsappNumber}?text=${waText}`;
+
+      const submitBtn = callbackForm.querySelector('button[type="submit"]');
+      if (submitBtn) {
+        submitBtn.textContent = 'Opening WhatsApp...';
+        submitBtn.disabled = true;
+      }
+
+      setTimeout(() => {
+        closeModal('modal-admissions');
+        if (submitBtn) {
+          submitBtn.textContent = 'Request Scholarship Callback';
+          submitBtn.disabled = false;
+        }
+        window.location.href = waUrl;
+      }, 600);
+    });
+  }
+
+  /* ========================================================================
+     6. FAQ ACCORDION
+     ======================================================================== */
+  function initFaqAccordion() {
     const faqItems = document.querySelectorAll('.faq-item');
+
     faqItems.forEach(item => {
-      const button = item.querySelector('.faq-question-btn');
-      if (!button) return;
+      const trigger = item.querySelector('.faq-question-btn');
+      const body = item.querySelector('.faq-answer');
 
-      button.addEventListener('click', () => {
-        const isActive = item.classList.contains('active');
+      trigger?.addEventListener('click', () => {
+        const isOpen = item.classList.contains('open');
 
-        // Close other items for compact scanning
         faqItems.forEach(other => {
-          if (other !== item) {
-            other.classList.remove('active');
-            const otherBtn = other.querySelector('.faq-question-btn');
-            if (otherBtn) otherBtn.setAttribute('aria-expanded', 'false');
-          }
+          other.classList.remove('open');
+          const otherBody = other.querySelector('.faq-answer');
+          const otherTrigger = other.querySelector('.faq-question-btn');
+          if (otherBody) otherBody.style.maxHeight = null;
+          if (otherTrigger) otherTrigger.setAttribute('aria-expanded', 'false');
         });
 
-        // Toggle current item
-        if (isActive) {
-          item.classList.remove('active');
-          button.setAttribute('aria-expanded', 'false');
-        } else {
-          item.classList.add('active');
-          button.setAttribute('aria-expanded', 'true');
-          trackEvent('cta_click', { cta_name: 'faq_expanded', question: button.innerText.trim() });
+        if (!isOpen) {
+          item.classList.add('open');
+          trigger.setAttribute('aria-expanded', 'true');
+          if (body) body.style.maxHeight = body.scrollHeight + 'px';
+          trackEvent('faq_expanded', { question: trigger.textContent.trim() });
         }
       });
     });
   }
 
-  // --- WhatsApp & Direct Click Tracking ---
-  function initDirectClickTracking() {
-    // WhatsApp clicks
-    document.querySelectorAll('a[href*="wa.me"]').forEach(link => {
-      link.addEventListener('click', () => {
-        trackEvent('whatsapp_click', { link_url: link.href, link_text: link.innerText.trim() });
-      });
-    });
-
-    // Phone call clicks
-    document.querySelectorAll('a[href^="tel:"]').forEach(link => {
-      link.addEventListener('click', () => {
-        trackEvent('phone_click', { phone_number: link.href, link_text: link.innerText.trim() });
-      });
-    });
-  }
-
-  // --- Scroll Reveal Animations ---
+  /* ========================================================================
+     7. SCROLL REVEAL OBSERVER
+     ======================================================================== */
   function initScrollReveal() {
-    const revealElements = document.querySelectorAll('.reveal-on-scroll');
+    const revealEls = document.querySelectorAll('.reveal-on-scroll');
+    if (!revealEls.length) return;
+
     if (!('IntersectionObserver' in window)) {
-      revealElements.forEach(el => el.classList.add('is-visible'));
+      revealEls.forEach(el => el.classList.add('is-visible'));
       return;
     }
 
@@ -587,57 +568,26 @@
       rootMargin: '0px 0px -30px 0px'
     });
 
-    revealElements.forEach(el => observer.observe(el));
+    revealEls.forEach(el => observer.observe(el));
   }
 
-  // --- Mobile Off-Canvas Navigation Drawer ---
-  function initMobileNav() {
-    const toggleBtn = document.getElementById('btn-mobile-nav-toggle');
-    const closeBtn = document.getElementById('btn-mobile-nav-close');
-    const backdrop = document.getElementById('mobile-nav-backdrop');
-    if (!backdrop) return;
-
-    function openNav() {
-      backdrop.classList.add('open');
-      backdrop.setAttribute('aria-hidden', 'false');
-      document.body.style.overflow = 'hidden';
-    }
-
-    function closeNav() {
-      backdrop.classList.remove('open');
-      backdrop.setAttribute('aria-hidden', 'true');
-      document.body.style.overflow = '';
-    }
-
-    if (toggleBtn) {
-      toggleBtn.addEventListener('click', openNav);
-    }
-    if (closeBtn) {
-      closeBtn.addEventListener('click', closeNav);
-    }
-
-    backdrop.addEventListener('click', (e) => {
-      if (e.target === backdrop) closeNav();
-    });
-
-    backdrop.querySelectorAll('.mobile-nav-item').forEach(link => {
-      link.addEventListener('click', closeNav);
-    });
-  }
-
-  // --- Initialization on DOM Ready ---
-  document.addEventListener('DOMContentLoaded', () => {
-    captureAndPersistUTMs();
-    initScrollTracking();
-    initScrollReveal();
-    initMobileNav();
+  /* ========================================================================
+     INITIALIZATION
+     ======================================================================== */
+  function init() {
+    captureAttribution();
+    initNavigationAndScroll();
     initModals();
-    initApplicationForm();
-    initAdmissionsForm();
-    initFAQ();
-    initDirectClickTracking();
+    initWizard();
+    initCallbackForm();
+    initFaqAccordion();
+    initScrollReveal();
+    trackEvent('page_view_ready');
+  }
 
-    trackEvent('page_view', { page_title: document.title });
-  });
-
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
+  }
 })();
