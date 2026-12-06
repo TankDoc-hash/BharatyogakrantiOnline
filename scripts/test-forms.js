@@ -37,17 +37,25 @@ const requiredAppInputs = [
   'app-batch',
   'app-income',
   'app-experience',
-  'app-motivation',
+  'app-aadhaar-front',
+  'app-aadhaar-back',
+  'income-doc-bpl',
+  'income-doc-self',
+  'app-income-doc',
+  'app-video-upload',
+  'app-decl-health',
+  'app-decl-background',
+  'app-decl-income',
   'app-commitment'
 ];
 requiredAppInputs.forEach(id => {
   assert(html.includes(`id="${id}"`), `Scholarship application input #${id} exists in HTML`);
 });
 
-// 3. Scholarship Tracks
-['need-based', 'merit-service', 'full-time-educator', 'help-choose'].forEach(track => {
-  assert(html.includes(`value="${track}"`), `Scholarship track option "${track}" exists`);
-});
+// 3. Removed legacy form fields & 2 IST Batch options
+assert(!html.includes('Select Scholarship Category') && !html.includes('name="scholarship-track"'), 'Scholarship Category selector removed from form');
+assert(!html.includes('id="app-motivation"'), 'Redundant written motivation questionnaire removed from Step 3');
+assert(html.includes('value="Early Morning (6:00 AM IST)"') && html.includes('value="Evening (6:00 PM IST)"') && !html.includes('9:00 AM IST') && !html.includes('9:00 PM IST'), 'Preferred batch limited strictly to Early Morning 6:00 AM IST and Evening 6:00 PM IST');
 
 // 4. Online 45-Day Free 200h TTC Core Content Assertions
 assert(html.includes('45 Days') || html.includes('45-Day'), 'HTML highlights 45-Day program duration');
@@ -56,9 +64,15 @@ assert(html.includes('Course Completion Certificate'), 'HTML includes 200-Hour C
 assert(html.includes('Ministry of AYUSH'), 'HTML highlights Ministry of AYUSH recognition/certification');
 assert(html.includes('42 Guinness World Records'), 'HTML highlights 42 Guinness World Records');
 assert(!html.includes('&mdash;') && !html.includes('—') && !html.includes('&ndash;') && !html.includes('–'), 'Zero unwanted em-dash/en-dash characters in HTML');
-assert(html.includes('6:00 AM IST') && html.includes('9:00 PM IST'), 'HTML includes 6 daily IST batches');
+assert(html.includes('6:00 AM IST') && html.includes('6:00 PM IST'), 'HTML includes Early Morning 6:00 AM & Evening 6:00 PM IST batches');
 assert(html.includes('Indian Residents') && !html.includes('80+ countries') && !html.includes('US +1'), 'Audience focused strictly on Indian applicants (+91)');
 assert(html.includes('Eligibility Criteria') && html.includes('12 Steps'), 'HTML includes eligibility & 12-step selection journey');
+assert(html.includes('BPL Card') && html.includes('Self-Attested Income Certificate'), 'HTML includes BPL Card and Self-Attested Income Certificate options');
+assert(html.includes('7 Lakhs') && !html.includes('3,00,000') && !js.includes('3,00,000'), 'Income cap updated consistently to less than 7 Lakhs/annum');
+assert(html.includes('Answer 3 Questions') && html.includes('Aadhaar Front Side') && html.includes('Aadhaar Back Side'), 'HTML includes 3-question video upload and Aadhaar Front/Back uploads');
+assert(html.includes('No Health Issues') && html.includes('No Criminal Record') && html.includes('18 to 45 Years') && !html.includes('No Prior Scholarship Attended With Us'), 'HTML includes 4 read-only eligibility conditions (Income <7L, No Criminal Record, No Health Issues, Age 18-45)');
+assert(html.includes('id="eligibility-criteria-cards"') && html.includes('id="btn-elig-proceed-apply"') && !html.includes('data-elig-choice'), 'Read-only 2x2 Eligibility Criteria cards exist in #modal-admissions');
+assert(html.includes('min="18" max="45"'), 'Application age input enforces min 18 and max 45');
 
 // 5. Ensure zero offline residential / paid fee leftovers remain in rendered HTML/JS
 const forbiddenTerms = ['CSE Residences', 'Purantha', '1.75L', '3.5L', '5 Lakh', '₹5L', 'Ayurveda showers'];
@@ -73,6 +87,8 @@ assert(curriculumBtnMatch !== null, 'Curriculum modal contains .trigger-apply-mo
 // 7. JS logic checks
 assert(js.includes("document.querySelectorAll('.modal-backdrop.open').forEach"), 'openModal closes already-open modals first');
 assert(js.includes('10-digit Indian WhatsApp / mobile number'), 'India 10-digit mobile number validation present in app.js');
+assert(js.includes('buildApplicationFormData') && js.includes('bindUploadField'), 'File upload preview and FormData builder present in app.js');
+assert(js.includes('ageNum < 18 || ageNum > 45'), 'Age 18 to 45 validation enforced in app.js');
 assert(js.includes('window.location.href = waUrl'), 'Auto-redirect to WhatsApp on submission implemented');
 assert(js.includes('Redirecting you to WhatsApp in'), 'Live countdown notice displayed');
 assert(js.includes('validateEmail'), 'Email format validator present in app.js');

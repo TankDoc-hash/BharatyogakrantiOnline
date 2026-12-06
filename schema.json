@@ -22,12 +22,12 @@
       "@id": "https://aksharyoga.com/online-ttc-scholarship/#course",
       "name": "Free 45-Day Online 200-Hour Yoga Teacher Training Scholarship Program (India)",
       "courseCode": "AY-ONLINE-TTC-200-SCHOLARSHIP-IN",
-      "description": "100% free tuition scholarship exclusively for Indian residents: 45 days live online training totaling 200 hours (120h live classes, 60h recorded lessons, 20h assignments), 6 daily IST batches, digital manuals, and official 200-Hour Certification from Akshar Yoga Kendraa (Ministry of AYUSH YCB recognized, 42 Guinness World Records).",
+      "description": "100% free tuition scholarship exclusively for Indian residents: 45 days live online training totaling 200 hours (120h live classes, 60h recorded lessons, 20h assignments), 2 daily IST batches (Early Morning 6:00 AM & Evening 6:00 PM), digital manuals, and official 200-Hour Certification from Akshar Yoga Kendraa (Ministry of AYUSH YCB recognized, 42 Guinness World Records).",
       "provider": {
         "@id": "https://aksharyoga.com/#organization"
       },
       "timeRequired": "P45D",
-      "coursePrerequisites": "Indian resident aged 18+, minimum 10th standard pass (CBSE/ICSE/State Board), verified need/merit criteria, and commitment to >=85% live attendance.",
+      "coursePrerequisites": "Indian resident aged 18 to 45 years, minimum 10th standard pass (CBSE/ICSE/State Board), annual family income less than INR 7 Lakhs, no prior criminal record, no major health issues, and commitment to >=85% live attendance.",
       "educationalCredentialAwarded": "Akshar Yoga Kendraa 200-Hour Course Completion Certificate (Ministry of AYUSH YCB Recognized Institution)",
       "inLanguage": "en",
       "isAccessibleForFree": true,
@@ -72,7 +72,7 @@
           "name": "What are the eligibility requirements and verification documents?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Open exclusively to Indian residents aged 18+ with at least 10th standard pass, annual family income up to INR 3,00,000 for need-based priority (verified with Aadhaar/Voter ID/PAN, education record, income proof, and photo), and commitment to >=85% live online attendance over 45 days."
+            "text": "Open exclusively to Indian residents aged 18 to 45 years with at least 10th standard pass, annual family income less than INR 7,00,000 (7 Lakhs/annum) verified via BPL Card or Self-Attested Income Certificate, no prior criminal record, no major health issues, Aadhaar Card (front and back) upload, optional 3-question video introduction, and commitment to >=85% live online attendance over 45 days."
           }
         },
         {
@@ -80,7 +80,7 @@
           "name": "Which daily live IST batches are available across India?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Six daily parallel live batches run at 6:00 AM, 9:00 AM, 12:00 PM, 3:00 PM, 6:00 PM, and 9:00 PM IST with flexible same-day batch switching."
+            "text": "Two daily live IST batches run at Early Morning 6:00 AM IST and Evening 6:00 PM IST with flexible same-day batch switching."
           }
         }
       ]
