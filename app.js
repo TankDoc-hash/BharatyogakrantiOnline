@@ -63,6 +63,7 @@
     const mobileBackdrop = document.getElementById('mobile-nav-backdrop');
     const mobileLinks = document.querySelectorAll('.mobile-nav-item');
     const stickyBar = document.getElementById('sticky-mobile-bar');
+    const progressBar = document.getElementById('scroll-progress-bar');
 
     function closeMobileNav() {
       if (!mobileBackdrop) return;
@@ -100,7 +101,10 @@
 
       const docHeight = document.documentElement.scrollHeight - window.innerHeight;
       if (docHeight > 0) {
-        const pct = (scrollY / docHeight) * 100;
+        const pct = Math.min(100, Math.max(0, (scrollY / docHeight) * 100));
+        if (progressBar) {
+          progressBar.style.width = pct.toFixed(1) + '%';
+        }
         if (pct >= 50 && !window.__scrolled50) {
           window.__scrolled50 = true;
           trackEvent('scroll_50');
@@ -260,6 +264,13 @@
     }
     const zone = document.querySelector(`[data-dropzone="${key}"]`);
     zone?.classList.remove('has-file', 'input-error');
+  }
+
+  function animateWizardStep(panelEl) {
+    if (!panelEl) return;
+    panelEl.classList.remove('wizard-step-enter');
+    void panelEl.offsetWidth;
+    panelEl.classList.add('wizard-step-enter');
   }
 
   function scrollModalTop() {
@@ -549,6 +560,7 @@
 
       step1Panel.style.display = 'none';
       step2Panel.style.display = 'block';
+      animateWizardStep(step2Panel);
       ind1?.classList.remove('active');
       ind1?.classList.add('completed');
       ind2?.classList.add('active');
@@ -560,6 +572,7 @@
       clearValidationErrors(step2Panel);
       step2Panel.style.display = 'none';
       step1Panel.style.display = 'block';
+      animateWizardStep(step1Panel);
       ind2?.classList.remove('active');
       ind1?.classList.remove('completed');
       ind1?.classList.add('active');
@@ -594,6 +607,7 @@
 
       step2Panel.style.display = 'none';
       step3Panel.style.display = 'block';
+      animateWizardStep(step3Panel);
       ind2?.classList.remove('active');
       ind2?.classList.add('completed');
       ind3?.classList.add('active');
@@ -605,6 +619,7 @@
       clearValidationErrors(step3Panel);
       step3Panel.style.display = 'none';
       step2Panel.style.display = 'block';
+      animateWizardStep(step2Panel);
       ind3?.classList.remove('active');
       ind2?.classList.remove('completed');
       ind2?.classList.add('active');
@@ -724,6 +739,7 @@
 
       step3Panel.style.display = 'none';
       successPanel.style.display = 'block';
+      animateWizardStep(successPanel);
       ind3?.classList.remove('active');
       ind3?.classList.add('completed');
       scrollModalTop();
@@ -867,13 +883,88 @@
   }
 
   /* ========================================================================
-     7. SCROLL REVEAL OBSERVER
+     7. PAGE-WIDE SCROLL REVEAL & ANIMATED STAT COUNTERS
      ======================================================================== */
+  function initStatCounters() {
+    const statEls = document.querySelectorAll('[data-count-to]');
+    if (!statEls.length) return;
+
+    const prefersReduced = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+    if (prefersReduced || !('IntersectionObserver' in window)) return;
+
+    function runCounter(el) {
+      if (el.dataset.counted === '1') return;
+      el.dataset.counted = '1';
+
+      const target = parseInt(el.getAttribute('data-count-to'), 10);
+      const suffix = el.getAttribute('data-count-suffix') || '';
+      if (Number.isNaN(target)) return;
+
+      const duration = 1250;
+      const startTime = performance.now();
+
+      function tick(now) {
+        const elapsed = now - startTime;
+        const progress = Math.min(elapsed / duration, 1);
+        const eased = 1 - Math.pow(1 - progress, 3);
+        const current = Math.max(1, Math.round(eased * target));
+        el.textContent = current + suffix;
+
+        if (progress < 1) {
+          requestAnimationFrame(tick);
+        } else {
+          el.textContent = target + suffix;
+        }
+      }
+
+      el.textContent = '0' + suffix;
+      requestAnimationFrame(tick);
+    }
+
+    const observer = new IntersectionObserver((entries, obs) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          runCounter(entry.target);
+          obs.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.35 });
+
+    statEls.forEach(el => observer.observe(el));
+  }
+
   function initScrollReveal() {
-    const revealEls = document.querySelectorAll('.reveal-on-scroll');
+    const prefersReduced = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+
+    const staggerGroups = [
+      { selector: '.stats-hygge-grid .stat-hygge-card', variant: 'reveal-scale', stepMs: 75 },
+      { selector: '.delivery-split-grid .delivery-split-card', variant: '', stepMs: 80 },
+      { selector: '.sage-pillars-grid .sage-pillar-item', variant: '', stepMs: 90 },
+      { selector: '.syllabus-modules-grid .syllabus-module-card', variant: '', stepMs: 55 },
+      { selector: '.assessment-pills-list .assessment-pill-item', variant: 'reveal-scale', stepMs: 65 },
+      { selector: '.numbered-steps-list .numbered-step-item', variant: 'reveal-left', stepMs: 85 },
+      { selector: '.asymmetric-collage-grid .collage-tile', variant: 'reveal-scale', stepMs: 100 },
+      { selector: '.batches-hygge-grid .batch-hygge-card', variant: '', stepMs: 100 },
+      { selector: '.faculty-arched-grid .faculty-arched-card', variant: 'reveal-scale', stepMs: 75 },
+      { selector: '.scholarship-split-grid .eligibility-hygge-card', variant: '', stepMs: 100 },
+      { selector: '.journey-hygge-grid .journey-hygge-step', variant: '', stepMs: 60 },
+      { selector: '.faq-accordion-wrap .faq-item', variant: '', stepMs: 65 },
+      { selector: '.footer-grid > *', variant: '', stepMs: 85 }
+    ];
+
+    staggerGroups.forEach(({ selector, variant, stepMs }) => {
+      const items = document.querySelectorAll(selector);
+      items.forEach((item, idx) => {
+        item.classList.add('reveal-child');
+        if (variant) item.classList.add(variant);
+        item.style.transitionDelay = `${Math.min(idx, 7) * stepMs}ms`;
+      });
+    });
+
+    const revealEls = document.querySelectorAll('.reveal-on-scroll, .reveal-child');
     if (!revealEls.length) return;
 
-    if (!('IntersectionObserver' in window)) {
+    if (prefersReduced || !('IntersectionObserver' in window)) {
       revealEls.forEach(el => el.classList.add('is-visible'));
       return;
     }
@@ -881,13 +972,19 @@
     const observer = new IntersectionObserver((entries, obs) => {
       entries.forEach(entry => {
         if (entry.isIntersecting) {
-          entry.target.classList.add('is-visible');
-          obs.unobserve(entry.target);
+          const el = entry.target;
+          el.classList.add('is-visible');
+          obs.unobserve(el);
+          if (el.style.transitionDelay) {
+            setTimeout(() => {
+              el.style.transitionDelay = '';
+            }, 950);
+          }
         }
       });
     }, {
-      threshold: 0.1,
-      rootMargin: '0px 0px -30px 0px'
+      threshold: 0.08,
+      rootMargin: '0px 0px -24px 0px'
     });
 
     revealEls.forEach(el => observer.observe(el));
@@ -905,6 +1002,7 @@
     initCallbackForm();
     initFaqAccordion();
     initScrollReveal();
+    initStatCounters();
     trackEvent('page_view_ready');
   }
 
