@@ -3198,6 +3198,12 @@ button {
   transform: translateY(-2px);
 }
 
+.elig-readonly-card-full {
+  grid-column: 1 / -1;
+  background: linear-gradient(135deg, #FFFFFF 0%, #F4F7F1 100%);
+  border-top-color: var(--hygge-chocolate);
+}
+
 .elig-card-top {
   display: flex;
   align-items: center;

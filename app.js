@@ -633,7 +633,7 @@
         return;
       }
       if (!commitmentEl.checked) {
-        showInlineError(commitmentEl, 'Please confirm the age (18 to 45), education, and 85% live attendance commitment.');
+        showInlineError(commitmentEl, 'Please confirm Indian citizenship, age (18 to 45), education, and 85% live attendance commitment.');
         return;
       }
 
@@ -661,7 +661,7 @@
         noHealthIssues: declHealthEl.checked,
         noCriminalRecordAndBackgroundCheck: declBackgroundEl.checked,
         annualIncomeBelow7Lakhs: declIncomeEl.checked,
-        age18To45AndAttendance: commitmentEl.checked
+        indianCitizenAge18To45AndAttendance: commitmentEl.checked
       };
 
       const leadData = {
@@ -707,7 +707,7 @@
         `• Aadhaar Card: Front & Back attached%0A` +
         `• Income Proof: ${encodeURIComponent(incomeDocType)} attached%0A` +
         `• 3-Question Video: ${encodeURIComponent(videoStatus)}%0A` +
-        `• Declarations: No health issues, No prior criminal record & background check consent, Income < ₹7L/yr, Age 18 to 45 & 85% live attendance accepted%0A` +
+        `• Declarations: Indian citizen, No health issues, No prior criminal record & background check consent, Income < ₹7L/yr, Age 18 to 45 & 85% live attendance accepted%0A` +
         `• Yoga Background: ${encodeURIComponent(experience)}%0A%0A` +
         `Please share next steps for screening & document verification.`;
 

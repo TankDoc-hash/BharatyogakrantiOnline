@@ -4,7 +4,7 @@ Landing page for **Akshar Yoga Kendraa's 100% Free Tuition 45-Day Online 200-Hou
 
 ## Program Highlights
 
-- **Audience**: Exclusively for Indian residents aged **18 to 45 years** (all States & UTs, min 10th pass).
+- **Audience**: Exclusively for **Indian citizens** aged **18 to 45 years** (all States & UTs, min 10th pass).
 - **Eligibility**: Annual family income **less than ₹7 Lakhs/annum** (BPL Card or Self-Attested Income Certificate), Aadhaar Card (front & back), no prior criminal record, and no major health issues.
 - **Tuition**: 100% Free Scholarship (`₹0` Tuition) for verified applicants.
 - **Duration & Hours**: 45 Days | 200 Hours (`120h` Live Interactive + `60h` Recorded + `20h` Assignments).

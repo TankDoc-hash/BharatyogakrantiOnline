@@ -27,7 +27,7 @@
         "@id": "https://aksharyoga.com/#organization"
       },
       "timeRequired": "P45D",
-      "coursePrerequisites": "Indian resident aged 18 to 45 years, minimum 10th standard pass (CBSE/ICSE/State Board), annual family income less than INR 7 Lakhs, no prior criminal record, no major health issues, and commitment to >=85% live attendance.",
+      "coursePrerequisites": "Indian citizen aged 18 to 45 years, minimum 10th standard pass (CBSE/ICSE/State Board), annual family income less than INR 7 Lakhs, no prior criminal record, no major health issues, and commitment to >=85% live attendance.",
       "educationalCredentialAwarded": "Akshar Yoga Kendraa 200-Hour Course Completion Certificate (Ministry of AYUSH YCB Recognized Institution)",
       "inLanguage": "en",
       "isAccessibleForFree": true,
@@ -72,7 +72,7 @@
           "name": "What are the eligibility requirements and verification documents?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Open exclusively to Indian residents aged 18 to 45 years with at least 10th standard pass, annual family income less than INR 7,00,000 (7 Lakhs/annum) verified via BPL Card or Self-Attested Income Certificate, no prior criminal record, no major health issues, Aadhaar Card (front and back) upload, optional 3-question video introduction, and commitment to >=85% live online attendance over 45 days."
+            "text": "Open exclusively to Indian citizens aged 18 to 45 years with at least 10th standard pass, annual family income less than INR 7,00,000 (7 Lakhs/annum) verified via BPL Card or Self-Attested Income Certificate, no prior criminal record, no major health issues, Aadhaar Card (front and back) upload, optional 3-question video introduction, and commitment to >=85% live online attendance over 45 days."
           }
         },
         {

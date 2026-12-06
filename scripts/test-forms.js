@@ -70,7 +70,7 @@ assert(html.includes('Eligibility Criteria') && html.includes('12 Steps'), 'HTML
 assert(html.includes('BPL Card') && html.includes('Self-Attested Income Certificate'), 'HTML includes BPL Card and Self-Attested Income Certificate options');
 assert(html.includes('7 Lakhs') && !html.includes('3,00,000') && !js.includes('3,00,000'), 'Income cap updated consistently to less than 7 Lakhs/annum');
 assert(html.includes('Answer 3 Questions') && html.includes('Aadhaar Front Side') && html.includes('Aadhaar Back Side'), 'HTML includes 3-question video upload and Aadhaar Front/Back uploads');
-assert(html.includes('No Health Issues') && html.includes('No Criminal Record') && html.includes('18 to 45 Years') && !html.includes('No Prior Scholarship Attended With Us'), 'HTML includes 4 read-only eligibility conditions (Income <7L, No Criminal Record, No Health Issues, Age 18-45)');
+assert(html.includes('No Health Issues') && html.includes('No Criminal Record') && html.includes('18 to 45 Years') && html.includes('Must Be an Indian Citizen') && !html.includes('No Prior Scholarship Attended With Us'), 'HTML includes 5 read-only eligibility conditions (Income <7L, No Criminal Record, No Health Issues, Age 18-45, Indian Citizen)');
 assert(html.includes('id="eligibility-criteria-cards"') && html.includes('id="btn-elig-proceed-apply"') && !html.includes('data-elig-choice'), 'Read-only 2x2 Eligibility Criteria cards exist in #modal-admissions');
 assert(html.includes('min="18" max="45"'), 'Application age input enforces min 18 and max 45');
 
