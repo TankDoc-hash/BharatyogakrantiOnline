@@ -66,7 +66,8 @@ assert(html.includes('42 Guinness World Records'), 'HTML highlights 42 Guinness 
 assert(!html.includes('&mdash;') && !html.includes('—') && !html.includes('&ndash;') && !html.includes('–'), 'Zero unwanted em-dash/en-dash characters in HTML');
 assert(html.includes('6:00 AM IST') && html.includes('6:00 PM IST'), 'HTML includes Early Morning 6:00 AM & Evening 6:00 PM IST batches');
 assert(html.includes('Indian Residents') && !html.includes('80+ countries') && !html.includes('US +1'), 'Audience focused strictly on Indian applicants (+91)');
-assert(html.includes('Eligibility Criteria') && html.includes('12 Steps'), 'HTML includes eligibility & 12-step selection journey');
+assert(html.includes('Eligibility Criteria') && html.includes('8 Steps From Application to 200-Hour Certification') && !html.includes('12 Steps'), 'HTML includes eligibility & 8-step selection journey');
+assert(!html.includes('curriculum-cards-grid') && !html.includes('curriculum-card-arrow'), '6 redundant curriculum photo cards and non-navigational card arrows removed');
 assert(html.includes('BPL Card') && html.includes('Self-Attested Income Certificate'), 'HTML includes BPL Card and Self-Attested Income Certificate options');
 assert(html.includes('7 Lakhs') && !html.includes('3,00,000') && !js.includes('3,00,000'), 'Income cap updated consistently to less than 7 Lakhs/annum');
 assert(html.includes('Answer 3 Questions') && html.includes('Aadhaar Front Side') && html.includes('Aadhaar Back Side'), 'HTML includes 3-question video upload and Aadhaar Front/Back uploads');
