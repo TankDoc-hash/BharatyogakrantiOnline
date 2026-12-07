@@ -57,5 +57,5 @@ const server = http.createServer((req, res) => {
 });
 
 server.listen(PORT, () => {
-  console.log(`Akshar Yoga Free 45-Day Online 200h TTC Scholarship Page running at http://localhost:${PORT}`);
+  console.log(`Akshar Yoga Kendraa | Bharat Yoga Kranti preview running at http://localhost:${PORT}`);
 });

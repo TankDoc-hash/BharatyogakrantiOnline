@@ -3,87 +3,24 @@
   "@graph": [
     {
       "@type": "EducationalOrganization",
-      "@id": "https://aksharyoga.com/#organization",
       "name": "Akshar Yoga Kendraa",
-      "legalName": "Akshar Yoga Kendraa Private Limited",
-      "url": "https://aksharyoga.com",
-      "logo": "https://aksharyoga.com/images/akshar_yoga_logo.png",
-      "description": "Home to 42 Guinness World Records and recognized as a Leading Yoga Institution by the Yoga Certification Board (YCB), Ministry of AYUSH, Government of India, training 50,000+ certified yoga teachers.",
-      "telephone": "+918971700394",
-      "email": "info@aksharyoga.com",
-      "sameAs": [
-        "https://www.facebook.com/aksharyogakendraa/",
-        "https://www.instagram.com/aksharyoga/",
-        "https://www.youtube.com/c/AksharYoga"
-      ]
+      "logo": "images/akshar_yoga_logo.png",
+      "founder": {
+        "@type": "Person",
+        "name": "Himalayan Siddhaa Akshar"
+      },
+      "description": "Leading Yoga Institution (Yoga Certification Board, Ministry of AYUSH, Government of India). Akshar Yoga Kendraa is dedicated to sharing the wisdom of Yoga, developing qualified teachers and creating opportunities for personal and professional growth worldwide."
     },
     {
       "@type": "Course",
-      "@id": "https://aksharyoga.com/online-ttc-scholarship/#course",
-      "name": "Free 45-Day Online 200-Hour Yoga Teacher Training Scholarship Program (India)",
-      "courseCode": "AY-ONLINE-TTC-200-SCHOLARSHIP-IN",
-      "description": "100% free tuition scholarship exclusively for Indian residents: 45 days live online training totaling 200 hours (120h live classes, 60h recorded lessons, 20h assignments), 2 daily IST batches (Early Morning 6:00 AM & Evening 6:00 PM), digital manuals, and official 200-Hour Certification from Akshar Yoga Kendraa (Ministry of AYUSH YCB recognized, 42 Guinness World Records).",
+      "name": "Akshar Yoga Teacher Training Programme (200-Hour TTC – Online)",
+      "description": "Bharat Yoga Kranti — 100% Fully Funded Scholarship for those needing financial support. Covers online training, digital study materials, practical and theoretical education, assessment and course completion certification. Upcoming batches: 15 January 2027 and 15 March 2027.",
       "provider": {
-        "@id": "https://aksharyoga.com/#organization"
+        "@type": "EducationalOrganization",
+        "name": "Akshar Yoga Kendraa"
       },
-      "timeRequired": "P45D",
-      "coursePrerequisites": "Indian citizen aged 18 to 45 years, minimum 10th standard pass (CBSE/ICSE/State Board), annual family income less than INR 7 Lakhs, no prior criminal record, no major health issues, and commitment to >=85% live attendance.",
-      "educationalCredentialAwarded": "Akshar Yoga Kendraa 200-Hour Course Completion Certificate (Ministry of AYUSH YCB Recognized Institution)",
-      "inLanguage": "en",
-      "isAccessibleForFree": true,
-      "hasCourseInstance": [
-        {
-          "@type": "CourseInstance",
-          "courseMode": "online",
-          "courseWorkload": "PT200H",
-          "courseSchedule": {
-            "@type": "Schedule",
-            "repeatFrequency": "P1D",
-            "duration": "P45D"
-          }
-        }
-      ],
-      "offers": [
-        {
-          "@type": "Offer",
-          "name": "Full Tuition Scholarship (India Residents)",
-          "description": "100% free tuition coverage for 45 days (200 hours): 120h live classes, 60h recorded lectures, 20h assignments, digital manual, 50 specialised videos, 2 sessions with Himalayan Siddhaa Akshar, 12-month portal access, final evaluation (+1 complimentary re-attempt), and 200-Hour Certificate.",
-          "price": "0",
-          "priceCurrency": "INR",
-          "category": "Full Tuition Scholarship",
-          "availability": "https://schema.org/InStock",
-          "url": "https://aksharyoga.com/online-ttc-scholarship#eligibility"
-        }
-      ]
-    },
-    {
-      "@type": "FAQPage",
-      "mainEntity": [
-        {
-          "@type": "Question",
-          "name": "Is tuition really zero under the 45-Day Online 200-Hour Yoga TTC Scholarship?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Yes. Selected Indian candidates pay INR 0 tuition for all 45 days (200 hours), digital materials, 12-month portal access, final assessment (with 1 complimentary re-attempt), and official Akshar Yoga Kendraa 200-Hour Course Completion Certificate."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "What are the eligibility requirements and verification documents?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Open exclusively to Indian citizens aged 18 to 45 years with at least 10th standard pass, annual family income less than INR 7,00,000 (7 Lakhs/annum) verified via BPL Card or Self-Attested Income Certificate, no prior criminal record, no major health issues, Aadhaar Card (front and back) upload, optional 3-question video introduction, and commitment to >=85% live online attendance over 45 days."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Which daily live IST batches are available across India?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Two daily live IST batches run at Early Morning 6:00 AM IST and Evening 6:00 PM IST with flexible same-day batch switching."
-          }
-        }
-      ]
+      "courseMode": "online",
+      "isAccessibleForFree": true
     }
   ]
 }

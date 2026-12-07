@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Scholarship Application | Akshar Yoga Kendraa</title>
+  <meta name="description" content="Bharat Yoga Kranti — 100% Fully Funded Scholarship application for the Akshar Yoga Teacher Training Programme (200-Hour TTC – Online).">
+
+  <!-- Fonts: Plus Jakarta Sans & Cormorant Garamond -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- Top Recognition Bar -->
+  <div class="top-bar">
+    Leading Yoga Institution &bull; (Yoga Certification Board, Ministry of AYUSH, Government of India)
+  </div>
+
+  <!-- Header -->
+  <header class="site-header" id="site-header">
+    <div class="page-canvas header-container header-container-centered">
+      <a href="index.html" class="brand-link" aria-label="Akshar Yoga Kendraa">
+        <img src="images/akshar_yoga_logo.png" alt="Akshar Yoga Kendraa" class="brand-logo-img" width="38" height="38">
+        <span class="brand-title">AKSHAR YOGA KENDRAA&reg;</span>
+      </a>
+    </div>
+  </header>
+
+  <main class="apply-page-main">
+    <div class="page-canvas">
+      <div class="apply-page-shell">
+
+        <div class="apply-page-hero">
+          <div class="hero-badge-pill">
+            <span class="hero-pulse-dot"></span>
+            <span>BHARAT YOGA KRANTI</span>
+          </div>
+          <h1 class="apply-page-h1">100% Fully Funded Scholarship</h1>
+          <p class="apply-page-program"><strong>Akshar Yoga Teacher Training Programme</strong></p>
+          <p class="apply-page-meta">(200-Hour TTC &ndash; Online)</p>
+          <p class="apply-page-support">(For those needing financial support)</p>
+        </div>
+
+        <div class="apply-card">
+          <div class="form-progress-bar">
+            <span class="progress-step active" data-step-indicator="0">01 Personal details</span>
+            <span class="progress-step" data-step-indicator="1">02 Background</span>
+            <span class="progress-step" data-step-indicator="2">03 Declaration</span>
+          </div>
+
+          <form id="standalone-application-form" data-scholarship-form novalidate>
+            <!-- Step 1: Personal details -->
+            <section class="wizard-panel" data-step-panel="0">
+              <h2 class="form-step-heading">Scholarship application</h2>
+              <p class="form-step-sub">Please enter your personal information.</p>
+
+              <div class="form-group">
+                <label class="form-label" for="page-full-name">Full name *</label>
+                <input type="text" id="page-full-name" name="fullName" class="form-input" required autocomplete="name" placeholder="As per government ID">
+              </div>
+
+              <div class="form-grid-two">
+                <div class="form-group">
+                  <label class="form-label" for="page-dob">Date of birth *</label>
+                  <input type="date" id="page-dob" name="dob" class="form-input" required>
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="page-gender">Gender *</label>
+                  <select id="page-gender" name="gender" class="form-select" required>
+                    <option value="">Select</option>
+                    <option>Female</option>
+                    <option>Male</option>
+                    <option>Other</option>
+                    <option>Prefer not to say</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="page-mobile">Mobile number *</label>
+                <input type="tel" id="page-mobile" name="mobile" class="form-input" required pattern="[0-9+ ()-]{10,15}" placeholder="+91">
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="page-whatsapp">WhatsApp number</label>
+                <input type="tel" id="page-whatsapp" name="whatsapp" class="form-input">
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="page-email">Email address *</label>
+                <input type="email" id="page-email" name="email" class="form-input" required>
+              </div>
+
+              <div class="form-grid-two">
+                <div class="form-group">
+                  <label class="form-label" for="page-state">State *</label>
+                  <input type="text" id="page-state" name="state" class="form-input" required>
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="page-city">City / District *</label>
+                  <input type="text" id="page-city" name="city" class="form-input" required>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="page-pin">PIN code</label>
+                <input type="text" id="page-pin" name="pinCode" class="form-input" inputmode="numeric" pattern="[0-9]{6}">
+              </div>
+
+              <div class="wizard-btn-row">
+                <button type="button" class="btn btn-chocolate" data-action="next" style="width: 100%;">
+                  <span>CONTINUE APPLICATION</span>
+                </button>
+              </div>
+            </section>
+
+            <!-- Step 2: Educational & financial background -->
+            <section class="wizard-panel" data-step-panel="1" hidden>
+              <h2 class="form-step-heading">Educational &amp; financial background</h2>
+
+              <div class="form-group">
+                <label class="form-label" for="page-qualification">Highest educational qualification *</label>
+                <select id="page-qualification" name="qualification" class="form-select" required>
+                  <option value="">Select</option>
+                  <option>10th Standard</option>
+                  <option>12th Standard</option>
+                  <option>Diploma</option>
+                  <option>Graduate</option>
+                  <option>Postgraduate</option>
+                  <option>Other</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="page-occupation">Current occupation *</label>
+                <select id="page-occupation" name="occupation" class="form-select" required>
+                  <option value="">Select</option>
+                  <option>Student</option>
+                  <option>Employed</option>
+                  <option>Self-employed</option>
+                  <option>Homemaker</option>
+                  <option>Yoga teacher</option>
+                  <option>Currently unemployed</option>
+                  <option>Other</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="page-income">Annual family income *</label>
+                <select id="page-income" name="income" class="form-select" required>
+                  <option value="">Select</option>
+                  <option>Below &#8377;1 lakh</option>
+                  <option>&#8377;1&ndash;3 lakh</option>
+                  <option>&#8377;3&ndash;5 lakh</option>
+                  <option>&#8377;5&ndash;7 lakh</option>
+                  <option>Above &#8377;7 lakh</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="page-experience">Previous Yoga experience *</label>
+                <select id="page-experience" name="experience" class="form-select" required>
+                  <option value="">Select</option>
+                  <option>Beginner</option>
+                  <option>Regular practitioner</option>
+                  <option>Yoga teacher</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="page-why-scholarship">Why are you applying for this scholarship? *</label>
+                <textarea id="page-why-scholarship" name="whyScholarship" class="form-textarea" rows="3" required></textarea>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="page-why-teacher">Why do you wish to become a Yoga teacher? *</label>
+                <textarea id="page-why-teacher" name="whyTeacher" class="form-textarea" rows="3" required></textarea>
+              </div>
+
+              <div class="wizard-btn-row">
+                <button type="button" class="btn btn-outline-dark" data-action="back" data-target-step="0" style="flex: 1;">
+                  BACK
+                </button>
+                <button type="button" class="btn btn-chocolate" data-action="next" style="flex: 2;">
+                  CONTINUE
+                </button>
+              </div>
+            </section>
+
+            <!-- Step 3: Batch selection & declaration -->
+            <section class="wizard-panel" data-step-panel="2" hidden>
+              <h2 class="form-step-heading">Batch selection &amp; declaration</h2>
+
+              <div class="form-group">
+                <label class="form-label" for="page-batch">Preferred batch *</label>
+                <select id="page-batch" name="preferredBatch" class="form-select" required>
+                  <option value="">Select batch</option>
+                  <option>15 January 2027</option>
+                  <option>15 March 2027</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <div class="declaration-card">
+                  <label class="declaration-check-item" for="page-decl-1">
+                    <input type="checkbox" id="page-decl-1" name="declAccurate" required>
+                    <span>I confirm that the information provided is accurate.</span>
+                  </label>
+
+                  <label class="declaration-check-item" for="page-decl-2">
+                    <input type="checkbox" id="page-decl-2" name="declComplete" required>
+                    <span>I commit to completing the entire 200-hour programme.</span>
+                  </label>
+
+                  <label class="declaration-check-item" for="page-decl-3">
+                    <input type="checkbox" id="page-decl-3" name="declDiscipline" required>
+                    <span>I agree to maintain discipline, attendance and professional conduct.</span>
+                  </label>
+
+                  <label class="declaration-check-item" for="page-decl-4">
+                    <input type="checkbox" id="page-decl-4" name="declSelection" required>
+                    <span>I understand that admission is subject to scholarship selection.</span>
+                  </label>
+
+                  <label class="declaration-check-item" for="page-decl-5">
+                    <input type="checkbox" id="page-decl-5" name="declConsent" required>
+                    <span>I consent to application-related communication.</span>
+                  </label>
+                </div>
+              </div>
+
+              <div class="wizard-btn-row">
+                <button type="button" class="btn btn-outline-dark" data-action="back" data-target-step="1" style="flex: 1;">
+                  BACK
+                </button>
+                <button type="button" class="btn btn-chocolate" data-action="next" style="flex: 2;">
+                  SUBMIT APPLICATION
+                </button>
+              </div>
+            </section>
+
+            <!-- Step 4: Confirmation Preview -->
+            <section class="wizard-panel confirmation-box" data-step-panel="3" hidden>
+              <div class="confirmation-emblem" aria-hidden="true">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="20 6 9 17 4 12"></polyline>
+                </svg>
+              </div>
+              <h2 class="confirmation-heading">Namho Himalaya!</h2>
+              <p class="confirmation-sub">Application confirmation preview</p>
+              <p class="confirmation-copy">
+                This demonstration has reached the end of the application journey. No information has been submitted or stored.
+              </p>
+              <p class="confirmation-copy">
+                In the live version, a unique application number will appear here after successful submission.
+              </p>
+              <p class="confirmation-closing">
+                <strong>Sarvamangala</strong><br>
+                Team Akshar Yoga Kendraa
+              </p>
+              <button type="button" class="btn btn-chocolate" data-action="reset">
+                START AGAIN
+              </button>
+            </section>
+          </form>
+        </div>
+
+        <p class="form-note-bar">
+          No application fees. No registration fees. No hidden charges.<br>
+          Design preview &mdash; please use sample information only.
+        </p>
+
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer site-footer-centered">
+    <div class="page-canvas">
+      <div class="footer-bottom footer-bottom-centered">
+        <p>&copy; Akshar Yoga Kendraa</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
