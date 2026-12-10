@@ -102,8 +102,8 @@ const requiredFormPhrases = [
   'Above &#8377;7 lakh',
   'Previous Yoga experience *',
   'Regular practitioner',
-  'Why are you applying for this scholarship? *',
-  'Why do you wish to become a Yoga teacher? *',
+  'Why would you like to apply for this scholarship? *',
+  'Why would you like to become a Yoga teacher? *',
   'Batch selection &amp; declaration',
   'Preferred batch *',
   'I confirm that the information provided is accurate.',
@@ -112,15 +112,17 @@ const requiredFormPhrases = [
   'I understand that admission is subject to scholarship selection.',
   'I consent to application-related communication.',
   'SUBMIT APPLICATION',
-  'Namho Himalaya!',
-  'Application confirmation preview',
-  'This demonstration has reached the end of the application journey. No information has been submitted or stored.',
-  'In the live version, a unique application number will appear here after successful submission.',
+  'Namaste!',
+  'APPLICATION JOURNEY COMPLETED',
+  'Thank you for taking the time to complete your application for the Akshar Yoga Teacher Training Programme.',
+  'Your interest in learning and sharing the wisdom of Yoga is sincerely appreciated.',
+  'Once your application has been successfully submitted, the application reference number will be displayed here for future communication.',
+  'We look forward to accompanying you on this meaningful journey of learning, growth and self-discovery.',
+  'With warm regards,',
   'Sarvamangala',
   'Team Akshar Yoga Kendraa',
   'START AGAIN',
-  'No application fees. No registration fees. No hidden charges.',
-  'Design preview'
+  'No application fees. No registration fees. No hidden charges.'
 ];
 
 requiredFormPhrases.forEach(phrase => {
