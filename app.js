@@ -6,6 +6,11 @@
 (function () {
   'use strict';
 
+  function trackEvent(eventName, params) {
+    window.dataLayer = window.dataLayer || [];
+    window.dataLayer.push(Object.assign({ event: eventName }, params || {}));
+  }
+
   /* ========================================================================
      1. HEADER, MOBILE DRAWER, SMOOTH SCROLL & STICKY BAR
      ======================================================================== */
@@ -264,10 +269,11 @@
       submitBtn.textContent = 'SUBMITTING...';
 
       try {
+        const payload = collectPayload();
         const res = await fetch('/api/scholarship/submit', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(collectPayload()),
+          body: JSON.stringify(payload),
         });
 
         const data = await res.json().catch(() => ({}));
@@ -282,6 +288,11 @@
 
         if (refValueEl) refValueEl.textContent = data.applicationId;
         if (refBox) refBox.hidden = false;
+        trackEvent('generate_lead', {
+          application_id: data.applicationId,
+          preferred_batch: payload.preferredBatch,
+          website_bucket: 'Bharatyogakrantionline',
+        });
         showStep(currentStep + 1, true);
       } catch (_err) {
         showError(
@@ -309,6 +320,10 @@
     formEl.querySelectorAll('[data-action="next"]').forEach(btn => {
       btn.addEventListener('click', () => {
         if (!validateCurrentStep()) return;
+        trackEvent('scholarship_step_complete', {
+          step_number: currentStep + 1,
+          form_id: formEl.id || 'scholarship_form',
+        });
         showStep(currentStep + 1, true);
       });
     });
@@ -399,6 +414,7 @@
         if (modalForm) {
           wizardControllers.get(modalForm)?.resetForm(false);
         }
+        trackEvent('apply_modal_open', { form_type: 'scholarship_modal' });
         openModal('modal-application');
       });
     });
