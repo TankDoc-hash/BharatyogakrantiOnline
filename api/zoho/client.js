@@ -18,6 +18,7 @@ let cachedAccessToken = null;
 let cachedTokenExpiresAt = 0;
 
 const SERVERLESS_RETRY_CAP_MS = 5000;
+const WEBSITE_BUCKET = 'Bharatyogakrantionline';
 
 function getZohoConfig() {
   return {
@@ -227,6 +228,7 @@ async function createScholarshipLead(applicationId, input, submittedAt) {
       ? `Bharat Yoga Kranti Online Scholarship (${String(input.utm_source).trim().slice(0, 50)})`
       : 'Bharat Yoga Kranti Online Scholarship',
     Lead_Status: 'Scholarship Application Received',
+    Website_Bucket: WEBSITE_BUCKET,
     Description: buildApplicationDescription(applicationId, input, submittedAt),
   };
 

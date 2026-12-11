@@ -19,6 +19,7 @@ const { isZohoConfigured, createScholarshipLead } = require('../zoho/client');
 const SEQUENCE_PREFIX = 'AYK-OS';
 const SEQUENCE_PAD_LENGTH = 5;
 const REDIS_COUNTER_KEY = 'ayk_os_application_seq';
+const WEBSITE_BUCKET = 'Bharatyogakrantionline';
 
 let inMemorySequence = 0;
 
@@ -221,6 +222,7 @@ async function sendToZohoFlow(webhookUrl, applicationId, body, now) {
     preferredBatch: String(body.preferredBatch || '').trim(),
     leadSource: 'Bharat Yoga Kranti Online Scholarship',
     leadStatus: 'Scholarship Application Received',
+    Website_Bucket: WEBSITE_BUCKET,
     declarationsAccepted: 'Yes (All 5 confirmed)',
     fullSummary: buildSummaryText(applicationId, body, submittedAtIST),
     utm_source: String(body.utm_source || '').trim(),
