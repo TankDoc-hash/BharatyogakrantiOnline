@@ -8,6 +8,7 @@ yarn-debug.log*
 
 # Environment & Editor
 .env
+.sequence-counter.json
 .DS_Store
 Thumbs.db
 .vscode/

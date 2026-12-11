@@ -116,8 +116,34 @@
     const refBox = formEl.querySelector('[data-application-id-box]');
     const refValueEl = formEl.querySelector('[data-application-id]');
     const copyRefBtn = formEl.querySelector('[data-action="copy-ref"]');
+    const mobileInput = formEl.querySelector('input[name="mobile"]');
+    const whatsappInput = formEl.querySelector('input[name="whatsapp"]');
+    const sameAsMobileCheckbox = formEl.querySelector('[data-same-as-mobile]');
     let currentStep = 0;
     let isSubmitting = false;
+
+    // Auto-populate WhatsApp number when "Same as mobile number" is checked
+    if (mobileInput && whatsappInput && sameAsMobileCheckbox) {
+      sameAsMobileCheckbox.addEventListener('change', () => {
+        if (sameAsMobileCheckbox.checked) {
+          whatsappInput.value = mobileInput.value;
+        } else {
+          whatsappInput.focus();
+        }
+      });
+
+      mobileInput.addEventListener('input', () => {
+        if (sameAsMobileCheckbox.checked) {
+          whatsappInput.value = mobileInput.value;
+        }
+      });
+
+      whatsappInput.addEventListener('input', () => {
+        if (sameAsMobileCheckbox.checked && whatsappInput.value !== mobileInput.value) {
+          sameAsMobileCheckbox.checked = false;
+        }
+      });
+    }
 
     function showError(message) {
       if (!errorBanner) return;

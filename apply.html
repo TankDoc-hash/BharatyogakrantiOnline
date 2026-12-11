@@ -88,8 +88,14 @@
               </div>
 
               <div class="form-group">
-                <label class="form-label" for="page-whatsapp">WhatsApp number</label>
-                <input type="tel" id="page-whatsapp" name="whatsapp" class="form-input">
+                <div class="form-label-row">
+                  <label class="form-label" for="page-whatsapp">WhatsApp number</label>
+                  <label class="inline-check-label" for="page-whatsapp-same">
+                    <input type="checkbox" id="page-whatsapp-same" data-same-as-mobile>
+                    <span>WhatsApp number same as mobile number</span>
+                  </label>
+                </div>
+                <input type="tel" id="page-whatsapp" name="whatsapp" class="form-input" placeholder="+91">
               </div>
 
               <div class="form-group">

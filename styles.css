@@ -1999,6 +1999,37 @@ button {
   text-align: left;
 }
 
+.form-label-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px 12px;
+  margin-bottom: 6px;
+}
+
+.form-label-row .form-label {
+  margin-bottom: 0;
+}
+
+.inline-check-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--emerald-800);
+  cursor: pointer;
+  user-select: none;
+}
+
+.inline-check-label input[type="checkbox"] {
+  width: 15px;
+  height: 15px;
+  accent-color: var(--emerald-800);
+  cursor: pointer;
+}
+
 /* ==========================================================================
    STANDALONE APPLY.HTML LAYOUT
    ========================================================================== */
