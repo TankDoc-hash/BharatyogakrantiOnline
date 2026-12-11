@@ -1,7 +1,6 @@
 /**
  * Akshar Yoga Kendraa | Bharat Yoga Kranti
- * Navigation, Modal, Multi-Step Application Preview & Scroll Animations
- * Note: Preview demonstration only — no applicant data is submitted or stored.
+ * Navigation, Modal, Multi-Step Scholarship Application (Zoho CRM v8.0) & Scroll Animations
  */
 
 (function () {
@@ -113,7 +112,58 @@
     const container = formEl.closest('.modal-window, .apply-card') || formEl.parentElement;
     const panels = Array.from(formEl.querySelectorAll('[data-step-panel]'));
     const indicators = Array.from(container.querySelectorAll('[data-step-indicator]'));
+    const errorBanner = formEl.querySelector('[data-submit-error]');
+    const refBox = formEl.querySelector('[data-application-id-box]');
+    const refValueEl = formEl.querySelector('[data-application-id]');
+    const copyRefBtn = formEl.querySelector('[data-action="copy-ref"]');
     let currentStep = 0;
+    let isSubmitting = false;
+
+    function showError(message) {
+      if (!errorBanner) return;
+      errorBanner.textContent = message;
+      errorBanner.hidden = false;
+    }
+
+    function clearError() {
+      if (!errorBanner) return;
+      errorBanner.textContent = '';
+      errorBanner.hidden = true;
+    }
+
+    function collectPayload() {
+      const formData = new FormData(formEl);
+      const urlParams = new URLSearchParams(window.location.search);
+      return {
+        fullName: String(formData.get('fullName') || '').trim(),
+        dob: String(formData.get('dob') || '').trim(),
+        gender: String(formData.get('gender') || '').trim(),
+        mobile: String(formData.get('mobile') || '').trim(),
+        whatsapp: String(formData.get('whatsapp') || '').trim(),
+        email: String(formData.get('email') || '').trim(),
+        state: String(formData.get('state') || '').trim(),
+        city: String(formData.get('city') || '').trim(),
+        pinCode: String(formData.get('pinCode') || '').trim(),
+        qualification: String(formData.get('qualification') || '').trim(),
+        occupation: String(formData.get('occupation') || '').trim(),
+        income: String(formData.get('income') || '').trim(),
+        experience: String(formData.get('experience') || '').trim(),
+        whyScholarship: String(formData.get('whyScholarship') || '').trim(),
+        whyTeacher: String(formData.get('whyTeacher') || '').trim(),
+        preferredBatch: String(formData.get('preferredBatch') || '').trim(),
+        declAccurate: formData.get('declAccurate') === 'on',
+        declComplete: formData.get('declComplete') === 'on',
+        declDiscipline: formData.get('declDiscipline') === 'on',
+        declSelection: formData.get('declSelection') === 'on',
+        declConsent: formData.get('declConsent') === 'on',
+        utm_source: urlParams.get('utm_source') || '',
+        utm_medium: urlParams.get('utm_medium') || '',
+        utm_campaign: urlParams.get('utm_campaign') || '',
+        utm_content: urlParams.get('utm_content') || '',
+        utm_term: urlParams.get('utm_term') || '',
+        pageUrl: window.location.href,
+      };
+    }
 
     function scrollToFormTop() {
       const modalWin = formEl.closest('.modal-window');
@@ -170,7 +220,52 @@
     function resetForm(shouldScroll = false) {
       formEl.reset();
       panels.forEach(clearFieldErrors);
+      clearError();
+      if (refValueEl) refValueEl.textContent = '';
+      if (refBox) refBox.hidden = true;
+      if (copyRefBtn) copyRefBtn.textContent = 'COPY REFERENCE NUMBER';
       showStep(0, shouldScroll);
+    }
+
+    async function handleApplicationSubmit(submitBtn) {
+      if (isSubmitting) return;
+      clearError();
+      if (!validateCurrentStep()) return;
+
+      isSubmitting = true;
+      const originalLabel = submitBtn.textContent;
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'SUBMITTING...';
+
+      try {
+        const res = await fetch('/api/scholarship/submit', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(collectPayload()),
+        });
+
+        const data = await res.json().catch(() => ({}));
+
+        if (!res.ok || !data.ok || !data.applicationId) {
+          showError(
+            data.error ||
+              'Unable to submit your application right now. Please try again in a moment.'
+          );
+          return;
+        }
+
+        if (refValueEl) refValueEl.textContent = data.applicationId;
+        if (refBox) refBox.hidden = false;
+        showStep(currentStep + 1, true);
+      } catch (_err) {
+        showError(
+          'Network error while submitting your application. Please check your internet connection and try again.'
+        );
+      } finally {
+        isSubmitting = false;
+        submitBtn.disabled = false;
+        submitBtn.textContent = originalLabel;
+      }
     }
 
     formEl.addEventListener('input', e => {
@@ -191,6 +286,28 @@
         showStep(currentStep + 1, true);
       });
     });
+
+    formEl.querySelectorAll('[data-action="submit"]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        handleApplicationSubmit(btn);
+      });
+    });
+
+    if (copyRefBtn) {
+      copyRefBtn.addEventListener('click', async () => {
+        const refText = refValueEl ? refValueEl.textContent.trim() : '';
+        if (!refText) return;
+        try {
+          await navigator.clipboard.writeText(refText);
+          copyRefBtn.textContent = 'COPIED!';
+          setTimeout(() => {
+            copyRefBtn.textContent = 'COPY REFERENCE NUMBER';
+          }, 2000);
+        } catch (_err) {
+          // Clipboard API may be unavailable on insecure origins
+        }
+      });
+    }
 
     formEl.querySelectorAll('[data-action="back"]').forEach(btn => {
       btn.addEventListener('click', () => {

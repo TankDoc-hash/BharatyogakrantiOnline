@@ -674,17 +674,19 @@
             </div>
           </div>
 
+          <div class="form-submit-error" data-submit-error role="alert" hidden></div>
+
           <div class="wizard-btn-row">
             <button type="button" class="btn btn-outline-dark" data-action="back" data-target-step="1" style="flex: 1;">
               BACK
             </button>
-            <button type="button" class="btn btn-chocolate" data-action="next" style="flex: 2;">
+            <button type="button" class="btn btn-chocolate" data-action="submit" style="flex: 2;">
               SUBMIT APPLICATION
             </button>
           </div>
         </section>
 
-        <!-- Step 4: Confirmation Preview -->
+        <!-- Step 4: Confirmation -->
         <section class="wizard-panel confirmation-box" data-step-panel="3" hidden>
           <div class="confirmation-emblem" aria-hidden="true">
             <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -693,6 +695,13 @@
           </div>
           <h4 class="confirmation-heading">Namaste!</h4>
           <p class="confirmation-sub">APPLICATION JOURNEY COMPLETED</p>
+          <div class="confirmation-ref-card" data-application-id-box hidden>
+            <span class="confirmation-ref-label">Application Reference Number</span>
+            <span class="confirmation-ref-value" data-application-id></span>
+            <button type="button" class="confirmation-ref-copy" data-action="copy-ref">
+              COPY REFERENCE NUMBER
+            </button>
+          </div>
           <p class="confirmation-copy">
             Thank you for taking the time to complete your application for the Akshar Yoga Teacher Training Programme.
           </p>
