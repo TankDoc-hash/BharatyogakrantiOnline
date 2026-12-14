@@ -130,6 +130,7 @@ function buildSummaryText(applicationId, body, submittedAtIST) {
     `Annual Family Income: ${body.income || ''}`,
     `Previous Yoga Experience: ${body.experience || ''}`,
     `Preferred Batch: ${body.preferredBatch || ''}`,
+    `Preferred Time Slot: ${body.timeSlot || ''}`,
     '',
     `1. Why would you like to apply for this scholarship?`,
     `${body.whyScholarship || ''}`,
@@ -159,6 +160,7 @@ function validatePayload(body) {
     ['whyScholarship', 'Why would you like to apply for this scholarship?'],
     ['whyTeacher', 'Why would you like to become a Yoga teacher?'],
     ['preferredBatch', 'Preferred batch'],
+    ['timeSlot', 'Preferred time slot'],
   ];
 
   for (const [key, label] of requiredFields) {
@@ -220,6 +222,7 @@ async function sendToZohoFlow(webhookUrl, applicationId, body, now) {
     whyScholarship: String(body.whyScholarship || '').trim(),
     whyTeacher: String(body.whyTeacher || '').trim(),
     preferredBatch: String(body.preferredBatch || '').trim(),
+    timeSlot: String(body.timeSlot || '').trim(),
     leadSource: 'Bharat Yoga Kranti Online Scholarship',
     leadStatus: 'Scholarship Application Received',
     Website_Bucket: WEBSITE_BUCKET,

@@ -136,6 +136,7 @@ function buildApplicationDescription(applicationId, input, submittedAt) {
     '',
     '--- Batch Selection & Declarations ---',
     `Preferred Batch: ${input.preferredBatch || ''}`,
+    `Preferred Time Slot: ${input.timeSlot || ''}`,
     `Information Accurate: ${input.declAccurate ? 'Yes' : 'No'}`,
     `Commit to 200-Hour Programme: ${input.declComplete ? 'Yes' : 'No'}`,
     `Discipline & Conduct Agreed: ${input.declDiscipline ? 'Yes' : 'No'}`,

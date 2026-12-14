@@ -186,6 +186,7 @@
         whyScholarship: String(formData.get('whyScholarship') || '').trim(),
         whyTeacher: String(formData.get('whyTeacher') || '').trim(),
         preferredBatch: String(formData.get('preferredBatch') || '').trim(),
+        timeSlot: String(formData.get('timeSlot') || '').trim(),
         declAccurate: formData.get('declAccurate') === 'on',
         declComplete: formData.get('declComplete') === 'on',
         declDiscipline: formData.get('declDiscipline') === 'on',
@@ -295,6 +296,7 @@
         trackEvent('generate_lead', {
           application_id: data.applicationId,
           preferred_batch: payload.preferredBatch,
+          time_slot: payload.timeSlot,
           website_bucket: 'Bharatyogakrantionline',
         });
         showStep(currentStep + 1, true);
