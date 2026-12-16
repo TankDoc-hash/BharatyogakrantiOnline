@@ -183,6 +183,13 @@
                 </svg>
                 <span>Upcoming batches: 15 January &amp; 15 March 2027</span>
               </span>
+              <span class="hero-tag-item">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="12" cy="12" r="10"></circle>
+                  <polyline points="12 6 12 12 16 14"></polyline>
+                </svg>
+                <span>Batch timings: 7 AM - 9 AM &amp; 7 PM - 9 PM</span>
+              </span>
             </div>
           </div>
 
@@ -366,10 +373,48 @@
           <div class="batch-hygge-card reveal-on-scroll">
             <span class="batch-local-chip">First online batch</span>
             <span class="batch-ist-time">15 January 2027</span>
+            <div class="batch-timings-wrap">
+              <span class="batch-timings-label">Batch timings</span>
+              <div class="batch-timings-slots">
+                <span class="batch-timing-pill">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <polyline points="12 6 12 12 16 14"></polyline>
+                  </svg>
+                  <span>7 AM - 9 AM</span>
+                </span>
+                <span class="batch-timing-pill">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <polyline points="12 6 12 12 16 14"></polyline>
+                  </svg>
+                  <span>7 PM - 9 PM</span>
+                </span>
+              </div>
+            </div>
           </div>
           <div class="batch-hygge-card reveal-on-scroll">
             <span class="batch-local-chip">Second online batch</span>
             <span class="batch-ist-time">15 March 2027</span>
+            <div class="batch-timings-wrap">
+              <span class="batch-timings-label">Batch timings</span>
+              <div class="batch-timings-slots">
+                <span class="batch-timing-pill">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <polyline points="12 6 12 12 16 14"></polyline>
+                  </svg>
+                  <span>7 AM - 9 AM</span>
+                </span>
+                <span class="batch-timing-pill">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <polyline points="12 6 12 12 16 14"></polyline>
+                  </svg>
+                  <span>7 PM - 9 PM</span>
+                </span>
+              </div>
+            </div>
           </div>
         </div>
       </div>
@@ -531,7 +576,7 @@
 
           <div class="form-group">
             <label class="form-label" for="app-mobile">Mobile number *</label>
-            <input type="tel" id="app-mobile" name="mobile" class="form-input" required pattern="[0-9+ ()-]{10,15}" placeholder="+91">
+            <input type="tel" id="app-mobile" name="mobile" class="form-input" required inputmode="numeric" maxlength="10" pattern="[0-9]{10}" title="Please enter a 10-digit mobile number" placeholder="10-digit mobile number">
           </div>
 
           <div class="form-group">
@@ -542,7 +587,7 @@
                 <span>WhatsApp number same as mobile number</span>
               </label>
             </div>
-            <input type="tel" id="app-whatsapp" name="whatsapp" class="form-input" placeholder="+91">
+            <input type="tel" id="app-whatsapp" name="whatsapp" class="form-input" inputmode="numeric" maxlength="10" pattern="[0-9]{10}" title="Please enter a 10-digit WhatsApp number" placeholder="10-digit WhatsApp number">
           </div>
 
           <div class="form-group">

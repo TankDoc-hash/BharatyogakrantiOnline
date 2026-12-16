@@ -174,9 +174,14 @@ function validatePayload(body) {
     return 'Please enter a valid email address.';
   }
 
-  const cleanMobile = String(body.mobile).replace(/\D/g, '');
-  if (cleanMobile.length < 10 || cleanMobile.length > 15) {
-    return 'Please enter a valid mobile number.';
+  const mobile = String(body.mobile || '').trim();
+  if (!/^\d{10}$/.test(mobile)) {
+    return 'Mobile number must be exactly 10 digits.';
+  }
+
+  const whatsapp = String(body.whatsapp || '').trim();
+  if (whatsapp && !/^\d{10}$/.test(whatsapp)) {
+    return 'WhatsApp number must be exactly 10 digits.';
   }
 
   const requiredDeclarations = [

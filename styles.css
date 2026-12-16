@@ -1328,6 +1328,48 @@ button {
   line-height: 1.15;
 }
 
+.batch-timings-wrap {
+  width: 100%;
+  padding-top: 14px;
+  margin-top: 2px;
+  border-top: 1px solid var(--border-subtle);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.batch-timings-label {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-500);
+}
+
+.batch-timings-slots {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.batch-timing-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--emerald-900);
+  background-color: var(--bg-card-tint);
+  border: 1px solid var(--border-subtle);
+  padding: 6px 12px;
+  border-radius: var(--radius-pill);
+}
+
+.batch-timing-pill svg {
+  color: var(--gold-600);
+  flex-shrink: 0;
+}
+
 /* ==========================================================================
    SECTION 6: ADMISSION (Connected 3-Step Timeline)
    ========================================================================== */

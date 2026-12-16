@@ -131,11 +131,43 @@
     let currentStep = 0;
     let isSubmitting = false;
 
+    function validatePhoneField(inputEl, label, isRequired) {
+      if (!inputEl) return;
+      const val = inputEl.value.trim();
+      if (!val) {
+        inputEl.setCustomValidity(isRequired ? `${label} is required.` : '');
+        return;
+      }
+      if (!/^\d{10}$/.test(val)) {
+        inputEl.setCustomValidity(`${label} must be exactly 10 digits.`);
+        return;
+      }
+      inputEl.setCustomValidity('');
+    }
+
+    if (mobileInput) {
+      validatePhoneField(mobileInput, 'Mobile number', true);
+      mobileInput.addEventListener('input', () => {
+        validatePhoneField(mobileInput, 'Mobile number', true);
+      });
+    }
+
+    if (whatsappInput) {
+      validatePhoneField(whatsappInput, 'WhatsApp number', false);
+      whatsappInput.addEventListener('input', () => {
+        validatePhoneField(whatsappInput, 'WhatsApp number', false);
+      });
+    }
+
     // Auto-populate WhatsApp number when "Same as mobile number" is checked
     if (mobileInput && whatsappInput && sameAsMobileCheckbox) {
       sameAsMobileCheckbox.addEventListener('change', () => {
         if (sameAsMobileCheckbox.checked) {
           whatsappInput.value = mobileInput.value;
+          validatePhoneField(whatsappInput, 'WhatsApp number', false);
+          if (whatsappInput.checkValidity()) {
+            whatsappInput.classList.remove('input-error');
+          }
         } else {
           whatsappInput.focus();
         }
@@ -144,6 +176,10 @@
       mobileInput.addEventListener('input', () => {
         if (sameAsMobileCheckbox.checked) {
           whatsappInput.value = mobileInput.value;
+          validatePhoneField(whatsappInput, 'WhatsApp number', false);
+          if (whatsappInput.checkValidity()) {
+            whatsappInput.classList.remove('input-error');
+          }
         }
       });
 
@@ -255,6 +291,8 @@
 
     function resetForm(shouldScroll = false) {
       formEl.reset();
+      validatePhoneField(mobileInput, 'Mobile number', true);
+      validatePhoneField(whatsappInput, 'WhatsApp number', false);
       panels.forEach(clearFieldErrors);
       clearError();
       if (refValueEl) refValueEl.textContent = '';
