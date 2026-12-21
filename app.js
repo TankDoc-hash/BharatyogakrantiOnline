@@ -337,6 +337,9 @@
           time_slot: payload.timeSlot,
           website_bucket: 'Bharatyogakrantionline',
         });
+        if (typeof window.refreshSubmissionCount === 'function') {
+          window.refreshSubmissionCount();
+        }
         showStep(currentStep + 1, true);
       } catch (_err) {
         showError(
@@ -591,6 +594,119 @@
   }
 
   /* ========================================================================
+     5. LIVE SUBMISSION COUNTER (TOP RIBBON)
+     ======================================================================== */
+  function initLiveSubmissionCounter() {
+    const BASE_COUNT = 100;
+    const counterPills = document.querySelectorAll('.top-bar-counter');
+    const countEls = document.querySelectorAll('[data-submission-count]');
+    const labelEls = document.querySelectorAll('[data-submission-label]');
+    if (!countEls.length) return;
+
+    const prefersReduced = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+    let displayedCount = 0;
+    let hasAnimatedInitial = false;
+    let activeRaf = null;
+
+    function applyText(num) {
+      const safeNum = Math.max(0, Math.round(num));
+      const formatted = safeNum.toLocaleString('en-IN');
+      const label = safeNum === 1 ? 'Application Received' : 'Applications Received';
+      countEls.forEach(el => {
+        el.textContent = formatted;
+      });
+      labelEls.forEach(el => {
+        el.textContent = label;
+      });
+    }
+
+    function triggerPulse() {
+      if (prefersReduced) return;
+      counterPills.forEach(pill => {
+        pill.classList.remove('is-updating');
+        void pill.offsetWidth;
+        pill.classList.add('is-updating');
+      });
+    }
+
+    function animateTo(targetRaw, durationMs) {
+      const target = Math.max(BASE_COUNT, parseInt(String(targetRaw), 10) || BASE_COUNT);
+
+      if (prefersReduced) {
+        displayedCount = target;
+        applyText(target);
+        return;
+      }
+
+      if (activeRaf !== null) {
+        cancelAnimationFrame(activeRaf);
+        activeRaf = null;
+      }
+
+      const startValue = displayedCount;
+      if (hasAnimatedInitial && startValue === target) return;
+
+      const isIncrement = hasAnimatedInitial && target > startValue;
+      const startTime = performance.now();
+
+      function tick(now) {
+        const elapsed = now - startTime;
+        const progress = Math.min(elapsed / durationMs, 1);
+        const eased = 1 - Math.pow(1 - progress, 3);
+        const current = Math.round(startValue + (target - startValue) * eased);
+        displayedCount = current;
+        applyText(current);
+
+        if (progress < 1) {
+          activeRaf = requestAnimationFrame(tick);
+        } else {
+          displayedCount = target;
+          applyText(target);
+          activeRaf = null;
+          if (isIncrement) triggerPulse();
+        }
+      }
+
+      if (!hasAnimatedInitial) {
+        hasAnimatedInitial = true;
+        triggerPulse();
+      }
+      activeRaf = requestAnimationFrame(tick);
+    }
+
+    async function fetchCount() {
+      try {
+        const res = await fetch('/api/scholarship/count', {
+          method: 'GET',
+          cache: 'no-store',
+        });
+        if (!res.ok) {
+          if (!hasAnimatedInitial) animateTo(BASE_COUNT, 1100);
+          return;
+        }
+        const data = await res.json().catch(() => ({}));
+        if (data && data.ok && typeof data.count === 'number') {
+          animateTo(data.count, hasAnimatedInitial ? 650 : 1100);
+        } else if (!hasAnimatedInitial) {
+          animateTo(BASE_COUNT, 1100);
+        }
+      } catch (_err) {
+        if (!hasAnimatedInitial) animateTo(BASE_COUNT, 1100);
+      }
+    }
+
+    window.refreshSubmissionCount = fetchCount;
+    animateTo(BASE_COUNT, 1100);
+    fetchCount();
+
+    setInterval(() => {
+      if (document.visibilityState === 'visible') {
+        fetchCount();
+      }
+    }, 30000);
+  }
+
+  /* ========================================================================
      INITIALIZATION
      ======================================================================== */
   function init() {
@@ -599,6 +715,7 @@
     initModals();
     initScrollReveal();
     initStatCounters();
+    initLiveSubmissionCounter();
   }
 
   if (document.readyState === 'loading') {
