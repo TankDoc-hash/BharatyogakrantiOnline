@@ -3,10 +3,11 @@
  * Returns the current Bharat Yoga Kranti online scholarship submission count
  * without incrementing the sequence counter.
  *
- * Reads from the same backing store as /api/scholarship/submit:
- *   1. Upstash Redis / Vercel KV key `ayk_os_application_seq`
- *   2. Local `.sequence-counter.json` (outside Vercel)
- *   3. Falls back to `SEQUENCE_START_OFFSET` (default 0)
+ * Reads from the backing store in priority order:
+ *   1. Google Apps Script Web App (`GOOGLE_APPS_SCRIPT_URL`) — live Sheet row count
+ *   2. Upstash Redis / Vercel KV key `ayk_os_application_seq`
+ *   3. Local `.sequence-counter.json` (outside Vercel)
+ *   4. Falls back to `BASE_SUBMISSION_COUNT + SEQUENCE_START_OFFSET`
  */
 
 const fs = require('fs');
@@ -44,7 +45,30 @@ module.exports = async function handler(req, res) {
     Math.max(0, parseInt(process.env.SEQUENCE_START_OFFSET || '0', 10) || 0);
 
   try {
-    // 1. Atomic Redis / Vercel KV GET
+    // 1. Live Google Sheet count via Google Apps Script Web App
+    const appsScriptUrl = (process.env.GOOGLE_APPS_SCRIPT_URL || '').trim();
+    if (appsScriptUrl) {
+      const separator = appsScriptUrl.includes('?') ? '&' : '?';
+      const gsRes = await fetch(`${appsScriptUrl}${separator}action=count`, {
+        method: 'GET',
+        redirect: 'follow',
+      });
+      const gsJson = await gsRes.json().catch(() => ({}));
+      if (gsRes.ok && gsJson && gsJson.ok && typeof gsJson.count === 'number') {
+        return res.status(200).json({
+          ok: true,
+          count: offset + Math.max(0, Math.floor(gsJson.count)),
+          source: 'google_sheets',
+        });
+      }
+      console.warn(
+        '[Submission Count] Google Sheets read failed:',
+        gsRes.status,
+        gsJson.error || ''
+      );
+    }
+
+    // 2. Atomic Redis / Vercel KV GET
     const redis = getRedisRestConfig();
     if (redis) {
       const response = await fetch(

@@ -24,6 +24,7 @@ if (fs.existsSync(envPath)) {
 
 const submitScholarshipHandler = require('../api/scholarship/submit');
 const countScholarshipHandler = require('../api/scholarship/count');
+const configScholarshipHandler = require('../api/scholarship/config');
 
 const MIME_TYPES = {
   '.html': 'text/html; charset=utf-8',
@@ -57,6 +58,14 @@ function attachVercelResponseHelpers(res) {
 
 const server = http.createServer((req, res) => {
   const reqPath = decodeURI(req.url.split('?')[0]);
+
+  if (reqPath === '/api/scholarship/config') {
+    attachVercelResponseHelpers(res);
+    Promise.resolve(configScholarshipHandler(req, res)).catch(err => {
+      res.status(500).json({ ok: false, error: err.message });
+    });
+    return;
+  }
 
   if (reqPath === '/api/scholarship/count') {
     attachVercelResponseHelpers(res);
