@@ -3,7 +3,7 @@
 Landing page for **Akshar Yoga Kendraa's 100% Free Tuition 45-Day Online 200-Hour Yoga Teacher Training Scholarship Program** for Indian residents, guided by Himalayan Siddhaa Akshar.
 
 ## Program Highlights
-
+.
 - **Audience**: Exclusively for **Indian citizens** aged **18 to 45 years** (all States & UTs, min 10th pass).
 - **Eligibility**: Annual family income **less than ₹7 Lakhs/annum** (BPL Card or Self-Attested Income Certificate), Aadhaar Card (front & back), no prior criminal record, and no major health issues.
 - **Tuition**: 100% Free Scholarship (`₹0` Tuition) for verified applicants.
