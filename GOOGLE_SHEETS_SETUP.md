@@ -1,6 +1,6 @@
 # Google Sheets & Google Drive Setup Guide
 
-This project stores all **Bharat Yoga Kranti** scholarship registrations—including the sequential Unique ID (`AYK-BYK-OS2007-00001`), 3 compressed video responses, Income Certificate, and unmasked Aadhaar Front/Back—inside a **Google Sheet + Google Drive folder** via Google Apps Script.
+This project stores all **Bharat Yoga Kranti** scholarship registrations—including the sequential Unique ID (`AYK-BYK-OS2007-00001`), 1 compressed video answer, Income Certificate, and unmasked Aadhaar Front/Back—inside a **Google Sheet + Google Drive folder** via Google Apps Script.
 
 Uploading files directly to the Google Apps Script Web App avoids Vercel's **4.5 MB** serverless body limit.
 
@@ -19,7 +19,7 @@ Uploading files directly to the Google Apps Script Web App avoids Vercel's **4.5
 1. In the Apps Script editor toolbar, choose the function **`initializeSheet`** and click **Run**.
 2. When prompted, authorize access to Google Sheets and Google Drive (click *Advanced → Go to ... (unsafe)* if using a personal Gmail account).
 3. Verify:
-   - Your spreadsheet now has a formatted tab named **`BYK Online Applications`** with 23 headers (`Unique ID` through `Status`).
+   - Your spreadsheet now has a formatted tab named **`BYK Online Applications`** with 19 headers (`Unique ID` through `Status`).
    - Your Google Drive now contains a folder named **`BYK Online Applications - Documents`**.
 
 > **Privacy Note:** By default, `DRIVE_SHARING_MODE` is set to `'PRIVATE'` so Aadhaar cards and Income Certificates can only be viewed by the Drive owner and people you explicitly share that Drive folder with. Do **not** switch it to `'ANYONE_WITH_LINK'` for public Aadhaar IDs.

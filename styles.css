@@ -431,8 +431,8 @@ button {
 }
 
 .brand-logo-img {
-  width: 56px;
-  height: 56px;
+  width: 80px;
+  height: 80px;
   object-fit: contain;
   flex-shrink: 0;
   transition: transform 0.35s var(--ease);
@@ -452,13 +452,26 @@ button {
   white-space: nowrap;
 }
 
-@media (max-width: 480px) {
+@media (max-width: 767px) {
   .brand-logo-img {
-    width: 44px;
-    height: 44px;
+    width: 64px;
+    height: 64px;
+  }
+}
+
+@media (max-width: 480px) {
+  .brand-link {
+    gap: 8px;
+  }
+  .brand-logo-img {
+    width: 56px;
+    height: 56px;
   }
   .brand-title {
-    font-size: 1rem;
+    font-size: 0.9rem;
+    line-height: 1.15;
+    white-space: normal;
+    max-width: 9.5em;
   }
 }
 
@@ -466,7 +479,7 @@ button {
   display: none;
 }
 
-@media (min-width: 1120px) {
+@media (min-width: 1440px) {
   .main-nav {
     display: flex;
     align-items: center;
@@ -521,6 +534,57 @@ button {
   flex-shrink: 0;
 }
 
+.header-gov-logos {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding-left: 12px;
+  border-left: 1px solid rgba(17, 39, 28, 0.14);
+  flex-shrink: 0;
+}
+
+.header-gov-logos img {
+  height: 56px;
+  width: auto;
+  object-fit: contain;
+}
+
+/* Header gets a little more room on wide screens so the menu, name and logos all fit */
+@media (min-width: 1440px) {
+  .site-header .header-container {
+    max-width: 1440px;
+  }
+}
+
+@media (max-width: 540px) {
+  .header-actions {
+    gap: 8px;
+  }
+  .header-gov-logos {
+    gap: 5px;
+    padding-left: 8px;
+  }
+  .header-gov-logos img {
+    height: 38px;
+  }
+}
+
+@media (max-width: 400px) {
+  .header-container {
+    gap: 8px;
+  }
+  .brand-title {
+    font-size: 0.84rem;
+  }
+  .header-gov-logos {
+    gap: 4px;
+    padding-left: 6px;
+  }
+  .header-gov-logos img {
+    height: 34px;
+  }
+}
+
 .header-actions .btn {
   padding: 10px 20px;
   font-size: 0.79rem;
@@ -561,7 +625,7 @@ button {
   border-radius: 2px;
 }
 
-@media (min-width: 1120px) {
+@media (min-width: 1440px) {
   .header-mobile-toggle {
     display: none;
   }
@@ -2469,4 +2533,235 @@ button {
     opacity: 1 !important;
     transform: none !important;
   }
+}
+
+/* ==========================================================================
+   Scholarship form: video & document uploads
+   ========================================================================== */
+.file-field .form-label {
+  line-height: 1.45;
+}
+
+.file-field-tag {
+  display: inline-block;
+  margin-right: 4px;
+  padding: 1px 8px;
+  border-radius: var(--radius-pill);
+  background-color: var(--gold-100);
+  color: var(--gold-700);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  vertical-align: 1px;
+}
+
+.file-input-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  pointer-events: none;
+}
+
+.file-drop {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 16px;
+  border-radius: var(--radius-sm);
+  border: 1.5px dashed var(--border-strong);
+  background-color: var(--bg-card-tint);
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.file-drop:hover,
+.file-input-hidden:focus-visible + .file-drop,
+.file-field:focus-within .file-drop {
+  border-color: var(--emerald-800);
+  background-color: var(--emerald-50);
+}
+
+.file-drop-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background-color: var(--white);
+  border: 1px solid var(--border-subtle);
+  color: var(--emerald-800);
+  flex-shrink: 0;
+}
+
+.file-drop-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.file-drop-text strong {
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--emerald-950);
+}
+
+.file-drop-text small {
+  font-size: 0.76rem;
+  color: var(--ink-500);
+}
+
+.file-field.is-ready .file-drop {
+  border-style: solid;
+  border-color: var(--emerald-800);
+  background-color: var(--emerald-50);
+}
+
+.file-field.has-error .file-drop {
+  border-color: #B83227;
+  background-color: #fef6f5;
+}
+
+.file-status {
+  margin-top: 8px;
+  font-size: 0.8rem;
+  line-height: 1.45;
+  color: var(--ink-700);
+}
+
+.file-status[hidden] {
+  display: none;
+}
+
+.file-status.is-ready {
+  color: var(--emerald-800);
+  font-weight: 600;
+}
+
+.file-status.is-error {
+  color: #991b1b;
+  font-weight: 600;
+}
+
+.file-status-bar {
+  display: block;
+  height: 5px;
+  margin-top: 6px;
+  border-radius: var(--radius-pill);
+  background-color: var(--border-subtle);
+  overflow: hidden;
+}
+
+.file-status-bar span,
+.upload-progress-track span {
+  display: block;
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, var(--emerald-800), var(--gold-500));
+  transition: width 0.3s linear;
+}
+
+.file-status-tap {
+  margin-top: 8px;
+  padding: 8px 14px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--emerald-800);
+  background-color: var(--white);
+  color: var(--emerald-900);
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.template-download-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin: -6px 0 18px;
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--emerald-800);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.template-download-link:hover {
+  color: var(--gold-700);
+}
+
+.aadhaar-notice {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  margin-bottom: 16px;
+  padding: 12px 14px;
+  border-radius: var(--radius-sm);
+  border: 1px solid #f1d9a6;
+  background-color: #fdf7ea;
+  color: #6b4d12;
+  font-size: 0.84rem;
+  line-height: 1.5;
+}
+
+.aadhaar-notice svg {
+  flex-shrink: 0;
+  margin-top: 2px;
+  color: var(--gold-700);
+}
+
+.upload-progress {
+  margin: 0 0 14px;
+  padding: 12px 14px;
+  border-radius: 10px;
+  background-color: var(--emerald-50);
+  border: 1px solid var(--emerald-100);
+}
+
+.upload-progress[hidden] {
+  display: none;
+}
+
+.upload-progress-track {
+  height: 6px;
+  border-radius: var(--radius-pill);
+  background-color: var(--white);
+  overflow: hidden;
+}
+
+.upload-progress p {
+  margin-top: 8px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--emerald-900);
+}
+
+.video-script-list {
+  margin: 0 0 18px;
+  padding: 14px 16px 14px 34px;
+  border-radius: var(--radius-sm);
+  background-color: var(--gold-100);
+  border: 1px solid rgba(194, 155, 79, 0.35);
+  color: var(--ink-900);
+  font-size: 0.88rem;
+  line-height: 1.55;
+}
+
+.video-script-list li + li {
+  margin-top: 6px;
+}
+
+.video-script-list li::marker {
+  color: var(--gold-700);
+  font-weight: 700;
+}
+
+.video-keep-open {
+  margin: -6px 0 16px;
+  font-size: 0.78rem;
+  color: var(--ink-500);
 }

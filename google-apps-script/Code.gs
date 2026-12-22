@@ -10,7 +10,7 @@
  *   2. Stores applicant details in Google Sheet tab "BYK Online Applications"
  *   3. Creates a dedicated Google Drive folder per applicant:
  *      "<Unique ID> - <Applicant Name>" inside "BYK Online Applications - Documents"
- *   4. Uploads 3 compressed question videos, Income Certificate, and
+ *   4. Uploads 1 compressed video answer (intro + 3 questions), Income Certificate, and
  *      unmasked Aadhaar Front & Back into that folder and links them in the Sheet
  *   5. Serves live registration count via doGet() for the website's top ribbon
  *
@@ -51,11 +51,7 @@ var HEADERS = [
   'Email',
   'City',
   'State',
-  'Preferred Batch',
-  'Preferred Time Slot',
-  'Video 1 - Why Join BYK',
-  'Video 2 - Motivation to Learn & Teach',
-  'Video 3 - Discipline & Completion',
+  'Video Answer (Intro + 3 Questions)',
   'Income Certificate',
   'Aadhaar Front (Unmasked)',
   'Aadhaar Back (Unmasked)',
@@ -69,12 +65,10 @@ var HEADERS = [
 ];
 
 var FILE_COLUMN_MAP = {
-  videoQ1: 11, // K
-  videoQ2: 12, // L
-  videoQ3: 13, // M
-  incomeCertificate: 14, // N
-  aadhaarFront: 15, // O
-  aadhaarBack: 16, // P
+  videoAnswer: 9, // I
+  incomeCertificate: 10, // J
+  aadhaarFront: 11, // K
+  aadhaarBack: 12, // L
 };
 
 /**
@@ -195,7 +189,14 @@ function doGet(_e) {
     var rowCount = Math.max(0, sheet.getLastRow() - 1);
     var props = PropertiesService.getScriptProperties();
     var lastSeq = parseInt(props.getProperty('LAST_SEQUENCE_NUMBER') || '0', 10) || 0;
-    var count = Math.max(rowCount, 0);
+    // Count only fully submitted applications (Status = Complete)
+    var count = 0;
+    if (rowCount > 0) {
+      var statuses = sheet.getRange(2, HEADERS.length, rowCount, 1).getValues();
+      for (var i = 0; i < statuses.length; i++) {
+        if (String(statuses[i][0]).trim() === 'Complete') count++;
+      }
+    }
     return jsonResponse_({
       ok: true,
       count: count,
@@ -248,15 +249,13 @@ function handleCreateApplication_(payload) {
   var email = String(payload.email || '').trim();
   var city = String(payload.city || '').trim();
   var state = String(payload.state || '').trim();
-  var preferredBatch = String(payload.preferredBatch || '').trim();
-  var timeSlot = String(payload.timeSlot || '').trim();
 
   if (!fullName) return jsonResponse_({ ok: false, error: 'Full name is required.' });
   if (!/^\d{10}$/.test(whatsapp)) {
     return jsonResponse_({ ok: false, error: 'WhatsApp number must be exactly 10 digits.' });
   }
-  if (!age || age < 10 || age > 100) {
-    return jsonResponse_({ ok: false, error: 'Please enter a valid age (10 to 100).' });
+  if (!age || age < 18 || age > 45) {
+    return jsonResponse_({ ok: false, error: 'This programme is open to applicants aged 18 to 45 years.' });
   }
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
     return jsonResponse_({ ok: false, error: 'Please enter a valid email address.' });
@@ -296,11 +295,7 @@ function handleCreateApplication_(payload) {
       safeCellText_(email),
       safeCellText_(city),
       safeCellText_(state),
-      safeCellText_(preferredBatch),
-      safeCellText_(timeSlot),
-      '', // Video 1
-      '', // Video 2
-      '', // Video 3
+      '', // Video Answer
       '', // Income Certificate
       '', // Aadhaar Front
       '', // Aadhaar Back

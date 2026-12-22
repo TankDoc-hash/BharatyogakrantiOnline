@@ -39,11 +39,18 @@
 
   <!-- Header -->
   <header class="site-header" id="site-header">
-    <div class="page-canvas header-container header-container-centered">
+    <div class="page-canvas header-container">
       <a href="index.html" class="brand-link" aria-label="Akshar Yoga Kendraa">
-        <img src="images/akshar_yoga_logo.png" alt="Akshar Yoga Kendraa" class="brand-logo-img" width="56" height="56">
+        <img src="images/akshar_yoga_logo.png" alt="Akshar Yoga Kendraa" class="brand-logo-img" width="80" height="80">
         <span class="brand-title">AKSHAR YOGA KENDRAA&reg;</span>
       </a>
+
+      <div class="header-actions">
+        <div class="header-gov-logos">
+          <img src="images/logo-ministry-of-ayush.png" alt="Ministry of AYUSH, Government of India" width="216" height="300">
+          <img src="images/logo-yoga-certification-board.png" alt="Yoga Certification Board (YCB)" width="200" height="216">
+        </div>
+      </div>
     </div>
   </header>
 
@@ -64,74 +71,47 @@
 
         <div class="apply-card">
           <div class="form-progress-bar">
-            <span class="progress-step active" data-step-indicator="0">01 Personal details</span>
-            <span class="progress-step" data-step-indicator="1">02 Background</span>
-            <span class="progress-step" data-step-indicator="2">03 Declaration</span>
+            <span class="progress-step active" data-step-indicator="0">01 Your details</span>
+            <span class="progress-step" data-step-indicator="1">02 Video answer</span>
+            <span class="progress-step" data-step-indicator="2">03 Documents</span>
           </div>
 
           <form id="standalone-application-form" data-scholarship-form novalidate>
-            <!-- Step 1: Personal details -->
+            <!-- Step 1: Your details -->
             <section class="wizard-panel" data-step-panel="0">
               <h2 class="form-step-heading">Scholarship application</h2>
-              <p class="form-step-sub">Please enter your personal information.</p>
+              <p class="form-step-sub">Please enter your details.</p>
 
               <div class="form-group">
-                <label class="form-label" for="page-full-name">Full name *</label>
-                <input type="text" id="page-full-name" name="fullName" class="form-input" required autocomplete="name" placeholder="As per government ID">
+                <label class="form-label" for="page-full-name">Name *</label>
+                <input type="text" id="page-full-name" name="fullName" class="form-input" required autocomplete="name" placeholder="Full name as per Aadhaar">
               </div>
 
               <div class="form-grid-two">
                 <div class="form-group">
-                  <label class="form-label" for="page-dob">Date of birth *</label>
-                  <input type="date" id="page-dob" name="dob" class="form-input" required>
+                  <label class="form-label" for="page-whatsapp">WhatsApp number *</label>
+                  <input type="tel" id="page-whatsapp" name="whatsapp" class="form-input" required inputmode="numeric" maxlength="10" pattern="[0-9]{10}" autocomplete="tel-national" placeholder="10-digit WhatsApp number">
                 </div>
                 <div class="form-group">
-                  <label class="form-label" for="page-gender">Gender *</label>
-                  <select id="page-gender" name="gender" class="form-select" required>
-                    <option value="">Select</option>
-                    <option>Female</option>
-                    <option>Male</option>
-                    <option>Other</option>
-                    <option>Prefer not to say</option>
-                  </select>
+                  <label class="form-label" for="page-age">Age *</label>
+                  <input type="number" id="page-age" name="age" class="form-input" required inputmode="numeric" min="18" max="45" step="1" placeholder="Age in years">
                 </div>
-              </div>
-
-              <div class="form-group">
-                <label class="form-label" for="page-mobile">Mobile number *</label>
-                <input type="tel" id="page-mobile" name="mobile" class="form-input" required inputmode="numeric" maxlength="10" pattern="[0-9]{10}" title="Please enter a 10-digit mobile number" placeholder="10-digit mobile number">
-              </div>
-
-              <div class="form-group">
-                <div class="form-label-row">
-                  <label class="form-label" for="page-whatsapp">WhatsApp number</label>
-                  <label class="inline-check-label" for="page-whatsapp-same">
-                    <input type="checkbox" id="page-whatsapp-same" data-same-as-mobile>
-                    <span>WhatsApp number same as mobile number</span>
-                  </label>
-                </div>
-                <input type="tel" id="page-whatsapp" name="whatsapp" class="form-input" inputmode="numeric" maxlength="10" pattern="[0-9]{10}" title="Please enter a 10-digit WhatsApp number" placeholder="10-digit WhatsApp number">
               </div>
 
               <div class="form-group">
                 <label class="form-label" for="page-email">Email address *</label>
-                <input type="email" id="page-email" name="email" class="form-input" required>
+                <input type="email" id="page-email" name="email" class="form-input" required autocomplete="email">
               </div>
 
               <div class="form-grid-two">
                 <div class="form-group">
-                  <label class="form-label" for="page-state">State *</label>
-                  <input type="text" id="page-state" name="state" class="form-input" required>
+                  <label class="form-label" for="page-city">City *</label>
+                  <input type="text" id="page-city" name="city" class="form-input" required autocomplete="address-level2">
                 </div>
                 <div class="form-group">
-                  <label class="form-label" for="page-city">City / District *</label>
-                  <input type="text" id="page-city" name="city" class="form-input" required>
+                  <label class="form-label" for="page-state">State *</label>
+                  <input type="text" id="page-state" name="state" class="form-input" required autocomplete="address-level1">
                 </div>
-              </div>
-
-              <div class="form-group">
-                <label class="form-label" for="page-pin">PIN code</label>
-                <input type="text" id="page-pin" name="pinCode" class="form-input" inputmode="numeric" pattern="[0-9]{6}">
               </div>
 
               <div class="wizard-btn-row">
@@ -141,68 +121,31 @@
               </div>
             </section>
 
-            <!-- Step 2: Educational & financial background -->
+            <!-- Step 2: Video answer -->
             <section class="wizard-panel" data-step-panel="1" hidden>
-              <h2 class="form-step-heading">Educational &amp; financial background</h2>
+              <h2 class="form-step-heading">Video answer</h2>
+              <p class="form-step-sub">Record one short video (up to 5 minutes) and cover the points below in order. You can record it now on your phone or choose a saved video.</p>
 
-              <div class="form-group">
-                <label class="form-label" for="page-qualification">Highest educational qualification *</label>
-                <select id="page-qualification" name="qualification" class="form-select" required>
-                  <option value="">Select</option>
-                  <option>10th Standard</option>
-                  <option>12th Standard</option>
-                  <option>Diploma</option>
-                  <option>Graduate</option>
-                  <option>Postgraduate</option>
-                  <option>Other</option>
-                </select>
-              </div>
+              <ol class="video-script-list">
+                <li><strong>Introduce yourself:</strong> your name, age and the state you are from.</li>
+                <li>Why do you wish to join the Bharat Yoga Kranti Yoga Teacher Training Programme?</li>
+                <li>What is your motivation to learn Yoga and become a qualified Yoga teacher?</li>
+                <li>Are you willing to maintain discipline, work sincerely and complete the training programme?</li>
+              </ol>
 
-              <div class="form-group">
-                <label class="form-label" for="page-occupation">Current occupation *</label>
-                <select id="page-occupation" name="occupation" class="form-select" required>
-                  <option value="">Select</option>
-                  <option>Student</option>
-                  <option>Employed</option>
-                  <option>Self-employed</option>
-                  <option>Homemaker</option>
-                  <option>Yoga teacher</option>
-                  <option>Currently unemployed</option>
-                  <option>Other</option>
-                </select>
+              <div class="form-group file-field" data-file-field="videoAnswer" data-file-kind="video">
+                <span class="form-label" id="page-video-answer-label">Your video *</span>
+                <label class="file-drop" for="page-video-answer">
+                  <span class="file-drop-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 13 5.2 3.5a.5.5 0 0 0 .8-.4V7.9a.5.5 0 0 0-.8-.4L16 11"></path><rect x="2" y="6" width="14" height="12" rx="2"></rect></svg></span>
+                  <span class="file-drop-text">
+                    <strong data-file-pick-text>Record or choose a video</strong>
+                    <small>Up to 5 minutes &bull; compressed automatically before upload</small>
+                  </span>
+                </label>
+                <input type="file" id="page-video-answer" name="videoAnswer" class="file-input-hidden" accept="video/*" aria-labelledby="page-video-answer-label">
+                <div class="file-status" data-file-status aria-live="polite" hidden></div>
               </div>
-
-              <div class="form-group">
-                <label class="form-label" for="page-income">Annual family income *</label>
-                <select id="page-income" name="income" class="form-select" required>
-                  <option value="">Select</option>
-                  <option>Below &#8377;1 lakh</option>
-                  <option>&#8377;1&ndash;3 lakh</option>
-                  <option>&#8377;3&ndash;5 lakh</option>
-                  <option>&#8377;5&ndash;7 lakh</option>
-                  <option>Above &#8377;7 lakh</option>
-                </select>
-              </div>
-
-              <div class="form-group">
-                <label class="form-label" for="page-experience">Previous Yoga experience *</label>
-                <select id="page-experience" name="experience" class="form-select" required>
-                  <option value="">Select</option>
-                  <option>Beginner</option>
-                  <option>Regular practitioner</option>
-                  <option>Yoga teacher</option>
-                </select>
-              </div>
-
-              <div class="form-group">
-                <label class="form-label" for="page-why-scholarship">Why would you like to apply for this scholarship? *</label>
-                <textarea id="page-why-scholarship" name="whyScholarship" class="form-textarea" rows="3" required></textarea>
-              </div>
-
-              <div class="form-group">
-                <label class="form-label" for="page-why-teacher">Why would you like to become a Yoga teacher? *</label>
-                <textarea id="page-why-teacher" name="whyTeacher" class="form-textarea" rows="3" required></textarea>
-              </div>
+              <p class="video-keep-open">Please keep this page open while your video is being prepared.</p>
 
               <div class="wizard-btn-row">
                 <button type="button" class="btn btn-outline-dark" data-action="back" data-target-step="0" style="flex: 1;">
@@ -214,28 +157,61 @@
               </div>
             </section>
 
-            <!-- Step 3: Batch selection & declaration -->
+            <!-- Step 3: Documents & declaration -->
             <section class="wizard-panel" data-step-panel="2" hidden>
-              <h2 class="form-step-heading">Batch selection &amp; declaration</h2>
+              <h2 class="form-step-heading">Documents &amp; declaration</h2>
+              <p class="form-step-sub">Upload a clear photo or PDF of each document.</p>
 
-              <div class="form-group">
-                <label class="form-label" for="page-batch">Preferred batch *</label>
-                <select id="page-batch" name="preferredBatch" class="form-select" required>
-                  <option value="">Select batch</option>
-                  <option>15 January 2027</option>
-                  <option>15 March 2027</option>
-                </select>
+          <div class="form-group file-field" data-file-field="incomeCertificate" data-file-kind="document">
+            <span class="form-label" id="page-income-certificate-label">Income certificate *</span>
+            <label class="file-drop" for="page-income-certificate">
+              <span class="file-drop-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3v4a1 1 0 0 0 1 1h4"></path><path d="M17 21H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h7l5 5v11a2 2 0 0 1-2 2z"></path><path d="M12 11v6"></path><path d="m9 14 3-3 3 3"></path></svg></span>
+              <span class="file-drop-text">
+                <strong data-file-pick-text>Choose photo or PDF</strong>
+                <small>JPG, PNG or PDF &bull; up to 10 MB</small>
+              </span>
+            </label>
+            <input type="file" id="page-income-certificate" name="incomeCertificate" class="file-input-hidden" accept="image/*,application/pdf" aria-labelledby="page-income-certificate-label">
+            <div class="file-status" data-file-status aria-live="polite" hidden></div>
+          </div>
+
+              <a class="template-download-link" href="downloads/bharat-yoga-kranti-income-certificate-template.pdf" download>
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"></path><path d="m7 10 5 5 5-5"></path><path d="M5 21h14"></path></svg>
+                <span>Download the income certificate template (PDF)</span>
+              </a>
+
+              <div class="aadhaar-notice" role="note">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M12 8v4"></path><path d="M12 16h.01"></path></svg>
+                <p><strong>Upload your original Aadhaar card, not a masked Aadhaar.</strong> A masked Aadhaar hides the first 8 digits (for example XXXX XXXX 1234). Applications with masked Aadhaar cards will not be accepted. Your Aadhaar is used only to verify your identity and Indian citizenship, and is stored privately.</p>
               </div>
 
-              <div class="form-group">
-                <label class="form-label" for="page-time-slot">Preferred time slot *</label>
-                <select id="page-time-slot" name="timeSlot" class="form-select" required>
-                  <option value="">Select time slot</option>
-                  <option>6:00 AM to 8:00 AM</option>
-                  <option>12:00 PM to 2:00 PM</option>
-                  <option>6:00 PM to 8:00 PM</option>
-                </select>
+              <div class="form-grid-two">
+          <div class="form-group file-field" data-file-field="aadhaarFront" data-file-kind="document">
+            <span class="form-label" id="page-aadhaar-front-label">Aadhaar card &ndash; front *</span>
+            <label class="file-drop" for="page-aadhaar-front">
+              <span class="file-drop-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3v4a1 1 0 0 0 1 1h4"></path><path d="M17 21H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h7l5 5v11a2 2 0 0 1-2 2z"></path><path d="M12 11v6"></path><path d="m9 14 3-3 3 3"></path></svg></span>
+              <span class="file-drop-text">
+                <strong data-file-pick-text>Choose front side</strong>
+                <small>Photo or PDF &bull; up to 10 MB</small>
+              </span>
+            </label>
+            <input type="file" id="page-aadhaar-front" name="aadhaarFront" class="file-input-hidden" accept="image/*,application/pdf" aria-labelledby="page-aadhaar-front-label">
+            <div class="file-status" data-file-status aria-live="polite" hidden></div>
+          </div>
+          <div class="form-group file-field" data-file-field="aadhaarBack" data-file-kind="document">
+            <span class="form-label" id="page-aadhaar-back-label">Aadhaar card &ndash; back *</span>
+            <label class="file-drop" for="page-aadhaar-back">
+              <span class="file-drop-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3v4a1 1 0 0 0 1 1h4"></path><path d="M17 21H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h7l5 5v11a2 2 0 0 1-2 2z"></path><path d="M12 11v6"></path><path d="m9 14 3-3 3 3"></path></svg></span>
+              <span class="file-drop-text">
+                <strong data-file-pick-text>Choose back side</strong>
+                <small>Photo or PDF &bull; up to 10 MB</small>
+              </span>
+            </label>
+            <input type="file" id="page-aadhaar-back" name="aadhaarBack" class="file-input-hidden" accept="image/*,application/pdf" aria-labelledby="page-aadhaar-back-label">
+            <div class="file-status" data-file-status aria-live="polite" hidden></div>
+          </div>
               </div>
+
 
               <div class="form-group">
                 <div class="declaration-card">
@@ -264,6 +240,11 @@
                     <span>I consent to application-related communication.</span>
                   </label>
                 </div>
+              </div>
+
+              <div class="upload-progress" data-upload-progress hidden>
+                <div class="upload-progress-track"><span data-upload-progress-bar></span></div>
+                <p data-upload-progress-text></p>
               </div>
 
               <div class="form-submit-error" data-submit-error role="alert" hidden></div>
