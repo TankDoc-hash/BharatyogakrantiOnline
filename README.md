@@ -11,7 +11,7 @@ Landing page for **Akshar Yoga Kendraa's 100% Free Tuition 45-Day Online 200-Hou
 - **Credibility**: Recognized by **Yoga Certification Board (YCB), Ministry of AYUSH, Government of India**, and holder of **42 Guinness World Records**.
 - **India Live Batches**: 2 daily IST batches — **Early Morning (6:00 AM IST)** and **Evening (6:00 PM IST)** — with same-day switching flexibility.
 
-## Local Development & Verification
+## Local Development & Verification.
 
 ```bash
 npm start
