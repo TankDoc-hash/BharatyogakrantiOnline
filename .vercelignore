@@ -1,0 +1,4 @@
+# Project documentation: kept in git, not served on the live site.
+# Do not add api/, llms.txt, robots.txt, sitemap.xml or schema.json here.
+*.md
+docs
