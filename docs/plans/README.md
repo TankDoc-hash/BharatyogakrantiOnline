@@ -5,10 +5,10 @@ One file per piece of work, so any person or agent can pick it up.
 | Plan | Status | Waiting on |
 | --- | --- | --- |
 | [001 File links on Zoho Leads](001-zoho-file-links.md) | In progress | Owner: map four fields in Zoho Flow |
-| [002 WhatsApp message to new Leads](002-whatsapp-lead-messages.md) | Planning | Plan being written |
+| [002 WhatsApp message to new Leads](002-whatsapp-lead-messages.md) | Proposed | Owner: approve the plan |
 | [003 Refresh the content checks](003-refresh-tests-and-docs.md) | Proposed | Owner's go-ahead |
 
-**Statuses:** Proposed, Planning, Ready, In progress, Blocked, Done.
+**Statuses:** Proposed, Ready, In progress, Blocked, Done.
 
 ## How to use them
 
