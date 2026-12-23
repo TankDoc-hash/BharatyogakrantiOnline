@@ -1,6 +1,13 @@
 # Connecting Bharat Yoga Kranti Online Scholarship to Zoho CRM (India `.in`)
 
-Every submitted application generates a unique **Application Reference Number** (`BYK-YYMMDD-XXXXXX`) on the server, saves the complete application into your **Zoho CRM** (`https://one.zoho.in/zohoone/aksharyoga/home/`) via **Zoho CRM v8.0 REST API**, and displays the Unique Application Reference Number on the **Namaste!** confirmation screen.
+When an applicant submits the form, the application is first saved to Google Sheets + Drive exactly as before (see `GOOGLE_SHEETS_SETUP.md`). `app.js` then calls `/api/scholarship/submit`, which adds a separate **Lead** in Zoho CRM carrying the same reference number (`AYK-BYK-OS2007-00001`). If Zoho is unavailable, the applicant still sees the confirmation and the Google copy is safe; the error is in the Vercel function logs.
+
+## Connection used
+
+- **`ZOHO_FLOW_WEBHOOK_URL`** (Vercel environment variable): used whenever it is set. The Zoho Flow receives the application and creates the Lead. A 200 from the webhook means Flow received it; failures inside the Flow appear only in Zoho Flow's History.
+- **Zoho CRM API credentials** (below): used when no webhook is set.
+
+`Mobile` is a unique field on Leads, so a second application with the same number cannot create a second Lead. With the API, the existing Lead is updated. With the Flow, use its "Create or update" action to get the same result.
 
 ## Quick Setup in Vercel
 
@@ -31,11 +38,12 @@ If you already generated `ZOHO_CLIENT_ID`, `ZOHO_CLIENT_SECRET`, and `ZOHO_REFRE
 4. Copy the printed environment variables into **Vercel → Project Settings → Environment Variables** and redeploy.
 
 ## What Gets Stored in Zoho CRM (`Leads` Module)
-- **First_Name / Last_Name:** Applicant's full name (split cleanly)
-- **Email:** Applicant email address
-- **Phone / Mobile:** Applicant mobile & WhatsApp number
-- **City / State / Zip_Code:** City/District, State, and PIN code
-- **Lead_Source:** `Bharat Yoga Kranti Online Scholarship` (+ UTM source if present)
-- **Lead_Status:** `Scholarship Application Received`
-- **Description:** Structured record starting with **Application Reference ID (`BYK-YYMMDD-XXXXXX`)**, Date of Birth, Gender, Qualification, Occupation, Annual Family Income, Previous Yoga Experience, both scholarship questionnaire responses, Preferred Batch, all 5 declaration confirmations, and UTM attribution.
-- **Custom Reference ID field (optional):** Populated automatically if `ZOHO_REFERENCE_ID_FIELD` is set.
+- **First_Name / Last_Name:** as typed in the form
+- **Email, City, State**
+- **Phone / Mobile:** WhatsApp number
+- **Company:** `Bharatyogakranti online`
+- **Website_Bucket:** `Bharatyogakrantionline`
+- **Description:** reference number, submission time, all the details above, age, Google Drive folder link, declarations and UTM attribution
+- **Custom Reference ID field (optional):** filled if `ZOHO_REFERENCE_ID_FIELD` is set (API connection only)
+
+Videos, income certificates and Aadhaar files are not copied to Zoho; they stay in Google Drive.

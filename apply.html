@@ -82,9 +82,15 @@
               <h2 class="form-step-heading">Personal Details</h2>
               <p class="form-step-sub">Please enter your details.</p>
 
-              <div class="form-group">
-                <label class="form-label" for="page-full-name">Name *</label>
-                <input type="text" id="page-full-name" name="fullName" class="form-input" required autocomplete="name" placeholder="Full name as per Aadhaar">
+              <div class="form-grid-two">
+                <div class="form-group">
+                  <label class="form-label" for="page-first-name">First Name *</label>
+                  <input type="text" id="page-first-name" name="firstName" class="form-input" required maxlength="40" pattern=".*\S.*" autocomplete="given-name" placeholder="As per Aadhaar">
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="page-last-name">Last Name *</label>
+                  <input type="text" id="page-last-name" name="lastName" class="form-input" required maxlength="80" pattern=".*\S.*" autocomplete="family-name" placeholder="As per Aadhaar">
+                </div>
               </div>
 
               <div class="form-grid-two">

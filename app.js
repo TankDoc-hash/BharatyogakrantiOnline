@@ -497,6 +497,30 @@
     return data;
   }
 
+  /**
+   * Adds the completed application to Zoho CRM as a separate entry.
+   * The Google Sheet + Drive copy is already saved by now, so a Zoho problem is
+   * logged and never shown to the applicant.
+   */
+  async function sendToZoho(details) {
+    for (let attempt = 1; attempt <= 3; attempt++) {
+      try {
+        const res = await fetch('/api/scholarship/submit', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(details),
+          keepalive: true, // still delivered if the applicant closes the page
+        });
+        if (res.ok) return;
+        console.warn('[Zoho CRM] Application not saved, HTTP', res.status);
+        if (res.status < 500 || res.status === 503) return; // retrying cannot help
+      } catch (_err) {
+        console.warn('[Zoho CRM] Network error while saving application');
+      }
+      if (attempt < 3) await new Promise(resolve => setTimeout(resolve, attempt * 3000));
+    }
+  }
+
   function initScholarshipForm(formEl) {
     if (!formEl) return;
     const container = formEl.closest('.modal-window, .apply-card') || formEl.parentElement;
@@ -716,8 +740,12 @@
     function collectDetails() {
       const formData = new FormData(formEl);
       const urlParams = new URLSearchParams(window.location.search);
+      const firstName = String(formData.get('firstName') || '').trim();
+      const lastName = String(formData.get('lastName') || '').trim();
       return {
-        fullName: String(formData.get('fullName') || '').trim(),
+        firstName,
+        lastName,
+        fullName: `${firstName} ${lastName}`, // the Google Sheet keeps its single Full Name column
         whatsapp: String(formData.get('whatsapp') || '').trim(),
         age: String(formData.get('age') || '').trim(),
         email: String(formData.get('email') || '').trim(),
@@ -870,6 +898,7 @@
             applicationId: created.applicationId,
             rowIndex: created.rowIndex,
             folderId: created.folderId,
+            folderUrl: created.folderUrl,
             uploaded: new Map(),
           };
         }
@@ -916,6 +945,7 @@
         });
 
         const applicationId = submission.applicationId;
+        sendToZoho(Object.assign({ applicationId, folderUrl: submission.folderUrl }, details));
         submission = null;
         Object.keys(fileState).forEach(key => delete fileState[key]); // finished: reopening starts fresh
         hideProgress();

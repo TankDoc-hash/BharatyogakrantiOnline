@@ -19,6 +19,8 @@ let cachedTokenExpiresAt = 0;
 
 const SERVERLESS_RETRY_CAP_MS = 5000;
 const WEBSITE_BUCKET = 'Bharatyogakrantionline';
+// Company is mandatory on the Leads layouts; same value as the existing website leads
+const LEAD_COMPANY = 'Bharatyogakranti online';
 
 function getZohoConfig() {
   return {
@@ -90,70 +92,6 @@ async function getAccessToken(forceRefresh = false) {
   return cachedAccessToken;
 }
 
-function splitFullName(fullName) {
-  const cleaned = String(fullName || '').trim().replace(/\s+/g, ' ');
-  if (!cleaned) {
-    return { First_Name: '', Last_Name: 'Scholarship Applicant' };
-  }
-  const parts = cleaned.split(' ');
-  if (parts.length === 1) {
-    return { First_Name: '', Last_Name: parts[0].slice(0, 80) };
-  }
-  const lastName = parts.pop().slice(0, 80);
-  const firstName = parts.join(' ').slice(0, 40);
-  return { First_Name: firstName, Last_Name: lastName };
-}
-
-function buildApplicationDescription(applicationId, input, submittedAt) {
-  const lines = [
-    `Application Reference ID: ${applicationId}`,
-    `Programme: Bharat Yoga Kranti — 100% Fully Funded Online Scholarship (200-Hour TTC – Online)`,
-    `Submitted At (UTC): ${submittedAt}`,
-    '',
-    '--- Personal Details ---',
-    `Full Name: ${input.fullName || ''}`,
-    `Date of Birth: ${input.dob || ''}`,
-    `Gender: ${input.gender || ''}`,
-    `Mobile Number: ${input.mobile || ''}`,
-    input.whatsapp ? `WhatsApp Number: ${input.whatsapp}` : null,
-    `Email Address: ${input.email || ''}`,
-    `City / District: ${input.city || ''}`,
-    `State: ${input.state || ''}`,
-    input.pinCode ? `PIN Code: ${input.pinCode}` : null,
-    '',
-    '--- Educational & Financial Background ---',
-    `Highest Educational Qualification: ${input.qualification || ''}`,
-    `Current Occupation: ${input.occupation || ''}`,
-    `Annual Family Income: ${input.income || ''}`,
-    `Previous Yoga Experience: ${input.experience || ''}`,
-    '',
-    '--- Scholarship Questionnaire ---',
-    `1. Why would you like to apply for this scholarship?`,
-    `${input.whyScholarship || ''}`,
-    '',
-    `2. Why would you like to become a Yoga teacher?`,
-    `${input.whyTeacher || ''}`,
-    '',
-    '--- Batch Selection & Declarations ---',
-    `Preferred Batch: ${input.preferredBatch || ''}`,
-    `Preferred Time Slot: ${input.timeSlot || ''}`,
-    `Information Accurate: ${input.declAccurate ? 'Yes' : 'No'}`,
-    `Commit to 200-Hour Programme: ${input.declComplete ? 'Yes' : 'No'}`,
-    `Discipline & Conduct Agreed: ${input.declDiscipline ? 'Yes' : 'No'}`,
-    `Subject to Scholarship Selection: ${input.declSelection ? 'Yes' : 'No'}`,
-    `Communication Consent: ${input.declConsent ? 'Yes' : 'No'}`,
-    input.utm_source || input.utm_medium || input.utm_campaign ? '' : null,
-    input.utm_source ? `UTM Source: ${input.utm_source}` : null,
-    input.utm_medium ? `UTM Medium: ${input.utm_medium}` : null,
-    input.utm_campaign ? `UTM Campaign: ${input.utm_campaign}` : null,
-    input.utm_content ? `UTM Content: ${input.utm_content}` : null,
-    input.utm_term ? `UTM Term: ${input.utm_term}` : null,
-    input.pageUrl ? `Source Page: ${input.pageUrl}` : null,
-  ].filter(line => line !== null);
-
-  return lines.join('\n').slice(0, 32000);
-}
-
 function getRetryAfterMs(res) {
   const header = res.headers && typeof res.headers.get === 'function'
     ? res.headers.get('retry-after')
@@ -205,7 +143,7 @@ async function callZohoRecordEndpoint(url, payload, attempt = 1, forceTokenRefre
  * If a unique field triggers DUPLICATE_DATA, falls back to /crm/v8/Leads/upsert
  * using the conflicting field's API name (or Email) so submissions are never lost.
  */
-async function createScholarshipLead(applicationId, input, submittedAt) {
+async function createScholarshipLead(input, description) {
   if (!isZohoConfigured()) {
     const err = new Error(
       'Zoho CRM environment variables (ZOHO_CLIENT_ID, ZOHO_CLIENT_SECRET, ZOHO_REFRESH_TOKEN) are not configured on the server.'
@@ -215,31 +153,23 @@ async function createScholarshipLead(applicationId, input, submittedAt) {
   }
 
   const cfg = getZohoConfig();
-  const { First_Name, Last_Name } = splitFullName(input.fullName);
 
   const record = {
-    First_Name,
-    Last_Name,
-    Email: String(input.email || '').trim().slice(0, 100),
-    Phone: String(input.mobile || '').trim().slice(0, 30),
-    Mobile: String(input.whatsapp || input.mobile || '').trim().slice(0, 30),
-    City: String(input.city || '').trim().slice(0, 100),
-    State: String(input.state || '').trim().slice(0, 100),
-    Lead_Source: input.utm_source
-      ? `Bharat Yoga Kranti Online Scholarship (${String(input.utm_source).trim().slice(0, 50)})`
-      : 'Bharat Yoga Kranti Online Scholarship',
-    Lead_Status: 'Scholarship Application Received',
+    First_Name: input.firstName.slice(0, 40),
+    Last_Name: input.lastName.slice(0, 80),
+    Company: LEAD_COMPANY,
+    Email: input.email.slice(0, 100),
+    Phone: input.whatsapp,
+    Mobile: input.whatsapp,
+    City: input.city.slice(0, 255),
+    State: input.state.slice(0, 120),
     Website_Bucket: WEBSITE_BUCKET,
-    Description: buildApplicationDescription(applicationId, input, submittedAt),
+    Description: description,
   };
-
-  if (input.pinCode) {
-    record.Zip_Code = String(input.pinCode).trim().slice(0, 30);
-  }
 
   // Only populate a custom Reference ID field when explicitly configured with a verified API name
   if (cfg.referenceIdField) {
-    record[cfg.referenceIdField] = applicationId;
+    record[cfg.referenceIdField] = input.applicationId;
   }
 
   const leadsUrl = `${cfg.apiDomain}/crm/v8/Leads`;
