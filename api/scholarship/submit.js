@@ -28,6 +28,7 @@ function formatIstTimestamp(date) {
 
 function normalizeInput(body) {
   const text = key => String(body[key] || '').trim();
+  const driveUrl = key => (/^https:\/\/(drive|docs)\.google\.com\/\S{1,220}$/.test(text(key)) ? text(key) : '');
   const input = {
     applicationId: text('applicationId'),
     firstName: text('firstName'),
@@ -38,13 +39,16 @@ function normalizeInput(body) {
     city: text('city'),
     state: text('state'),
     declarationsAccepted: body.declarationsAccepted === true,
-    folderUrl: text('folderUrl'),
+    folderUrl: driveUrl('folderUrl'),
+    videoUrl: driveUrl('videoUrl'),
+    incomeCertificateUrl: driveUrl('incomeCertificateUrl'),
+    aadhaarFrontUrl: driveUrl('aadhaarFrontUrl'),
+    aadhaarBackUrl: driveUrl('aadhaarBackUrl'),
     utm_source: text('utm_source'),
     utm_medium: text('utm_medium'),
     utm_campaign: text('utm_campaign'),
     pageUrl: text('pageUrl'),
   };
-  if (!input.folderUrl.startsWith('https://drive.google.com/')) input.folderUrl = '';
   return input;
 }
 
@@ -125,6 +129,10 @@ async function sendToZohoFlow(webhookUrl, input, now) {
     city: input.city,
     state: input.state,
     folderUrl: input.folderUrl,
+    videoUrl: input.videoUrl,
+    incomeCertificateUrl: input.incomeCertificateUrl,
+    aadhaarFrontUrl: input.aadhaarFrontUrl,
+    aadhaarBackUrl: input.aadhaarBackUrl,
     leadSource: 'Bharat Yoga Kranti Online Scholarship',
     leadStatus: 'Scholarship Application Received',
     Website_Bucket: WEBSITE_BUCKET,

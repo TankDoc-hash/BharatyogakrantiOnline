@@ -596,8 +596,50 @@
       if (progressBox) progressBox.hidden = true;
     }
 
+    /* ---------- Buttons while files are being prepared ---------- */
+    function setButtonBusy(btn, label, showSpinner) {
+      if (!btn.dataset.idleLabel) btn.dataset.idleLabel = btn.textContent.trim();
+      if (!label) {
+        if (!btn.classList.contains('is-busy')) return;
+        btn.classList.remove('is-busy');
+        btn.disabled = false;
+        btn.textContent = btn.dataset.idleLabel;
+        return;
+      }
+      if (!btn.classList.contains('is-busy')) {
+        btn.classList.add('is-busy');
+        btn.disabled = true;
+        btn.textContent = '';
+        const spinner = document.createElement('span');
+        spinner.className = 'btn-spinner';
+        spinner.setAttribute('aria-hidden', 'true');
+        btn.append(spinner, document.createElement('span'));
+      }
+      // Only the text changes between updates, so the spinner keeps turning smoothly
+      btn.firstElementChild.hidden = !showSpinner;
+      btn.lastElementChild.textContent = label;
+    }
+
+    /** Blocks CONTINUE / SUBMIT until the files chosen so far are ready. */
+    function updateFileButtons() {
+      if (isSubmitting) return; // the submit handler owns its button until it finishes
+      formEl.querySelectorAll('[data-action="next"], [data-action="submit"]').forEach(btn => {
+        const panel = btn.closest('[data-step-panel]');
+        const isSubmit = btn.getAttribute('data-action') === 'submit';
+        const busy = (isSubmit ? fileFields : fileFieldsIn(panel))
+          .map(f => ({ state: fileState[f.getAttribute('data-file-field')], isVideo: f.getAttribute('data-file-kind') === 'video' }))
+          .filter(item => item.state && item.state.status === 'processing');
+        const video = busy.find(item => item.isVideo);
+        if (!busy.length) setButtonBusy(btn, '');
+        else if (video && video.state.tapAction) setButtonBusy(btn, 'TAP ABOVE TO PREPARE VIDEO', false);
+        else if (video) setButtonBusy(btn, `PREPARING VIDEO… ${Math.round((video.state.progress || 0) * 100)}%`, true);
+        else setButtonBusy(btn, busy.length > 1 ? 'PREPARING FILES…' : 'PREPARING FILE…', true);
+      });
+    }
+
     /* ---------- File fields ---------- */
     function renderFileField(fieldEl) {
+      updateFileButtons();
       const name = fieldEl.getAttribute('data-file-field');
       const state = fileState[name] || { status: 'empty' };
       const statusEl = fieldEl.querySelector('[data-file-status]');
@@ -900,6 +942,7 @@
             folderId: created.folderId,
             folderUrl: created.folderUrl,
             uploaded: new Map(),
+            fileUrls: {}, // field name -> Google Drive link, for Zoho CRM
           };
         }
 
@@ -922,7 +965,7 @@
           );
           const base64Data = await blobToBase64(state.blob);
           const baseName = (state.fileName || name).replace(/\.[^.]+$/, '');
-          await callAppsScript(url, {
+          const saved = await callAppsScript(url, {
             action: 'upload_file',
             applicationId: submission.applicationId,
             rowIndex: submission.rowIndex,
@@ -933,6 +976,7 @@
             base64Data,
           });
           submission.uploaded.set(name, state.blob);
+          submission.fileUrls[name] = saved.fileUrl || '';
           doneBytes += state.blob.size;
         }
 
@@ -945,7 +989,14 @@
         });
 
         const applicationId = submission.applicationId;
-        sendToZoho(Object.assign({ applicationId, folderUrl: submission.folderUrl }, details));
+        sendToZoho(Object.assign({
+          applicationId,
+          folderUrl: submission.folderUrl,
+          videoUrl: submission.fileUrls.videoAnswer,
+          incomeCertificateUrl: submission.fileUrls.incomeCertificate,
+          aadhaarFrontUrl: submission.fileUrls.aadhaarFront,
+          aadhaarBackUrl: submission.fileUrls.aadhaarBack,
+        }, details));
         submission = null;
         Object.keys(fileState).forEach(key => delete fileState[key]); // finished: reopening starts fresh
         hideProgress();
@@ -971,6 +1022,7 @@
         isSubmitting = false;
         submitBtn.disabled = false;
         submitBtn.textContent = originalLabel;
+        updateFileButtons(); // a file may have been changed while submitting
       }
     }
 

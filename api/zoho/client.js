@@ -165,6 +165,11 @@ async function createScholarshipLead(input, description) {
     State: input.state.slice(0, 120),
     Website_Bucket: WEBSITE_BUCKET,
     Description: description,
+    // Private Google Drive links (custom Website fields on Leads)
+    Application_Video: input.videoUrl,
+    Income_Certificate: input.incomeCertificateUrl,
+    Aadhaar_Front: input.aadhaarFrontUrl,
+    Aadhaar_Back: input.aadhaarBackUrl,
   };
 
   // Only populate a custom Reference ID field when explicitly configured with a verified API name

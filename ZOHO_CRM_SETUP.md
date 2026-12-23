@@ -44,6 +44,7 @@ If you already generated `ZOHO_CLIENT_ID`, `ZOHO_CLIENT_SECRET`, and `ZOHO_REFRE
 - **Company:** `Bharatyogakranti online`
 - **Website_Bucket:** `Bharatyogakrantionline`
 - **Description:** reference number, submission time, all the details above, age, Google Drive folder link, declarations and UTM attribution
+- **Application Video, Income Certificate, Aadhaar Front, Aadhaar Back:** Google Drive link to each file. With the Zoho Flow, map them from `videoUrl`, `incomeCertificateUrl`, `aadhaarFrontUrl` and `aadhaarBackUrl`.
 - **Custom Reference ID field (optional):** filled if `ZOHO_REFERENCE_ID_FIELD` is set (API connection only)
 
 Videos, income certificates and Aadhaar files are not copied to Zoho; they stay in Google Drive.
