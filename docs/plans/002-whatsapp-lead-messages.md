@@ -53,7 +53,7 @@ Steps 1 and 2 can run at the same time.
 
 **1. Owner: accounts**
 
-- [ ] Choose the sending number. One active in the WhatsApp Business phone app must first be [removed from it, losing its chat history](https://developers.facebook.com/documentation/business-messaging/whatsapp/solution-providers/migrate-existing-whatsapp-number-to-a-business-account). A new number avoids this.
+- [ ] Get a new number for sending that can receive an SMS or call. The owner chose this on 23 December 2026 over moving the existing WhatsApp Business app number.
 - [ ] Check or start Meta business verification
 - [ ] Create a Meta app with WhatsApp, and add the number and display name
 - [ ] Add a payment method and set the currency to INR, which [Meta requires for eligible India businesses from 1 January 2027](https://developers.facebook.com/documentation/business-messaging/whatsapp/pricing)
