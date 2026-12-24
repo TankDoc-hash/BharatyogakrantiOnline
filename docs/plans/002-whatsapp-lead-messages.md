@@ -65,7 +65,7 @@ Steps 1 and 2 can run at the same time.
 - [x] Create the five Lead fields
 - [x] Send function: check the workflow secret, read the Lead, add `91` to the number, skip any Lead that already has a WhatsApp status or is over a day old
 - [x] Status function: verify Meta's signature, handle repeated and out-of-order reports
-- [ ] Update the consent line in `index.html` and `apply.html`, once approved
+- [x] Update the consent line in `index.html` and `apply.html`
 - [x] Test with simulated Zoho and Meta requests (`npm run test:whatsapp`), and document the setup in [WHATSAPP_SETUP.md](../../WHATSAPP_SETUP.md)
 
 **3. Owner: connect the accounts** (click-by-click in [WHATSAPP_SETUP.md](../../WHATSAPP_SETUP.md))

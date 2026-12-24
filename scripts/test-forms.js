@@ -116,7 +116,7 @@ const requiredFormPhrases = [
   'I commit to completing the entire 200-hour programme.',
   'I agree to maintain discipline, attendance and professional conduct.',
   'I understand that admission is subject to scholarship selection.',
-  'I consent to application-related communication.',
+  'I agree to receive messages about my application from Akshar Yoga Kendraa, including on WhatsApp.',
   'SUBMIT APPLICATION',
   'Namaste!',
   'APPLICATION JOURNEY COMPLETED',
