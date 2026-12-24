@@ -61,6 +61,7 @@ Environment variables are listed in [.env.example](../.env.example). `ZOHO_FLOW_
 | 23 Dec 2026 | Continue and Submit stay locked, with a spinner, until files are ready. Documents: JPG, PNG, PDF. Video: MP4, MOV, M4V, WebM, 3GP. |
 | 23 Dec 2026 | New Leads should get a predefined WhatsApp message, with its times recorded on the Lead. See [plan 002](plans/002-whatsapp-lead-messages.md). |
 | 24 Dec 2026 | WhatsApp messages go out from a new number. The build was approved with sending switched off. |
+| 24 Dec 2026 | Brand order on both pages: Akshar Yoga Kendraa first, then its credentials, then Bharat Yoga Kranti as its flagship national initiative. The name always uses the `.brand-wordmark` style. See [plan 004](plans/004-brand-positioning.md). |
 
 ## Known issues
 

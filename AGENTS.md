@@ -33,7 +33,7 @@ Without a `.env` file the form cannot submit locally. If you add one from `.env.
 | `app.js` | All browser code: navigation, form steps, file preparation, upload, submission counter |
 | `styles.css` | All styles |
 | `api/scholarship/config.js` | Gives the browser the Apps Script address |
-| `api/scholarship/count.js` | Number of applications for the top bar |
+| `api/scholarship/count.js` | Number of applications for the counter under the Apply button |
 | `api/scholarship/submit.js` | Adds the finished application to Zoho CRM |
 | `api/zoho/client.js` | Zoho CRM API client. The form uses it only when no Flow webhook is set; the WhatsApp functions always use it |
 | `api/whatsapp/send.js` | Sends the WhatsApp message for a new Lead, when Zoho calls it |

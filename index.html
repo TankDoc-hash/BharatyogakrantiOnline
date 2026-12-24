@@ -63,25 +63,13 @@
 </head>
 <body>
 
-  <!-- Top Recognition Bar -->
-  <div class="top-bar">
-    <div class="page-canvas top-bar-inner">
-      <span class="top-bar-recognition">Leading Yoga Institution &ndash; Yoga Certification Board, Ministry of AYUSH, Government of India</span>
-      <span class="top-bar-counter" id="live-submission-counter" aria-live="polite">
-        <span class="top-bar-counter-dot" aria-hidden="true"></span>
-        <strong data-submission-count>100</strong>
-        <span data-submission-label>Applications Received</span>
-      </span>
-    </div>
-  </div>
-
   <!-- Header -->
   <header class="site-header" id="site-header">
     <div class="scroll-progress-bar" id="scroll-progress-bar" aria-hidden="true"></div>
     <div class="page-canvas header-container">
       <a href="#hero" class="brand-link" aria-label="Akshar Yoga Kendraa Home">
         <img src="images/akshar_yoga_logo.png" alt="Akshar Yoga Kendraa" class="brand-logo-img" width="80" height="80">
-        <span class="brand-title">AKSHAR YOGA KENDRAA&reg;</span>
+        <span class="brand-title brand-wordmark">AKSHAR YOGA KENDRAA&reg;</span>
       </a>
 
       <nav class="main-nav" aria-label="Primary Navigation">
@@ -122,7 +110,7 @@
     <div class="mobile-nav-drawer" role="dialog" aria-modal="true" aria-label="Mobile Navigation">
       <div>
         <div class="mobile-nav-header">
-          <span class="brand-title">AKSHAR YOGA KENDRAA&reg;</span>
+          <span class="brand-title brand-wordmark">AKSHAR YOGA KENDRAA&reg;</span>
           <button type="button" class="modal-close-btn" id="btn-mobile-nav-close" aria-label="Close menu">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
               <line x1="18" y1="6" x2="6" y2="18"></line>
@@ -157,21 +145,27 @@
 
           <!-- Left Column -->
           <div class="hero-left-content">
-            <div class="hero-badge-pill">
-              <span class="hero-pulse-dot"></span>
-              <span>100% FULLY FUNDED SCHOLARSHIP</span>
-            </div>
-
-            <h1 class="hero-h1">
-              Akshar Yoga
-              <span class="hero-accent">Kendraa</span>
-            </h1>
+            <!-- Brand first, then its credentials, then the flagship initiative -->
+            <h1 class="hero-h1 brand-wordmark">AKSHAR YOGA KENDRAA&reg;</h1>
+            <p class="brand-credentials">Leading Yoga Institution &ndash; Yoga Certification Board, Ministry of AYUSH, Government of India</p>
 
             <div class="hero-program-lockup">
-              <p class="hero-program-title">Bharat Yoga Kranti | 200-Hour Yoga Teacher Training Programme</p>
+              <div class="byk-head">
+                <img src="images/bharat-yoga-kranti-logo.png" alt="Bharat Yoga Kranti" class="byk-logo" width="92" height="92">
+                <div>
+                  <span class="byk-eyebrow">Flagship national initiative of Akshar Yoga Kendraa</span>
+                  <p class="byk-name">Bharat Yoga Kranti</p>
+                </div>
+              </div>
+              <p class="hero-program-title">200-Hour Yoga Teacher Training Programme</p>
               <p class="hero-subtext">
                 <strong>Online</strong> &bull; For those needing financial support
               </p>
+            </div>
+
+            <div class="hero-badge-pill">
+              <span class="hero-pulse-dot"></span>
+              <span>100% FULLY FUNDED SCHOLARSHIP</span>
             </div>
 
             <div class="hero-cta-group">
@@ -182,6 +176,11 @@
                   <polyline points="12 5 19 12 12 19"></polyline>
                 </svg>
               </button>
+              <span class="top-bar-counter" id="live-submission-counter" aria-live="polite">
+                <span class="top-bar-counter-dot" aria-hidden="true"></span>
+                <strong data-submission-count>100</strong>
+                <span data-submission-label>Applications Received</span>
+              </span>
             </div>
 
             <div class="hero-batch-panel">
@@ -262,7 +261,7 @@
 
         <div class="institution-showcase-card reveal-on-scroll">
           <div>
-            <span class="kicker kicker-left kicker-sage">Akshar Yoga Kendraa</span>
+            <span class="kicker-wordmark brand-wordmark">AKSHAR YOGA KENDRAA&reg;</span>
             <h2 class="philosophy-quote-h2">
               A global journey of <span class="highlight-word">Yoga education</span>
             </h2>
@@ -294,12 +293,14 @@
           <div class="sage-bg-overlay" aria-hidden="true"></div>
 
           <div class="sage-content-inner">
+            <img src="images/bharat-yoga-kranti-logo.png" alt="Bharat Yoga Kranti" class="byk-logo byk-logo-on-dark" width="132" height="132" loading="lazy">
             <span class="sage-kicker">BHARAT YOGA KRANTI</span>
+            <span class="sage-flagship">Flagship national initiative of Akshar Yoga Kendraa</span>
             <h2 class="sage-heading">
               Building a nation of Yoga teachers
             </h2>
             <p class="sage-lead">
-              A national initiative to make Yoga education accessible to aspiring teachers who need financial support.
+              Akshar Yoga Kendraa&rsquo;s national initiative to make Yoga education accessible to aspiring teachers who need financial support.
             </p>
 
             <div class="sage-pillars-grid sage-pillars-two">
@@ -541,7 +542,8 @@
     <div class="page-canvas">
       <div class="footer-centered-inner">
         <img src="images/akshar_yoga_logo.png" alt="Akshar Yoga Kendraa" class="footer-logo-img" width="76" height="76">
-        <h3>AKSHAR YOGA KENDRAA&reg;</h3>
+        <h3 class="brand-wordmark">AKSHAR YOGA KENDRAA&reg;</h3>
+        <p class="footer-flagship">Flagship national initiative</p>
         <p class="footer-initiative">BHARAT YOGA KRANTI</p>
         <p class="footer-tagline">Building a nation of Yoga teachers</p>
       </div>
@@ -565,7 +567,7 @@
       </button>
 
       <div class="modal-header">
-        <span class="kicker kicker-sage">Akshar Yoga Kendraa</span>
+        <span class="kicker-wordmark brand-wordmark">AKSHAR YOGA KENDRAA&reg;</span>
         <h3 id="modal-app-title">100% Fully Funded Scholarship</h3>
         <p>
           <strong>Akshar Yoga Teacher Training Programme</strong><br>
@@ -775,7 +777,7 @@
               <polyline points="20 6 9 17 4 12"></polyline>
             </svg>
           </div>
-          <h4 class="confirmation-heading">Akshar Yoga Kendraa</h4>
+          <h4 class="confirmation-heading brand-wordmark">AKSHAR YOGA KENDRAA&reg;</h4>
           <p class="confirmation-sub">NAMASTE! &bull; APPLICATION JOURNEY COMPLETED</p>
           <div class="confirmation-ref-card" data-application-id-box hidden>
             <span class="confirmation-ref-label">Application Reference Number</span>

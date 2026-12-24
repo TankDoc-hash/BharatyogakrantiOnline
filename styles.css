@@ -2929,3 +2929,181 @@ button {
   font-size: 0.78rem;
   color: var(--ink-500);
 }
+
+/* ==========================================================================
+   BRAND POSITIONING (client feedback, Dec 2026)
+   One wordmark style for "AKSHAR YOGA KENDRAA®" everywhere; brand first, then
+   its credentials, then Bharat Yoga Kranti as its flagship national initiative.
+   ========================================================================== */
+.brand-wordmark {
+  font-family: var(--font-serif);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--emerald-950);
+}
+
+.hero-h1.brand-wordmark {
+  font-size: clamp(1.85rem, 4.4vw, 3.3rem);
+  font-weight: 700;
+  line-height: 1.08;
+  letter-spacing: 0.04em;
+  margin-bottom: 10px;
+}
+
+.brand-credentials {
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  line-height: 1.55;
+  color: var(--gold-700);
+  margin-bottom: 26px;
+}
+
+.byk-head {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 12px;
+}
+
+.byk-logo {
+  width: 92px;
+  height: 92px;
+  object-fit: contain;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background-color: #fff;
+  box-shadow: 0 0 0 1px rgba(194, 155, 79, 0.35), var(--shadow-xs);
+}
+
+.byk-eyebrow {
+  display: block;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--gold-700);
+  margin-bottom: 4px;
+}
+
+.byk-name {
+  font-family: var(--font-serif);
+  font-size: clamp(1.55rem, 3vw, 1.95rem);
+  font-weight: 600;
+  line-height: 1.1;
+  color: var(--emerald-950);
+  margin-bottom: 6px;
+}
+
+/* Live applications counter, now in the hero instead of the dark top bar */
+.hero-cta-group .top-bar-counter,
+.apply-page-hero .top-bar-counter {
+  background: var(--emerald-50);
+  border-color: rgba(31, 69, 50, 0.16);
+  color: var(--emerald-900);
+  font-size: 0.7rem;
+  padding: 5px 14px;
+}
+
+.hero-cta-group .top-bar-counter strong,
+.apply-page-hero .top-bar-counter strong {
+  color: var(--emerald-950);
+}
+
+.apply-page-hero .top-bar-counter {
+  margin-top: 14px;
+}
+
+.kicker-wordmark {
+  display: inline-block;
+  font-size: 0.95rem;
+  margin-bottom: 14px;
+}
+
+.byk-logo-on-dark {
+  display: block;
+  width: 132px;
+  height: 132px;
+  margin: 0 auto 18px;
+  box-shadow: 0 0 0 3px rgba(223, 198, 142, 0.55), var(--shadow-md);
+}
+
+.sage-flagship {
+  display: block;
+  font-size: 0.84rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  color: rgba(248, 246, 240, 0.8);
+  margin: -6px 0 14px;
+}
+
+/* On dark backgrounds the wordmark keeps its type and spacing, in ivory */
+.footer-centered-inner h3.brand-wordmark {
+  color: var(--white);
+  letter-spacing: 0.04em;
+}
+
+.footer-flagship {
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(248, 246, 240, 0.6);
+  margin-bottom: -4px;
+}
+
+.confirmation-heading.brand-wordmark {
+  font-size: clamp(1.4rem, 4vw, 1.75rem);
+}
+
+.apply-page-brand {
+  font-size: clamp(1.5rem, 4.6vw, 2.2rem);
+  line-height: 1.1;
+  margin-bottom: 6px;
+}
+
+.apply-page-hero .brand-credentials {
+  margin-bottom: 16px;
+}
+
+.apply-page-byk {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  text-align: left;
+  margin-bottom: 18px;
+  padding: 10px 20px;
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+}
+
+.apply-page-byk .byk-logo {
+  width: 72px;
+  height: 72px;
+}
+
+.apply-page-byk .byk-name {
+  font-size: 1.4rem;
+  margin-bottom: 0;
+}
+
+@media (max-width: 480px) {
+  .brand-credentials {
+    font-size: 0.66rem;
+    letter-spacing: 0.07em;
+  }
+  .byk-head {
+    gap: 12px;
+  }
+  .byk-logo {
+    width: 76px;
+    height: 76px;
+  }
+  .byk-logo-on-dark {
+    width: 116px;
+    height: 116px;
+  }
+}
