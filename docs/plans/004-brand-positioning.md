@@ -19,7 +19,7 @@ Before this change, a dark top bar with the credentials and the applications cou
 - On dark backgrounds (footer, Bharat Yoga Kranti section, portrait caption) the name is ivory, because dark green would not show.
 - The Bharat Yoga Kranti logo also sits in the header, next to the YCB logo (not beside the brand name: the owner found that looked odd). To make room, the full menu now appears from 1700px wide (the menu button is used below that). On phones the three logos move from the header to beside the credentials line.
 - On phones the founder's portrait is taller and its caption more compact, so the caption no longer covers his face.
-- Bharat Yoga Kranti has its official logo (`images/bharat-yoga-kranti-logo.png`) and the line "Flagship national initiative of Akshar Yoga Kendraa" in the hero, the Bharat Yoga Kranti section, the apply page and the footer.
+- Bharat Yoga Kranti has the line "Flagship national initiative of Akshar Yoga Kendraa" in the hero, the Bharat Yoga Kranti section, the apply page and the footer. Its official logo (`images/bharat-yoga-kranti-logo.png`) appears in the header and, large, in the Bharat Yoga Kranti section; the owner asked for it not to be repeated in the hero block.
 - The applications counter moves from the top bar to below the Apply button (main page) and below the heading (apply page). `app.js` finds it by class, so no script change.
 
 ## Steps

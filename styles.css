@@ -3112,11 +3112,6 @@ button {
   border-radius: var(--radius-md);
 }
 
-.apply-page-byk .byk-logo {
-  width: 72px;
-  height: 72px;
-}
-
 .apply-page-byk .byk-name {
   font-size: 1.4rem;
   margin-bottom: 0;
