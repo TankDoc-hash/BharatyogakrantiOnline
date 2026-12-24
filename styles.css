@@ -505,7 +505,8 @@ button {
   display: none;
 }
 
-@media (min-width: 1440px) {
+/* Full menu only where it fits beside the brand, the Bharat Yoga Kranti logo, the Apply button and the government logos */
+@media (min-width: 1700px) {
   .main-nav {
     display: flex;
     align-items: center;
@@ -576,9 +577,9 @@ button {
 }
 
 /* Header gets a little more room on wide screens so the menu, name and logos all fit */
-@media (min-width: 1440px) {
+@media (min-width: 1700px) {
   .site-header .header-container {
-    max-width: 1440px;
+    max-width: 1660px;
   }
 }
 
@@ -651,7 +652,7 @@ button {
   border-radius: 2px;
 }
 
-@media (min-width: 1440px) {
+@media (min-width: 1700px) {
   .header-mobile-toggle {
     display: none;
   }
@@ -3105,5 +3106,90 @@ button {
   .byk-logo-on-dark {
     width: 116px;
     height: 116px;
+  }
+}
+
+/* Government logos beside the credentials line: shown on phones, where the header has no room for them */
+.credentials-logos {
+  display: none;
+}
+
+@media (max-width: 540px) {
+  .header-gov-logos {
+    display: none;
+  }
+  .credentials-logos {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 10px;
+  }
+  .credentials-logos img {
+    height: 44px;
+    width: auto;
+    object-fit: contain;
+  }
+  .apply-page-hero .credentials-logos {
+    justify-content: center;
+  }
+}
+
+/* Bharat Yoga Kranti logo beside the brand in the header */
+.header-byk {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  padding-left: 14px;
+  margin-right: auto;
+  border-left: 1px solid rgba(17, 39, 28, 0.14);
+}
+
+.header-byk-logo {
+  width: 64px;
+  height: 64px;
+  object-fit: contain;
+  border-radius: 50%;
+  background-color: #fff;
+}
+
+/* The brand name inside sentences, captions and labels: same type and colour as the wordmark */
+.brand-name {
+  font-family: var(--font-serif);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  font-size: 0.94em;
+  color: var(--emerald-950);
+  white-space: nowrap;
+}
+
+/* On dark backgrounds the same wordmark shows in ivory, as dark green would not be visible */
+.site-footer .brand-name,
+.sage-atmosphere-card .brand-name,
+.hero-portrait-caption .brand-name {
+  color: var(--white);
+}
+
+.ticker-item .brand-wordmark {
+  font-size: 0.92rem;
+}
+
+@media (max-width: 540px) {
+  .header-byk {
+    padding-left: 8px;
+  }
+  .header-byk-logo {
+    width: 44px;
+    height: 44px;
+  }
+}
+
+@media (max-width: 360px) {
+  .header-byk {
+    padding-left: 5px;
+  }
+  .header-byk-logo {
+    width: 36px;
+    height: 36px;
   }
 }

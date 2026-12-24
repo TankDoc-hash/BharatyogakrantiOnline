@@ -1,7 +1,7 @@
 # 004 Brand positioning on both pages
 
 **Status:** In progress
-**Updated:** 2026-12-24
+**Updated:** 2026-12-25
 
 ## Goal
 
@@ -14,7 +14,10 @@ Before this change, a dark top bar with the credentials and the applications cou
 ## Approach
 
 - The top bar is removed. The header (logo and name) comes first. The hero opens with the name, then the credentials line.
-- One wordmark style, the `.brand-wordmark` class in `styles.css`: "AKSHAR YOGA KENDRAA®", serif, bold, upper case, the same letter spacing, dark green. Used in the header, mobile menu, hero, institution label, form header, confirmation and footer. On the dark footer it is ivory, because dark green would not show.
+- One wordmark style, the `.brand-wordmark` class in `styles.css`: "AKSHAR YOGA KENDRAA" (no ®, at the client's request), serif, bold, upper case, the same letter spacing, dark green. Used in the header, mobile menu, hero, institution label, form header, confirmation, ticker and footer.
+- Inside sentences, captions and the copyright line the name uses `.brand-name`, the same type and colour. Two places stay plain text because the content checks match them word for word: the WhatsApp consent line and the "Team Akshar Yoga Kendraa" sign-off.
+- On dark backgrounds (footer, Bharat Yoga Kranti section, portrait caption) the name is ivory, because dark green would not show.
+- The Bharat Yoga Kranti logo also sits in the header, beside the brand. To make room, the full menu now appears from 1700px wide (the menu button is used below that), and on phones the two government logos move from the header to beside the credentials line.
 - Bharat Yoga Kranti has its official logo (`images/bharat-yoga-kranti-logo.png`) and the line "Flagship national initiative of Akshar Yoga Kendraa" in the hero, the Bharat Yoga Kranti section, the apply page and the footer.
 - The applications counter moves from the top bar to below the Apply button (main page) and below the heading (apply page). `app.js` finds it by class, so no script change.
 
