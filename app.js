@@ -113,7 +113,7 @@
 
   /* ========================================================================
      2. SCHOLARSHIP APPLICATION WIZARD (Works in Modal & Standalone apply.html)
-        Details -> 3 compressed video answers -> income certificate + Aadhaar.
+        Details -> one compressed video -> income proof + Aadhaar.
         Everything is saved to Google Sheets + Google Drive through the
         Google Apps Script web app (google-apps-script/Code.gs), which also
         generates the sequential Unique ID (AYK-BYK-OS2007-00001, ...).
@@ -122,20 +122,22 @@
 
   const MB = 1024 * 1024;
   const UPLOAD_LIMITS = {
-    maxVideoSeconds: 300, // one 5-minute video answer
+    minVideoSeconds: 60, // applicants are asked for 60-90 seconds
+    maxVideoSeconds: 90,
+    videoGraceSeconds: 5, // do not refuse a video that is only just outside
     maxVideoBytes: 25 * MB, // Apps Script per-file cap (see Code.gs MAX_FILE_BYTES)
     maxDocumentBytes: 10 * MB,
     maxSourceVideoBytes: 1024 * MB, // refuse absurdly large originals before decoding
   };
   const VIDEO_TARGET_LONG_SIDE = 640; // ~480p
-  const VIDEO_BITRATE = 500000; // 500 kbps video (5 min ≈ 20 MB)
+  const VIDEO_BITRATE = 500000; // 500 kbps video (90 s ≈ 6 MB)
   const AUDIO_BITRATE = 64000; // 64 kbps audio
   const IMAGE_MAX_SIDE = 1800;
   const IMAGE_QUALITY = 0.82;
 
   const FILE_LABELS = {
     videoAnswer: 'Video answer',
-    incomeCertificate: 'Income certificate',
+    incomeCertificate: 'Income proof', // certificate, BPL/ration card, ITR or Gazetted Officer letter
     aadhaarFront: 'Aadhaar front',
     aadhaarBack: 'Aadhaar back',
   };
@@ -186,6 +188,16 @@
     );
   }
 
+  /** Message for a video outside 60-90 seconds, or '' when it is fine or its length is unknown (0). */
+  function videoLengthProblem(seconds) {
+    const { minVideoSeconds, maxVideoSeconds, videoGraceSeconds } = UPLOAD_LIMITS;
+    if (!seconds) return '';
+    if (seconds >= minVideoSeconds - videoGraceSeconds && seconds <= maxVideoSeconds + videoGraceSeconds) return '';
+    const total = Math.round(seconds);
+    const length = `${Math.floor(total / 60)}:${String(total % 60).padStart(2, '0')}`;
+    return `This video is ${length} long. Please choose or record a video of ${minVideoSeconds} to ${maxVideoSeconds} seconds.`;
+  }
+
   function loadVideoMetadata(file) {
     return new Promise((resolve, reject) => {
       const url = URL.createObjectURL(file);
@@ -217,22 +229,22 @@
 
   /**
    * Re-encodes a video in the browser at ~480p / 600 kbps so it uploads quickly
-   * and takes little Drive space. Runs in real time (a 2-minute video takes
-   * about 2 minutes). Falls back to the original file when the browser cannot
+   * and takes little Drive space. Runs in real time (a 90-second video takes
+   * about 90 seconds). Falls back to the original file when the browser cannot
    * compress and the original is already small enough.
    */
   async function compressVideo(file, { onProgress, onNeedsTap, isCancelled }) {
     if (file.size > UPLOAD_LIMITS.maxSourceVideoBytes) {
-      throw uploadError('This video file is too large. Please record a shorter video (up to 5 minutes).');
+      throw uploadError('This video file is too large. Please record a video of 60 to 90 seconds.');
     }
 
     const { video, url } = await loadVideoMetadata(file);
     const duration = Number.isFinite(video.duration) ? video.duration : 0;
-    if (duration > UPLOAD_LIMITS.maxVideoSeconds + 1) {
+    const longest = UPLOAD_LIMITS.maxVideoSeconds + UPLOAD_LIMITS.videoGraceSeconds;
+    const lengthProblem = videoLengthProblem(duration);
+    if (lengthProblem) {
       URL.revokeObjectURL(url);
-      const mins = Math.floor(duration / 60);
-      const secs = String(Math.round(duration % 60)).padStart(2, '0');
-      throw uploadError(`This video is ${mins}:${secs} long. Please keep your video to 5 minutes or less.`);
+      throw uploadError(lengthProblem);
     }
 
     function useOriginalOrFail(reason) {
@@ -365,8 +377,16 @@
         }
         if (duration && onProgress) onProgress(Math.min(0.99, t / duration));
         const reachedEnd = video.ended || (duration && t >= duration - 0.05);
-        const overLimit = t >= UPLOAD_LIMITS.maxVideoSeconds;
-        if (reachedEnd || overLimit) {
+        // Some recordings do not state their length, so it is only known while playing
+        let problem = '';
+        if (!duration && t > longest) problem = 'This video is longer than 90 seconds. Please choose or record a video of 60 to 90 seconds.';
+        else if (!duration && reachedEnd) problem = videoLengthProblem(t);
+        if (problem) {
+          clearInterval(tick);
+          reject(uploadError(problem));
+          return;
+        }
+        if (reachedEnd) {
           clearInterval(tick);
           resolve();
           return;

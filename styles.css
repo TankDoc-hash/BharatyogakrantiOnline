@@ -2804,6 +2804,13 @@ button {
   line-height: 1.45;
 }
 
+.file-field-hint {
+  margin: 0 0 8px;
+  font-size: 0.8rem;
+  line-height: 1.5;
+  color: var(--ink-700);
+}
+
 .file-field-tag {
   display: inline-block;
   margin-right: 4px;

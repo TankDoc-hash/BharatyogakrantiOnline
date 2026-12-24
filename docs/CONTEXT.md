@@ -6,7 +6,7 @@ Last checked against the code: 23 December 2026, commit `bf67a61`. If this page 
 
 Akshar Yoga Kendraa offers a fully funded online 200-hour Yoga teacher training course to people in India who need financial support. This site explains the programme and takes applications. The first batch starts on **15 January 2027**.
 
-Applicants must be 18 to 45. They provide their details, one video of up to 5 minutes, an income certificate and both sides of their Aadhaar card.
+Applicants must be 18 to 45. They provide their details, one video of 60 to 90 seconds, one income proof and both sides of their Aadhaar card.
 
 ## How an application travels
 
@@ -23,7 +23,7 @@ flowchart TD
   G -. only if no webhook is set .-> J[Zoho CRM API] --> I
 ```
 
-1. The browser compresses the video in real time, so a 5-minute video takes about 5 minutes. Continue and Submit stay locked while files are being prepared.
+1. The browser compresses the video in real time, so a 90-second video takes about 90 seconds. Videos more than 5 seconds outside the 60 to 90 second range are refused. Continue and Submit stay locked while files are being prepared.
 2. `app.js` gets the Apps Script address from `/api/scholarship/config` and sends files straight to Google. This avoids Vercel's 4.5 MB request limit.
 3. Apps Script receives `create_application`, one `upload_file` per file, then `finalize_application`. It issues the reference number, such as `AYK-BYK-OS2007-00001`.
 4. `app.js` then calls `/api/scholarship/submit` with the same reference number and the Drive links. It makes up to three attempts and never shows the applicant a Zoho error.
@@ -60,6 +60,7 @@ Environment variables are listed in [.env.example](../.env.example). `ZOHO_FLOW_
 | 23 Dec 2026 | Each uploaded file has its own link field on the Lead. |
 | 23 Dec 2026 | Continue and Submit stay locked, with a spinner, until files are ready. Documents: JPG, PNG, PDF. Video: MP4, MOV, M4V, WebM, 3GP. |
 | 23 Dec 2026 | New Leads should get a predefined WhatsApp message, with its times recorded on the Lead. See [plan 002](plans/002-whatsapp-lead-messages.md). |
+| 24 Dec 2026 | The video is 60 to 90 seconds. Income proof is any one of: income certificate, BPL or ration card, ITR, or officer-signed letter. It keeps the `incomeCertificate` name in the code, the Sheet and Zoho. |
 | 24 Dec 2026 | WhatsApp messages go out from a new number. The build was approved with sending switched off. |
 | 24 Dec 2026 | Brand order on both pages: Akshar Yoga Kendraa first, then its credentials, then Bharat Yoga Kranti as its flagship national initiative. The name always uses the `.brand-wordmark` style. See [plan 004](plans/004-brand-positioning.md). |
 

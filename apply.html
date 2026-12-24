@@ -133,7 +133,7 @@
             <!-- Step 2: Video answer -->
             <section class="wizard-panel" data-step-panel="1" hidden>
               <h2 class="form-step-heading">Application Video</h2>
-              <p class="form-step-sub">Record one short video (up to 5 minutes) and cover the points below in order. You can record it now on your phone or choose a saved video.</p>
+              <p class="form-step-sub">Record one short video of 60&ndash;90 seconds and cover the points below in order. You can record it now on your phone or choose a saved video.</p>
 
               <ol class="video-script-list">
                 <li><strong>Introduce yourself:</strong> your name, age and the state you are from.</li>
@@ -148,7 +148,7 @@
                   <span class="file-drop-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 13 5.2 3.5a.5.5 0 0 0 .8-.4V7.9a.5.5 0 0 0-.8-.4L16 11"></path><rect x="2" y="6" width="14" height="12" rx="2"></rect></svg></span>
                   <span class="file-drop-text">
                     <strong data-file-pick-text>Record or choose a video</strong>
-                    <small>MP4, MOV or WebM &bull; up to 5 minutes &bull; compressed automatically before upload</small>
+                    <small>MP4, MOV or WebM &bull; 60&ndash;90 seconds &bull; compressed automatically before upload</small>
                   </span>
                 </label>
                 <input type="file" id="page-video-answer" name="videoAnswer" class="file-input-hidden" accept="video/mp4,video/quicktime,video/x-m4v,video/webm,video/3gpp,.mp4,.mov,.m4v,.webm,.3gp" aria-labelledby="page-video-answer-label">
@@ -172,7 +172,8 @@
               <p class="form-step-sub">Upload a clear photo or PDF of each document.</p>
 
           <div class="form-group file-field" data-file-field="incomeCertificate" data-file-kind="document">
-            <span class="form-label" id="page-income-certificate-label">Income certificate *</span>
+            <span class="form-label" id="page-income-certificate-label">Income proof *</span>
+            <p class="file-field-hint" id="page-income-certificate-hint">Upload any one: income certificate, BPL or ration card, income tax return (ITR), or a letter signed by a Gazetted Officer.</p>
             <label class="file-drop" for="page-income-certificate">
               <span class="file-drop-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3v4a1 1 0 0 0 1 1h4"></path><path d="M17 21H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h7l5 5v11a2 2 0 0 1-2 2z"></path><path d="M12 11v6"></path><path d="m9 14 3-3 3 3"></path></svg></span>
               <span class="file-drop-text">
@@ -180,13 +181,13 @@
                 <small>JPG, PNG or PDF &bull; up to 10 MB</small>
               </span>
             </label>
-            <input type="file" id="page-income-certificate" name="incomeCertificate" class="file-input-hidden" accept="image/jpeg,image/png,application/pdf,.jpg,.jpeg,.png,.pdf" aria-labelledby="page-income-certificate-label">
+            <input type="file" id="page-income-certificate" name="incomeCertificate" class="file-input-hidden" accept="image/jpeg,image/png,application/pdf,.jpg,.jpeg,.png,.pdf" aria-labelledby="page-income-certificate-label" aria-describedby="page-income-certificate-hint">
             <div class="file-status" data-file-status aria-live="polite" hidden></div>
           </div>
 
               <a class="template-download-link" href="downloads/bharat-yoga-kranti-income-certificate-template.pdf" download>
                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"></path><path d="m7 10 5 5 5-5"></path><path d="M5 21h14"></path></svg>
-                <span>Download the income certificate template (PDF)</span>
+                <span>Download the Gazetted Officer letter template (PDF)</span>
               </a>
 
               <div class="aadhaar-notice" role="note">
