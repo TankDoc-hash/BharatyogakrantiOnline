@@ -1122,6 +1122,37 @@ button {
   margin-top: 3px;
 }
 
+/* Phones: taller photo and a compact caption, so the caption never covers the face */
+@media (max-width: 640px) {
+  .hero-portrait-inner {
+    aspect-ratio: 3 / 4;
+  }
+  .hero-visual-img {
+    object-position: center 12%;
+  }
+  .hero-portrait-caption {
+    left: 10px;
+    right: 10px;
+    bottom: 10px;
+    padding: 9px 12px;
+    border-radius: 12px;
+  }
+  .hero-guidance-label {
+    font-size: 0.6rem;
+    letter-spacing: 0.12em;
+    white-space: nowrap;
+    margin-bottom: 1px;
+  }
+  .hero-guidance-name {
+    font-size: clamp(1rem, 4.9vw, 1.2rem);
+  }
+  .hero-guidance-role {
+    font-size: 0.7rem;
+    margin-top: 1px;
+    white-space: nowrap;
+  }
+}
+
 /* ==========================================================================
    SECTION 2: OUR INSTITUTION (Stats + Editorial Showcase)
    ========================================================================== */
@@ -3134,22 +3165,14 @@ button {
   }
 }
 
-/* Bharat Yoga Kranti logo beside the brand in the header */
-.header-byk {
-  display: flex;
-  align-items: center;
-  flex-shrink: 0;
-  padding-left: 14px;
-  margin-right: auto;
-  border-left: 1px solid rgba(17, 39, 28, 0.14);
-}
-
-.header-byk-logo {
-  width: 64px;
-  height: 64px;
-  object-fit: contain;
+/* Bharat Yoga Kranti logo, next to the YCB logo (header and phone credentials row) */
+.header-gov-logos .gov-byk-logo,
+.credentials-logos .gov-byk-logo {
+  width: auto;
+  aspect-ratio: 1;
   border-radius: 50%;
   background-color: #fff;
+  box-shadow: 0 0 0 1px rgba(194, 155, 79, 0.35);
 }
 
 /* The brand name inside sentences, captions and labels: same type and colour as the wordmark */
@@ -3174,22 +3197,3 @@ button {
   font-size: 0.92rem;
 }
 
-@media (max-width: 540px) {
-  .header-byk {
-    padding-left: 8px;
-  }
-  .header-byk-logo {
-    width: 44px;
-    height: 44px;
-  }
-}
-
-@media (max-width: 360px) {
-  .header-byk {
-    padding-left: 5px;
-  }
-  .header-byk-logo {
-    width: 36px;
-    height: 36px;
-  }
-}
