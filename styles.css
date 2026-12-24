@@ -1970,6 +1970,72 @@ button {
   position: relative;
 }
 
+/* Main call to action on the dark card: brighter gold pill, arrow in a dark circle */
+.mid-cta-buttons .btn-gold {
+  gap: 14px;
+  padding: 10px 10px 10px 32px;
+  font-size: 0.98rem;
+  letter-spacing: 0.03em;
+  color: var(--emerald-950);
+  background: linear-gradient(135deg, #EAD6A4 0%, var(--gold-500) 48%, var(--gold-600) 100%);
+  border: 1px solid rgba(255, 241, 208, 0.75);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.5),
+    0 0 0 6px rgba(194, 155, 79, 0.16),
+    0 16px 36px rgba(0, 0, 0, 0.32);
+}
+
+.mid-cta-buttons .btn-gold .btn-arrow {
+  width: 38px;
+  height: 38px;
+  padding: 11px;
+  border-radius: 50%;
+  background-color: var(--emerald-950);
+  color: var(--gold-300);
+}
+
+.mid-cta-buttons .btn-gold::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -130%;
+  width: 60%;
+  height: 100%;
+  background: linear-gradient(115deg, transparent 0%, rgba(255, 255, 255, 0.38) 50%, transparent 100%);
+  transform: skewX(-20deg);
+  transition: left 0.7s var(--ease);
+  pointer-events: none;
+}
+
+.mid-cta-buttons .btn-gold:hover {
+  background: linear-gradient(135deg, #F1E0B6 0%, #D0AA5F 48%, var(--gold-500) 100%);
+  transform: translateY(-2px);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.55),
+    0 0 0 8px rgba(194, 155, 79, 0.22),
+    0 20px 42px rgba(0, 0, 0, 0.38);
+}
+
+.mid-cta-buttons .btn-gold:hover::after {
+  left: 145%;
+}
+
+.mid-cta-buttons .btn-gold:focus-visible {
+  outline: 2px solid var(--gold-300);
+  outline-offset: 6px;
+}
+
+@media (max-width: 480px) {
+  .mid-cta-buttons {
+    width: 100%;
+  }
+  .mid-cta-buttons .btn-gold {
+    width: 100%;
+    justify-content: space-between;
+    padding-left: 26px;
+  }
+}
+
 .apply-notice-text {
   font-size: 0.82rem;
   color: rgba(248, 246, 240, 0.65);
