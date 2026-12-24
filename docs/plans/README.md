@@ -7,7 +7,7 @@ One file per piece of work, so any person or agent can pick it up.
 | [001 File links on Zoho Leads](001-zoho-file-links.md) | In progress | Owner: map four fields in Zoho Flow |
 | [002 WhatsApp message to new Leads](002-whatsapp-lead-messages.md) | In progress | Owner: Meta and Zoho setup, publish approval |
 | [003 Refresh the content checks](003-refresh-tests-and-docs.md) | Proposed | Owner's go-ahead |
-| [004 Brand positioning on both pages](004-brand-positioning.md) | In progress | Owner: approve the preview and merge |
+| [004 Brand positioning on both pages](004-brand-positioning.md) | In progress | Client: approve the live pages |
 
 **Statuses:** Proposed, Ready, In progress, Blocked, Done.
 

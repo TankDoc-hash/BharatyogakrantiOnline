@@ -26,7 +26,7 @@ Before this change, a dark top bar with the credentials and the applications cou
 
 - [x] **Agent:** `index.html`, `apply.html`, `styles.css`, logo image
 - [x] **Agent:** checked at 360px, 414px and 1366px wide; `npm test` failures unchanged at 85
-- [ ] **Owner:** approve the preview and merge to `main`
+- [x] **Owner:** approve the preview and merge to `main` (25 Dec 2026)
 - [ ] **Owner:** confirm whether the residential landing page needs the same change
 
 ## Done when
