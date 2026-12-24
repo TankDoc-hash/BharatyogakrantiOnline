@@ -37,6 +37,7 @@ If the connection drops during upload, pressing Submit again resumes the same ap
 | Vercel | Hosting and functions; deploys from `main` | `vercel.json` |
 | Google Sheets, Drive and Apps Script | Primary record of every application | [GOOGLE_SHEETS_SETUP.md](../GOOGLE_SHEETS_SETUP.md) |
 | Zoho Flow and Zoho CRM (India data centre) | One Lead per applicant | [ZOHO_CRM_SETUP.md](../ZOHO_CRM_SETUP.md) |
+| Meta WhatsApp Cloud API | Message to new Leads; built, switched off | [WHATSAPP_SETUP.md](../WHATSAPP_SETUP.md) |
 | Google Analytics 4 | Page and form events | `trackEvent` in `app.js` |
 
 Environment variables are listed in [.env.example](../.env.example). `ZOHO_FLOW_WEBHOOK_URL` takes priority over the `ZOHO_CLIENT_*` credentials.
@@ -47,6 +48,7 @@ Environment variables are listed in [.env.example](../.env.example). `ZOHO_FLOW_
 - `Mobile` is unique, so a second application from the same number cannot create a second Lead. The API path updates the existing Lead. The Flow does so only if its CRM step is "Create or update", which has not been confirmed.
 - A 200 response from the webhook means the Flow received the data, not that the Lead was created. Failures inside the Flow appear only in its History.
 - File links go in `Application_Video`, `Income_Certificate`, `Aadhaar_Front` and `Aadhaar_Back`.
+- The five `WhatsApp_*` fields are filled by `api/whatsapp/`. Do not edit them by hand: a status there stops the message from being sent.
 - `Applicant_Drive_Folder` also exists on Leads but is not used.
 
 ## Decisions
@@ -58,6 +60,7 @@ Environment variables are listed in [.env.example](../.env.example). `ZOHO_FLOW_
 | 23 Dec 2026 | Each uploaded file has its own link field on the Lead. |
 | 23 Dec 2026 | Continue and Submit stay locked, with a spinner, until files are ready. Documents: JPG, PNG, PDF. Video: MP4, MOV, M4V, WebM, 3GP. |
 | 23 Dec 2026 | New Leads should get a predefined WhatsApp message, with its times recorded on the Lead. See [plan 002](plans/002-whatsapp-lead-messages.md). |
+| 24 Dec 2026 | WhatsApp messages go out from a new number. The build was approved with sending switched off. |
 
 ## Known issues
 

@@ -5,7 +5,8 @@
   "main": "scripts/local-server.js",
   "scripts": {
     "start": "node scripts/local-server.js",
-    "test": "node scripts/test-forms.js"
+    "test": "node scripts/test-forms.js",
+    "test:whatsapp": "node --test scripts/test-whatsapp.js"
   },
   "keywords": [
     "akshar-yoga",

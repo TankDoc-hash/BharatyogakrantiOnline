@@ -16,6 +16,7 @@ Landing page and application form for Akshar Yoga Kendraa's fully funded online 
 ```bash
 npm start                      # local site and API on http://localhost:3001 (needs Node 18+)
 node --check app.js            # syntax check; run it on every .js file you change
+npm run test:whatsapp          # WhatsApp functions, with stand-ins for Zoho and Meta; must all pass
 npm test                       # content checks; out of date, see below
 ```
 
@@ -34,7 +35,9 @@ Without a `.env` file the form cannot submit locally. If you add one from `.env.
 | `api/scholarship/config.js` | Gives the browser the Apps Script address |
 | `api/scholarship/count.js` | Number of applications for the top bar |
 | `api/scholarship/submit.js` | Adds the finished application to Zoho CRM |
-| `api/zoho/client.js` | Zoho CRM API client, used only when no Flow webhook is set |
+| `api/zoho/client.js` | Zoho CRM API client. The form uses it only when no Flow webhook is set; the WhatsApp functions always use it |
+| `api/whatsapp/send.js` | Sends the WhatsApp message for a new Lead, when Zoho calls it |
+| `api/whatsapp/status.mjs` | Receives Meta's delivery reports and updates the Lead |
 | `google-apps-script/Code.gs` | Saves applications to Google Sheets and Drive. Runs in Google, not on Vercel |
 | `scripts/` | Local server, content checks, Zoho token helper |
 

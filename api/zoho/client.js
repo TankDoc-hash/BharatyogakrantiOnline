@@ -103,15 +103,15 @@ function getRetryAfterMs(res) {
   return 2000;
 }
 
-async function callZohoRecordEndpoint(url, payload, attempt = 1, forceTokenRefresh = false) {
+async function callZohoRecordEndpoint(url, payload, attempt = 1, forceTokenRefresh = false, method = 'POST') {
   const accessToken = await getAccessToken(forceTokenRefresh);
   const res = await fetch(url, {
-    method: 'POST',
+    method,
     headers: {
       Authorization: `Zoho-oauthtoken ${accessToken}`,
       'Content-Type': 'application/json',
     },
-    body: JSON.stringify(payload),
+    body: payload ? JSON.stringify(payload) : undefined,
   });
 
   const rawText = await res.text();
@@ -120,17 +120,17 @@ async function callZohoRecordEndpoint(url, payload, attempt = 1, forceTokenRefre
   if (attempt === 1) {
     // 401 INVALID_TOKEN -> force refresh access token once
     if (res.status === 401 && json.code === 'INVALID_TOKEN') {
-      return callZohoRecordEndpoint(url, payload, 2, true);
+      return callZohoRecordEndpoint(url, payload, 2, true, method);
     }
     // 429 Rate Limit -> honor Retry-After (bounded for Vercel serverless timeout) and retry once
     if (res.status === 429) {
       await new Promise(resolve => setTimeout(resolve, getRetryAfterMs(res)));
-      return callZohoRecordEndpoint(url, payload, 2, false);
+      return callZohoRecordEndpoint(url, payload, 2, false, method);
     }
     // 5xx Transient Server Error -> wait (bounded for Vercel 10s serverless limit) and retry once
     if (res.status >= 500) {
       await new Promise(resolve => setTimeout(resolve, SERVERLESS_RETRY_CAP_MS));
-      return callZohoRecordEndpoint(url, payload, 2, false);
+      return callZohoRecordEndpoint(url, payload, 2, false, method);
     }
   }
 
@@ -246,8 +246,40 @@ async function createScholarshipLead(input, description) {
   };
 }
 
+function zohoRequestError(action, { res, json, rawText }) {
+  const item = Array.isArray(json.data) ? json.data[0] : null;
+  const code = (item && item.code) || json.code || `HTTP_${res.status}`;
+  const message = (item && item.message) || json.message || rawText.slice(0, 300);
+  const err = new Error(`Zoho CRM could not ${action} (${code}): ${message}`);
+  err.code = code;
+  return err;
+}
+
+/** Read the given fields of one Lead. Returns null if the Lead no longer exists. */
+async function getLead(leadId, fields) {
+  const url = `${getZohoConfig().apiDomain}/crm/v8/Leads/${leadId}?fields=${fields.join(',')}`;
+  const result = await callZohoRecordEndpoint(url, null, 1, false, 'GET');
+  if (result.res.status === 204 || result.res.status === 404) return null;
+
+  const lead = Array.isArray(result.json.data) ? result.json.data[0] : null;
+  if (!result.res.ok || !lead) throw zohoRequestError('read the Lead', result);
+  return lead;
+}
+
+/** Update fields on one Lead without starting any workflow, approval or blueprint. */
+async function updateLead(leadId, fields) {
+  const url = `${getZohoConfig().apiDomain}/crm/v8/Leads/${leadId}`;
+  const result = await callZohoRecordEndpoint(url, { data: [fields], trigger: [] }, 1, false, 'PUT');
+  const item = Array.isArray(result.json.data) ? result.json.data[0] : null;
+  if (!result.res.ok || !item || item.status !== 'success') {
+    throw zohoRequestError('update the Lead', result);
+  }
+}
+
 module.exports = {
   getZohoConfig,
   isZohoConfigured,
   createScholarshipLead,
+  getLead,
+  updateLead,
 };

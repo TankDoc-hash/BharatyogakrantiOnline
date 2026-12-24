@@ -1,7 +1,7 @@
 # 002 WhatsApp message to new Leads
 
-**Status:** Proposed. The owner has not approved it and nothing is built. Do not start Step 2 until they do.
-**Updated:** 2026-12-23
+**Status:** In progress. The code is built and tested with stand-ins, with sending switched off. No real message has been sent.
+**Updated:** 2026-12-24
 
 ## Goal
 
@@ -11,7 +11,7 @@ Each new Lead from the scholarship form gets one approved WhatsApp message. The 
 
 - The owner has a WhatsApp Business account with Meta.
 - The form collects a 10-digit WhatsApp number without a country code. It is stored in `Phone` and `Mobile` on the Lead.
-- Nothing in this repository sends WhatsApp messages.
+- `api/whatsapp/send.js` and `api/whatsapp/status.mjs` are written. They do nothing until the settings below are in Vercel.
 
 ## Approach
 
@@ -33,19 +33,19 @@ Not chosen:
 
 ## Fields on the Lead
 
-`Created Time` already exists. Five fields are new. Record their API names here once they are created.
+`Created Time` already exists. Five fields were created on 24 December 2026. Zoho limits labels to 25 characters, so two are shorter than first planned.
 
-| Field | Type | Filled when |
+| Field (API name uses underscores) | Type | Filled when |
 | --- | --- | --- |
 | WhatsApp Message Status | Pick list: Sending, Sent, Delivered, Read, Failed | Each step happens |
-| WhatsApp Message Sent Time | Date and time | WhatsApp reports it as sent |
-| WhatsApp Message Received Time | Date and time | It reaches the phone. If Meta reports only "read", use the read time |
+| WhatsApp Sent Time | Date and time | WhatsApp reports it as sent |
+| WhatsApp Received Time | Date and time | It reaches the phone. If Meta reports only "read", use the read time |
 | WhatsApp Message ID | Text | Meta accepts the message |
 | WhatsApp Error | Text | Sending or delivery fails |
 
 ## Settings
 
-New Vercel environment variables, values never in git: `WHATSAPP_ACCESS_TOKEN`, `WHATSAPP_PHONE_NUMBER_ID`, `WHATSAPP_APP_SECRET`, `WHATSAPP_VERIFY_TOKEN`, `WHATSAPP_SENDING_ENABLED`, `ZOHO_WORKFLOW_SECRET`. The existing `ZOHO_CLIENT_ID`, `ZOHO_CLIENT_SECRET` and `ZOHO_REFRESH_TOKEN` are also needed.
+New Vercel environment variables, values never in git: `WHATSAPP_ACCESS_TOKEN`, `WHATSAPP_PHONE_NUMBER_ID`, `WHATSAPP_APP_SECRET`, `WHATSAPP_VERIFY_TOKEN`, `WHATSAPP_SENDING_ENABLED` (`true`, `test` or off), `WHATSAPP_TEST_NUMBERS`, `ZOHO_WORKFLOW_SECRET`. The existing `ZOHO_CLIENT_ID`, `ZOHO_CLIENT_SECRET` and `ZOHO_REFRESH_TOKEN` are also needed.
 
 ## Steps
 
@@ -62,13 +62,13 @@ Steps 1 and 2 can run at the same time.
 
 **2. Agent: build, with sending switched off**
 
-- [ ] Create the five Lead fields
-- [ ] Send function: check the workflow secret, read the Lead, add `91` to the number, skip any Lead that already has a WhatsApp status
-- [ ] Status function: verify Meta's signature, handle repeated and out-of-order reports
+- [x] Create the five Lead fields
+- [x] Send function: check the workflow secret, read the Lead, add `91` to the number, skip any Lead that already has a WhatsApp status or is over a day old
+- [x] Status function: verify Meta's signature, handle repeated and out-of-order reports
 - [ ] Update the consent line in `index.html` and `apply.html`, once approved
-- [ ] Test with simulated Zoho and Meta requests, and document the setup
+- [x] Test with simulated Zoho and Meta requests (`npm run test:whatsapp`), and document the setup in [WHATSAPP_SETUP.md](../../WHATSAPP_SETUP.md)
 
-**3. Owner: connect the accounts**
+**3. Owner: connect the accounts** (click-by-click in [WHATSAPP_SETUP.md](../../WHATSAPP_SETUP.md))
 
 - [ ] Submit the message as a Utility template in WhatsApp Manager
 - [ ] Create a permanent system user token, and a Zoho API client that can read and update Leads

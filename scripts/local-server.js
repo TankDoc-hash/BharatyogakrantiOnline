@@ -25,6 +25,7 @@ if (fs.existsSync(envPath)) {
 const submitScholarshipHandler = require('../api/scholarship/submit');
 const countScholarshipHandler = require('../api/scholarship/count');
 const configScholarshipHandler = require('../api/scholarship/config');
+const sendWhatsappHandler = require('../api/whatsapp/send');
 
 const MIME_TYPES = {
   '.html': 'text/html; charset=utf-8',
@@ -75,7 +76,39 @@ const server = http.createServer((req, res) => {
     return;
   }
 
-  if (reqPath === '/api/scholarship/submit') {
+  // Web-standard handler: it needs the unparsed body to check Meta's signature
+  if (reqPath === '/api/whatsapp/status') {
+    const chunks = [];
+    req.on('data', chunk => chunks.push(chunk));
+    req.on('end', async () => {
+      try {
+        const handlers = await import('../api/whatsapp/status.mjs');
+        const handler = handlers[req.method];
+        if (!handler) {
+          res.writeHead(405);
+          res.end();
+          return;
+        }
+        const response = await handler(
+          new Request(`http://localhost:${PORT}${req.url}`, {
+            method: req.method,
+            headers: req.headers,
+            body: req.method === 'POST' ? Buffer.concat(chunks) : undefined,
+          })
+        );
+        res.writeHead(response.status, Object.fromEntries(response.headers));
+        res.end(await response.text());
+      } catch (err) {
+        res.writeHead(500);
+        res.end(err.message);
+      }
+    });
+    return;
+  }
+
+  if (reqPath === '/api/scholarship/submit' || reqPath === '/api/whatsapp/send') {
+    const handler =
+      reqPath === '/api/whatsapp/send' ? sendWhatsappHandler : submitScholarshipHandler;
     let rawBody = '';
     req.on('data', chunk => {
       rawBody += chunk;
@@ -84,7 +117,7 @@ const server = http.createServer((req, res) => {
       req.body = rawBody;
       attachVercelResponseHelpers(res);
       try {
-        await submitScholarshipHandler(req, res);
+        await handler(req, res);
       } catch (err) {
         res.status(500).json({ ok: false, error: err.message });
       }
@@ -132,3 +165,5 @@ server.listen(PORT, () => {
     `Akshar Yoga Kendraa | Bharat Yoga Kranti server running at http://localhost:${PORT}`
   );
 });
+
+module.exports = server;
