@@ -137,7 +137,7 @@
 
   const FILE_LABELS = {
     videoAnswer: 'Video answer',
-    incomeCertificate: 'Income proof', // certificate, BPL/ration card, ITR or Gazetted Officer letter
+    incomeCertificate: 'Income proof', // certificate, BPL/ration card, ITR or self-attested letter
     aadhaarFront: 'Aadhaar front',
     aadhaarBack: 'Aadhaar back',
   };
