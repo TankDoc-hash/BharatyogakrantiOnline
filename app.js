@@ -541,6 +541,42 @@
     }
   }
 
+  // Same formats as the accept lists in index.html and apply.html
+  const PICKER_TYPES = {
+    video: {
+      description: 'Videos',
+      accept: {
+        'video/mp4': ['.mp4', '.m4v'],
+        'video/quicktime': ['.mov'],
+        'video/webm': ['.webm'],
+        'video/3gpp': ['.3gp'],
+      },
+    },
+    document: {
+      description: 'Photos and PDF files',
+      accept: { 'image/jpeg': ['.jpg', '.jpeg'], 'image/png': ['.png'], 'application/pdf': ['.pdf'] },
+    },
+  };
+
+  /** Chrome and Edge on a computer. Phones keep the normal chooser, which also offers the camera. */
+  function canUseStrictPicker() {
+    const platform = (navigator.userAgentData && navigator.userAgentData.platform) || '';
+    return typeof window.showOpenFilePicker === 'function' && /^(Windows|macOS|Chrome ?OS)$/i.test(platform);
+  }
+
+  /**
+   * The normal chooser always adds "All files" on Windows, which brings Word and
+   * other files back into view. This one can leave that choice out.
+   */
+  async function pickFileStrictly(kind) {
+    const [handle] = await window.showOpenFilePicker({
+      types: [PICKER_TYPES[kind]],
+      excludeAcceptAllOption: true,
+      multiple: false,
+    });
+    return handle.getFile();
+  }
+
   function initScholarshipForm(formEl) {
     if (!formEl) return;
     const container = formEl.closest('.modal-window, .apply-card') || formEl.parentElement;
@@ -784,6 +820,21 @@
 
     fileFields.forEach(fieldEl => {
       const input = fieldEl.querySelector('input[type="file"]');
+      let useNormalPicker = false;
+      input.addEventListener('click', async e => {
+        if (useNormalPicker || !canUseStrictPicker()) return;
+        e.preventDefault();
+        try {
+          const file = await pickFileStrictly(fieldEl.getAttribute('data-file-kind'));
+          clearError();
+          processFile(fieldEl, file);
+        } catch (err) {
+          if (err && err.name === 'AbortError') return; // closed without choosing
+          console.warn('Falling back to the normal file chooser:', err);
+          useNormalPicker = true;
+          setTimeout(() => input.click(), 0); // a click inside a click is ignored
+        }
+      });
       input.addEventListener('change', () => {
         const file = input.files && input.files[0];
         input.value = ''; // allow choosing the same file again
