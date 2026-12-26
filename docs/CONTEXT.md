@@ -61,7 +61,7 @@ Environment variables are listed in [.env.example](../.env.example). `ZOHO_FLOW_
 | 23 Dec 2026 | Continue and Submit stay locked, with a spinner, until files are ready. Documents: JPG, PNG, PDF. Video: MP4, MOV, M4V, WebM, 3GP. |
 | 25 Dec 2026 | All these formats stay, but Word and other files should not show in the file chooser. In Chrome and Edge on a computer, `app.js` opens a chooser without the "All files" choice; everywhere else the normal one is used. |
 | 23 Dec 2026 | New Leads should get a predefined WhatsApp message, with its times recorded on the Lead. See [plan 002](plans/002-whatsapp-lead-messages.md). |
-| 24 Dec 2026 | The video is 60 to 90 seconds. Income proof is any one of: income certificate, BPL or ration card, ITR, or officer-signed letter. It keeps the `incomeCertificate` name in the code, the Sheet and Zoho. |
+| 24 Dec 2026 | The video is 60 to 90 seconds. Income proof is any one of: income certificate, BPL or ration card, ITR, or self-attested letter (changed from a Gazetted Officer letter on 25 Dec 2026). It keeps the `incomeCertificate` name in the code, the Sheet and Zoho. |
 | 24 Dec 2026 | WhatsApp messages go out from a new number. The build was approved with sending switched off. |
 | 24 Dec 2026 | Brand order on both pages: Akshar Yoga Kendraa first, then its credentials, then Bharat Yoga Kranti as its flagship national initiative. The name always uses the `.brand-wordmark` style. See [plan 004](plans/004-brand-positioning.md). |
 
